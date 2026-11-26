@@ -133,7 +133,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ```
 
-**Used in**: ConnectorX and ConnectorX Animate firmware
+**Used in**: ConnectorX and ConnectorX Animate firmware, Lumyn Runtime, the virtual device, and Lumyn Studio's text previews
 
 ### Matrix text fonts
 
@@ -337,7 +337,7 @@ because non-compressed the calculated text width were wrong.
 Andreas Merkle (web@blue-andi.de)
 ```
 
-**Used in**: ConnectorX and ConnectorX Animate firmware, the WPILib vendordep's simulator, and Lumyn Studio's matrix text previews
+**Used in**: ConnectorX and ConnectorX Animate firmware, Lumyn Runtime, the virtual device, the WPILib vendordep's simulator, and Lumyn Studio's matrix text previews
 
 ### Adafruit BusIO
 
