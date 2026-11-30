@@ -8,6 +8,37 @@ All notable changes to Lumyn Labs products will be documented here.
 
 ---
 
+## December 1, 2026
+
+### Firmware 4.5
+
+#### Changed
+
+- **Image sequences play as Lumyn animations**: `SetImageSequence` plays the Lumyn animation (`.lla` file) with the same ID when the board has one, without the color tint, so robot code that calls it plays the image sequences Lumyn Studio sends. Otherwise it plays the bitmap sequence, as before.
+
+#### Deprecated
+
+- **Bitmaps**: Bitmap images and sequences, a configuration's `bitmaps`, are deprecated, and a future firmware release will remove them. See [Bitmap sequences are deprecated](programming-guide/led-matrices.md#bitmap-sequences-are-deprecated).
+
+### Lumyn Studio
+
+#### Changed
+
+- **Image sequences as Lumyn animations only**: Lumyn Studio sends and exports image sequences only as Lumyn animation (`.lla`) files, so the export dialog's **Export as LLA animation files** option is gone. Sending a configuration with image sequences needs firmware 4.5 or later.
+- **LED Commander**: The **Image Sequence** command is gone. Play an image sequence with the **Lumyn Animation** command.
+
+### Vendordep and SDKs
+
+#### Added
+
+- **`SetLumynAnimation`**: Plays a Lumyn animation (`.lla` file), such as an image sequence from Lumyn Studio, on a zone or group. It's `SetLumynAnimation` in Java and C++, and `lumyn_SetLumynAnimation` and `lumyn_SetGroupLumynAnimation` in C. It needs firmware 4.3 or later. See [Image sequences](programming-guide/led-matrices.md#image-sequences).
+
+#### Deprecated
+
+- **Image sequence calls**: `SetImageSequence` and `ImageSequenceBuilder`, the `ConfigBuilder` bitmap methods (`addBitmap` and `BitmapBuilder` in Java, `AddBitmap` in C++), and `lumyn_SetImageSequence` and `lumyn_SetGroupImageSequence` in C. Use `SetLumynAnimation`.
+
+---
+
 ## October 27, 2026
 
 ### Firmware 4.4

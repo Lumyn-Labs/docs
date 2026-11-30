@@ -30,8 +30,8 @@ Keys and string values are case-sensitive. Use the exact spellings on this page.
 | `network` | object | Yes | How the robot talks to the board. See [Network](#network). |
 | `channels` | object | No | LED channels, keyed by channel number. See [Channels](#channels). |
 | `sequences` | array | No | Animation sequences. See [Sequences](#sequences). |
-| `animations` | array | No | Lumyn animation (`.lla`) files. See [Animation files](#animation-files). |
-| `bitmaps` | array | No | Images and image sequences for matrix zones. See [Bitmaps](#bitmaps). |
+| `animations` | array | No | Image sequences, as Lumyn animation (`.lla`) files. See [Animation files](#animation-files). |
+| `bitmaps` | array | No | Deprecated. Bitmap images and sequences for matrix zones. See [Bitmaps](#bitmaps). |
 | `sensors` | array | No | Modules. See [Modules](#modules). |
 | `groups` | array | No | Zone groups. See [Groups](#groups). |
 | `version` | string | No | Configuration format version. |
@@ -182,10 +182,12 @@ Each step:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Animation name. |
+| `id` | string | Yes | Animation name. `SetLumynAnimation` plays it by this name. |
 | `path` | string | Yes | Path to the `.lla` file on the board. |
 
 ## Bitmaps
+
+Bitmaps are deprecated, and a future firmware release will remove them. Lumyn Studio sends image sequences as [animation files](#animation-files). On firmware 4.5 and later, `SetImageSequence` plays the animation file with the same `id` when the configuration lists one.
 
 | Field | Type | Required | Description |
 |---|---|---|---|

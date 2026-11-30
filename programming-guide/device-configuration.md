@@ -627,7 +627,7 @@ These are the exact configs used by the tested standalone example programs.
       ]
     }
   ],
-  "bitmaps": [],
+  "animations": [],
   "sensors": [
     {
       "id": "digital-1",
@@ -758,7 +758,7 @@ These are the exact configs used by the tested standalone example programs.
       ]
     }
   ],
-  "bitmaps": [],
+  "animations": [],
   "groups": [
   ]
 }
@@ -899,7 +899,7 @@ These are the exact configs used by the tested standalone example programs.
       ]
     }
   ],
-  "bitmaps": [],
+  "animations": [],
   "groups": [
     {
       "id": "MyGroup",
