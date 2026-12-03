@@ -55,7 +55,7 @@ Create a file named `config.json` in the **root** of the microSD card with the f
   "network": { "mode": "USB" },
   "channels": {},
   "sequences": [],
-  "bitmaps": [],
+  "animations": [],
   "sensors": [],
   "groups": []
 }

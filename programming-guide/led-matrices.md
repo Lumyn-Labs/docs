@@ -179,14 +179,16 @@ The text builder supports many formatting options for fine-tuned control.
 | `WithFont(font)` | Font selection |
 | `WithBackgroundColor(color)` | Background color |
 | `WithDelay(delay)` | Scroll speed |
-| `WithDirection(dir)` | Scroll direction (`Left`, `Right`) |
+| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up` or `Down`. `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
 | `WithShowBackground(bool)` | Enable background rendering |
-| `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling |
+| `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling. `Up` and `Down` always move a pixel at a time |
 | `WithPingPong(bool)` | Bounce back and forth |
 | `WithNoScroll(bool)` | Static text (use alignment) |
-| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right` |
+| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right`, for static text and text scrolling up or down |
 | `WithYOffset(offset)` | Vertical offset |
 | `RunOnce(bool)` | Run once or loop |
+
+In C, and in C++ on a computer, the directions are `CONNECTORX_MATRIX_TEXT_SCROLL_DIRECTION_LEFT`, `_RIGHT`, `_UP` and `_DOWN`. `LUMYN_MATRIX_TEXT_SCROLL_LEFT` and `LUMYN_MATRIX_TEXT_SCROLL_RIGHT`, the names from SDK 4.2, still work.
 
 ### Custom font and background
 
@@ -364,9 +366,11 @@ lumyn_SetTextAdvanced(
 
 ## Image sequences
 
-Display animated image sequences on matrix zones. Image sequences are created in Lumyn Studio and consist of numbered BMP files.
+Play an image sequence from Lumyn Studio on a matrix zone. Lumyn Studio sends each image sequence to the board as a Lumyn animation (`.lla` file), one for each matrix size it plays on, and your code plays it with `SetLumynAnimation`. Lumyn Studio sends image sequences to boards with firmware 4.5 or later.
 
-### Playing an image sequence
+The ID is the image sequence's ID and the size it plays at, width by height: `robot-eyes_32x8` plays on a 32 × 8 matrix. It's the `id` of its entry in the configuration's `animations` list.
+
+### Play an image sequence
 
 ::::{tab-set}
 :sync-group: language
@@ -374,18 +378,14 @@ Display animated image sequences on matrix zones. Image sequences are created in
 :::{tab-item} Java (WPILib)
 :sync: java
 ```java
-// Play "Emoji_16x16_unknown" with purple tint, looping
-cXAnimate.leds.SetImageSequence("Emoji_16x16_unknown")
+// Loop "robot-eyes" on one matrix
+cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
     .ForZone("front-matrix")
-    .WithColor(new Color(0.47, 0, 0.39))
-    .SetColor(true)   // Apply color tint
     .RunOnce(false);
 
-// Play with original colors (no tint)
-cXAnimate.leds.SetImageSequence("logo_8x32")
+// Play it once on every matrix in a group
+cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
     .ForGroup("all-matrices")
-    .WithColor(new Color(1.0, 1.0, 1.0))
-    .SetColor(false)  // Use original image colors
     .RunOnce(true);
 ```
 :::
@@ -393,18 +393,14 @@ cXAnimate.leds.SetImageSequence("logo_8x32")
 :::{tab-item} C++ (WPILib)
 :sync: cpp
 ```cpp
-// Play with purple tint, looping
-m_animate.SetImageSequence("Emoji_16x16_unknown")
+// Loop "robot-eyes" on one matrix
+m_animate.SetLumynAnimation("robot-eyes_32x8")
     .ForZone("front-matrix")
-    .WithColor(wpi::util::Color{0.47, 0.0, 0.39})
-    .SetColor(true)
     .RunOnce(false);
 
-// Play with original colors
-m_animate.SetImageSequence("logo_8x32")
+// Play it once on every matrix in a group
+m_animate.SetLumynAnimation("robot-eyes_32x8")
     .ForGroup("all-matrices")
-    .WithColor(wpi::util::Color{1.0, 1.0, 1.0})
-    .SetColor(false)
     .RunOnce(true);
 ```
 :::
@@ -412,18 +408,14 @@ m_animate.SetImageSequence("logo_8x32")
 :::{tab-item} Python
 :sync: python
 ```python
-# Play with purple tint, looping
-cx_animate.leds.set_image_sequence("Emoji_16x16_unknown") \
+# Python SDK 4.4 adds set_lumyn_animation. Until then, on firmware 4.5 and
+# later, set_image_sequence plays the image sequence's .lla file.
+cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
     .for_zone("front-matrix") \
-    .with_color((120, 0, 100)) \
-    .set_color(True) \
     .run_once(False)
 
-# Play with original colors
-cx_animate.leds.set_image_sequence("logo_8x32") \
+cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
     .for_group("all-matrices") \
-    .with_color((255, 255, 255)) \
-    .set_color(False) \
     .run_once(True)
 ```
 :::
@@ -433,16 +425,12 @@ cx_animate.leds.set_image_sequence("logo_8x32") \
 ```cpp
 #include <lumyn/cpp/connectorXVariant/ConnectorXAnimate.hpp>
 
-cx.SetImageSequence("Emoji_16x16_unknown")
+cx.SetLumynAnimation("robot-eyes_32x8")
     .ForZone("front-matrix")
-    .WithColor({120, 0, 100})
-    .SetColor(true)
     .RunOnce(false);
 
-cx.SetImageSequence("logo_8x32")
+cx.SetLumynAnimation("robot-eyes_32x8")
     .ForGroup("all-matrices")
-    .WithColor({255, 255, 255})
-    .SetColor(false)
     .RunOnce(true);
 ```
 :::
@@ -450,24 +438,22 @@ cx.SetImageSequence("logo_8x32")
 :::{tab-item} C
 :sync: c
 ```c
-lumyn_SetImageSequence(LUMYN_BASE_PTR(&cx), "front-matrix", "Emoji_16x16_unknown",
-    (lumyn_color_t){120, 0, 100}, true, false);
+lumyn_SetLumynAnimation(LUMYN_BASE_PTR(&cx), "front-matrix", "robot-eyes_32x8", false);
 
-lumyn_SetGroupImageSequence(LUMYN_BASE_PTR(&cx), "all-matrices", "logo_8x32",
-    (lumyn_color_t){255, 255, 255}, false, true);
+lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "all-matrices", "robot-eyes_32x8", true);
 ```
 :::
 ::::
 
-### Image sequence builder options
+### Lumyn animation builder options
 
 | Method | Description |
 |--------|-------------|
 | `ForZone(zoneId)` | Target a single zone |
 | `ForGroup(groupId)` | Target multiple zones |
-| `WithColor(color)` | Color tint |
-| `SetColor(bool)` | Apply tint (true) or use original colors (false) |
-| `RunOnce(bool)` | Run once or loop |
+| `RunOnce(bool)` | Play once (`true`) or loop (`false`) |
+
+The animation's size must match the zone's columns and rows. A Lumyn animation keeps its own colors, so there's no color tint.
 
 ### Creating image sequences
 
@@ -483,13 +469,25 @@ See [Image sequences](../user-guide/image-sequences-matrix) in the Lumyn Studio 
 
 ### File locations
 
-**Simulation (WPILib)**:
-- Image sequences: `deploy/connectorx/<sequenceId>/` (then falls back to `deploy/<sequenceId>/`)
-- Static bitmaps: `deploy/<path>` (then `deploy/connectorx/<path>`)
+**Hardware**: Lumyn Studio puts each `.lla` file in the `animations` folder at the root of the microSD card when you upload the configuration. If you copy an exported configuration by hand, copy its `animations` folder too.
 
-**Hardware**:
-- Place image folders at the root of the device SD card
-- Each folder contains numbered BMP files: `0.bmp`, `1.bmp`, and so on.
+**Simulation (WPILib)**: The simulator doesn't draw Lumyn animations yet.
+
+### Bitmap sequences are deprecated
+
+Earlier versions of Lumyn Studio sent image sequences as bitmap sequences, folders of numbered BMP files, which `SetImageSequence` plays. Bitmap sequences and `SetImageSequence` are deprecated, and a future firmware release will remove them.
+
+On firmware 4.5 or later, `SetImageSequence` plays the matching `.lla` file without a color tint if the board has one. Otherwise, it plays the existing bitmap sequence. Use `SetLumynAnimation` in new code.
+
+To switch, replace each call and drop `WithColor` and `SetColor`:
+
+| Language | Deprecated | Use |
+|---|---|---|
+| Java | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
+| C++ | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
+| C | `lumyn_SetImageSequence`, `lumyn_SetGroupImageSequence` | `lumyn_SetLumynAnimation`, `lumyn_SetGroupLumynAnimation` |
+
+In simulation, bitmap sequences load from `deploy/connectorx/<sequenceId>/`, then `deploy/<sequenceId>/`, and static bitmaps from `deploy/<path>`, then `deploy/connectorx/<path>`.
 
 ## Matrix zone configuration
 
