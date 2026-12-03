@@ -8,15 +8,15 @@ Export device configurations from Lumyn Studio and deploy them to your device.
 
 ## Export from devices page
 
-Open a device's **Configuration Overview** page, then click **Export configuration** in the toolbar to preview and download JSON.
+Open a device's **Configuration overview** page, then click **Export configuration** in the toolbar to preview and download JSON.
 
 ```{image} ../assets/lumyn-studio/export-configuration.png
 :alt: Export configuration dialog
 ```
 
-If your configuration includes image sequences, check **Include image assets in export** to download a zip with `config.json` at the root and an `animations` folder that holds a Lumyn animation (`.lla`) file for each image sequence, at each matrix size it plays on.
+If your configuration includes image sequences, check **Include image assets in export** to download a ZIP with `config.json` at the root and an `animations` folder that holds a Lumyn animation (`.lla`) file for each image sequence, at each matrix size it plays on.
 
-Use **Download JSON** or **Download ZIP** to save the file. With the device connected, **Send to device** uploads the configuration, and its image sequences, from this dialog. Sending needs firmware 4.3 or later, and firmware 4.5 or later when the configuration has image sequences.
+Use **Download JSON** or **Download ZIP** to save the file. With the device connected, **Send to device** uploads the configuration and its image sequences. You need firmware 4.3 or later to send a configuration, or 4.5 or later if it includes image sequences.
 
 ## Direct upload to device
 

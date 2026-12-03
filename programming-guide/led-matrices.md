@@ -475,7 +475,7 @@ See [Image sequences](../user-guide/image-sequences-matrix) in the Lumyn Studio 
 
 Earlier versions of Lumyn Studio sent image sequences as bitmap sequences, folders of numbered BMP files, which `SetImageSequence` plays. Bitmap sequences and `SetImageSequence` are deprecated, and a future firmware release will remove them.
 
-On firmware 4.5 and later, `SetImageSequence` plays the Lumyn animation with the same ID when the board has one, without the color tint, so robot code that calls it keeps working with configurations from Lumyn Studio. A board's existing bitmap sequences keep playing until that release.
+On firmware 4.5 or later, `SetImageSequence` plays the matching `.lla` file without a color tint if the board has one. Otherwise, it plays the existing bitmap sequence. Use `SetLumynAnimation` in new code.
 
 To switch, replace each call and drop `WithColor` and `SetColor`:
 
