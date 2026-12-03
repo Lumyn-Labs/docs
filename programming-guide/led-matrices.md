@@ -188,6 +188,8 @@ The text builder supports many formatting options for fine-tuned control.
 | `WithYOffset(offset)` | Vertical offset |
 | `RunOnce(bool)` | Run once or loop |
 
+In C, and in C++ on a computer, the directions are `CONNECTORX_MATRIX_TEXT_SCROLL_DIRECTION_LEFT`, `_RIGHT`, `_UP` and `_DOWN`. `LUMYN_MATRIX_TEXT_SCROLL_LEFT` and `LUMYN_MATRIX_TEXT_SCROLL_RIGHT`, the names from SDK 4.2, still work.
+
 ### Custom font and background
 
 ::::{tab-set}
