@@ -337,7 +337,7 @@ because non-compressed the calculated text width were wrong.
 Andreas Merkle (web@blue-andi.de)
 ```
 
-**Used in**: ConnectorX and ConnectorX Animate firmware, and Lumyn Studio's matrix text previews
+**Used in**: ConnectorX and ConnectorX Animate firmware, the WPILib vendordep's simulator, and Lumyn Studio's matrix text previews
 
 ### Adafruit BusIO
 
