@@ -12,6 +12,10 @@ All notable changes to Lumyn Labs products will be documented here.
 
 ### Firmware 4.5
 
+#### Added
+
+- **Matrix text scrolls up and down**: Text sent with the `Up` or `Down` direction enters from the bottom or top edge and moves a pixel at a time, placed across the matrix by its alignment. Earlier firmware scrolls it right. See [Text builder options](programming-guide/led-matrices.md#text-builder-options).
+
 #### Changed
 
 - **Image sequences play as Lumyn animations**: `SetImageSequence` plays the Lumyn animation (`.lla` file) with the same ID when the board has one, without the color tint, so robot code that calls it plays the image sequences Lumyn Studio sends. Otherwise it plays the bitmap sequence, as before.
@@ -21,6 +25,10 @@ All notable changes to Lumyn Labs products will be documented here.
 - **Bitmaps**: Bitmap images and sequences, a configuration's `bitmaps`, are deprecated, and a future firmware release will remove them. See [Bitmap sequences are deprecated](programming-guide/led-matrices.md#bitmap-sequences-are-deprecated).
 
 ### Lumyn Studio
+
+#### Added
+
+- **Matrix text up and down**: In the LED Commander, **Matrix Text Scroll** can scroll text up or down on boards with firmware 4.5 or later, with its preview showing where the board places it.
 
 #### Changed
 

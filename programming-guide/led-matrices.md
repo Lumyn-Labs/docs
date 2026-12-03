@@ -179,12 +179,12 @@ The text builder supports many formatting options for fine-tuned control.
 | `WithFont(font)` | Font selection |
 | `WithBackgroundColor(color)` | Background color |
 | `WithDelay(delay)` | Scroll speed |
-| `WithDirection(dir)` | Scroll direction (`Left`, `Right`) |
+| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up` or `Down`. `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
 | `WithShowBackground(bool)` | Enable background rendering |
-| `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling |
+| `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling. `Up` and `Down` always move a pixel at a time |
 | `WithPingPong(bool)` | Bounce back and forth |
 | `WithNoScroll(bool)` | Static text (use alignment) |
-| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right` |
+| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right`, for static text and text scrolling up or down |
 | `WithYOffset(offset)` | Vertical offset |
 | `RunOnce(bool)` | Run once or loop |
 
