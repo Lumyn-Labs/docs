@@ -408,13 +408,13 @@ m_animate.SetLumynAnimation("robot-eyes_32x8")
 :::{tab-item} Python
 :sync: python
 ```python
-# Python SDK 4.4 adds set_lumyn_animation. Until then, on firmware 4.5 and
-# later, set_image_sequence plays the image sequence's .lla file.
-cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
+# Loop "robot-eyes" on one matrix
+cx_animate.leds.set_lumyn_animation("robot-eyes_32x8") \
     .for_zone("front-matrix") \
     .run_once(False)
 
-cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
+# Play it once on every matrix in a group
+cx_animate.leds.set_lumyn_animation("robot-eyes_32x8") \
     .for_group("all-matrices") \
     .run_once(True)
 ```
@@ -485,6 +485,7 @@ To switch, replace each call and drop `WithColor` and `SetColor`:
 |---|---|---|
 | Java | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
 | C++ | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
+| Python | `set_image_sequence(id)` | `set_lumyn_animation(id)` |
 | C | `lumyn_SetImageSequence`, `lumyn_SetGroupImageSequence` | `lumyn_SetLumynAnimation`, `lumyn_SetGroupLumynAnimation` |
 
 In simulation, bitmap sequences load from `deploy/connectorx/<sequenceId>/`, then `deploy/<sequenceId>/`, and static bitmaps from `deploy/<path>`, then `deploy/connectorx/<path>`.

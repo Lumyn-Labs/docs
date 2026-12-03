@@ -8,6 +8,20 @@ All notable changes to Lumyn Labs products will be documented here.
 
 ---
 
+## December 11, 2026
+
+### Python SDK 4.4
+
+#### Added
+
+- **`set_lumyn_animation`**: Plays a Lumyn animation (`.lla` file), such as an image sequence from Lumyn Studio, on a zone or group: `leds.set_lumyn_animation("robot-eyes_32x8").for_zone("front-matrix").execute()`. It needs firmware 4.3 or later. See [Image sequences](programming-guide/led-matrices.md#image-sequences).
+
+#### Deprecated
+
+- **`set_image_sequence`**, with bitmap sequences. Use `set_lumyn_animation`. On firmware 4.5 and later, `set_image_sequence` plays the Lumyn animation with the same ID when the board has one.
+
+---
+
 ## December 1, 2026
 
 ### Firmware 4.5
