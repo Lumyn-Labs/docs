@@ -4,8 +4,6 @@ hide-toc: true
 
 # Troubleshooting and FAQ
 
-Find solutions to common issues and answers to frequent questions. This guide helps you diagnose problems and get the support you need.
-
 ## Troubleshooting guide
 
 ### Unable to connect using Lumyn Studio
@@ -13,7 +11,7 @@ Find solutions to common issues and answers to frequent questions. This guide he
 #### 1. Verify the device has fully booted
 
 - The status LED breathes blue when the board is ready. See [Status LED](hardware-wiring-and-power.md#status-led) for what the other colors mean.
-- If it doesn't, power-cycle the device. If running custom firmware, try flashing official firmware (see [Flashing official firmware](#flashing-official-firmware) below).
+- If it doesn't, power-cycle the device. If running custom firmware, try flashing official firmware (see [Flash official firmware](#flash-official-firmware) below).
 
 #### 2. Check your USB cable
 
@@ -22,44 +20,18 @@ Find solutions to common issues and answers to frequent questions. This guide he
 
 If the device is not listed, try a different USB cable.
 
-#### 3. Update Lumyn Studio
-
-- Force refresh with CTRL+F5 to ensure the latest version is loaded.
-
-#### 4. Install correct USB drivers (Windows)
+#### 3. Install correct USB drivers (Windows)
 
 - Download and run [Zadig](https://zadig.akeo.ie/)
 - Options > List All Devices
 - Select TinyUSB Serial Interface 0
 - Install USB CDC driver, then reconnect the device.
 
-#### 5. Connecting via SDK (Python, WPILib, C/C++)
+#### 4. Connect from an SDK (Python, WPILib, C/C++)
 
 - **Check port name**: Use Device Manager on Windows, `ls /dev/ttyACM*` on Linux, or `ls /dev/cu.usbmodem*` on macOS. From Python, `lumyn_sdk.list_available_ports()` lists every serial port.
 - **Check permissions**: On Linux, add your user to the `dialout` group: `sudo usermod -a -G dialout $USER`
 - **Try a different port**: Some USB hubs may cause issues
-
----
-
-### Device config larger than 4KB fails to apply
-
-```{admonition} Status: Fixed in firmware 4.3+
-:class: tip
-Device firmware **4.3** and above supports large configurations over USB. Use **Send to Device** in the **Export Configuration** dialog in Lumyn Studio; stream upload applies configs that exceed the older ~4KB USB apply limit.
-```
-
-On firmware **older than 4.3**, applying a configuration larger than ~4KB will fail.
-
-#### Resolution
-
-On firmware **4.3** and newer, use **Send to Device** from the **Export Configuration** dialog in Lumyn Studio.
-
-If you cannot upgrade yet, or upload still fails, copy the configuration file directly to the device's SD card instead of applying over USB:
-
-1. Export your configuration from Lumyn Studio
-2. Copy the `config.json` file to the microSD root
-3. Insert the microSD card into the device and restart
-4. The device will load the configuration on boot
 
 ---
 
@@ -76,10 +48,10 @@ If you cannot upgrade yet, or upload still fails, copy the configuration file di
 - For image sequences, export with assets and copy the folders to the microSD root.
 - To check each field, see the [Configuration file reference](config-reference).
 
-#### 3. Confirm the device is receiving 12V power
+#### 3. Confirm the device is receiving 12 V power
 
 - +12V IN to positive, GND to ground.
-- Do not power the LED strip/matrix separately; the device regulates 5V for LEDs.
+- Do not power the LED strip/matrix separately; the device regulates 5 V for LEDs.
 - FRC: Power from PDP/PDH, not VRM.
 
 #### 4. Ensure proper LED connection
@@ -99,9 +71,9 @@ If you cannot upgrade yet, or upload still fails, copy the configuration file di
 
 ---
 
-### Flashing official firmware
+### Flash official firmware
 
-If you need to flash or update firmware, see [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode) and the flashing steps after it.
+If you need to flash or update firmware, see [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode) and the flashing steps after it.
 
 ---
 
@@ -109,7 +81,7 @@ If you need to flash or update firmware, see [Entering bootloader mode](drivers-
 
 ### Why can't Lumyn Studio find my device?
 
-- Use a Chromium-based browser that supports Web Serial.
+- Use a browser that supports Web Serial, such as Chrome, Edge, or Firefox.
 - Try a different USB cable that supports data.
 - Install drivers on Windows (see [Troubleshooting guide](#troubleshooting-guide) above).
 
@@ -120,16 +92,16 @@ Install the SDK with uv. See [Getting started (Python)](programming-guide/gettin
 ### My LEDs don't light up. What should I check?
 
 - Ensure microSD is FAT32 and config.json is in the root.
-- Verify +12V IN and GND wiring; device regulates 5V for LEDs.
+- Verify +12V IN and GND wiring; device regulates 5 V for LEDs.
 - Confirm DATA to the correct pin, and try a known-good WS2812B strip/matrix.
 
 ### How do I export and deploy a configuration?
 
-- Open a device's **Configuration Overview** page and click **Export Configuration** in the toolbar.
+- Open a device's **Configuration overview** page and click **Export configuration** in the toolbar.
 - Optionally include image assets to get a zip with folders.
 - Copy config.json (and any image folders) to the microSD root.
 
-If you need a default empty config to start with, see [Minimal configuration](config-reference.md#minimal-configuration) in the configuration file reference.
+If you need a default empty configuration to start with, see [Minimal configuration](config-reference.md#minimal-configuration) in the configuration file reference.
 
 ### What LED types are supported?
 
@@ -141,36 +113,9 @@ If you need a default empty config to start with, see [Minimal configuration](co
 
 ---
 
-## Common issues quick reference
-
-**Device won't connect:**
-1. Check [Unable to connect using Lumyn Studio](#unable-to-connect-using-lumyn-studio) section above
-2. Verify USB cable supports data transfer
-3. Install drivers on Windows (see [Drivers and firmware](drivers-and-firmware))
-
-**LEDs not working:**
-1. Check [LED Strip or Matrix Not Responding](#led-strip-or-matrix-not-responding) section above
-2. Verify microSD card is FAT32 formatted
-3. Ensure config.json is in microSD root
-4. Check power and data wiring
-
-**Configuration not loading:**
-1. Verify config.json is in microSD root (not in a subfolder)
-2. Check file format is valid JSON
-3. Ensure image sequences are in correct folders if used
-4. See [Saving and exporting configurations](user-guide/saving-and-exporting-configurations)
-
-**Need to update firmware:**
-1. See [Updating firmware](drivers-and-firmware.md#updating-firmware).
-
----
-
 ## Support and contact information
 
-Need help? Try these options:
-
-- **Documentation**: Browse this site's [User guide](user-guide/index), [Programming guide](programming-guide/index), and [Troubleshooting and FAQ](troubleshooting-faq) sections.
-- **Email**: [support@lumynlabs.com](mailto:support@lumynlabs.com)
+Need help? Email [support@lumynlabs.com](mailto:support@lumynlabs.com).
 
 For urgent hardware issues, include:
 

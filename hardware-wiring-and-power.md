@@ -4,7 +4,7 @@ hide-toc: true
 
 # Hardware, wiring, and power
 
-This page describes the connectors on ConnectorX and ConnectorX Animate and how to power and wire them on a robot. Connector labels in this page are the labels printed on the board.
+Power and wire ConnectorX and ConnectorX Animate. Connector names on this page are the labels printed on the board.
 
 ## Power
 
@@ -80,7 +80,7 @@ ConnectorX Animate has no Qwiic port and no SPI, UART, DIO, or AIO headers. Conn
 - **microSD slot**: holds the configuration file and image files. Format the card as FAT32; see the [Quick start guide](quick-start).
 - **USB-C port**: connects to the robot controller or a computer.
 - **RST** button: restarts the board.
-- **BOOTSEL** button: puts the board in bootloader mode for a firmware update; see [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode).
+- **BOOTSEL** button: puts the board in bootloader mode for a firmware update; see [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).
 - Indicator LEDs:
   - **PWR**: lights when the board's 3.3 V logic supply is on.
   - **ALV**: turned on by the firmware when it starts.
@@ -96,4 +96,4 @@ ConnectorX Animate has no Qwiic port and no SPI, UART, DIO, or AIO headers. Conn
 | Red, blinking twice a second | The board reported a fatal error. Connect in Lumyn Studio to see it, or restart the board. |
 | Magenta, three quick flashes once a second | No microSD card. The board restarts every few seconds to look for one. |
 
-The configuration lives on the microSD card, so the board doesn't start without one. While it looks for a card, it can't connect to Lumyn Studio. Put in a FAT32 card and the board starts on its own. You can still update firmware in bootloader mode; see [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode).
+The configuration lives on the microSD card, so the board doesn't start without one. While it looks for a card, it can't connect to Lumyn Studio. Put in a FAT32 card and the board starts on its own. You can still update firmware in bootloader mode; see [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).

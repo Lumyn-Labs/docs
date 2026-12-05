@@ -20,13 +20,13 @@ Configure hardware layout and I/O before you create animations.
 
 **When to use**: First time using Lumyn Studio or you need to understand the interface.
 
-Learn how to access Lumyn Studio, navigate the interface, connect to your device, and create your first configuration. Covers tabs, the Connected Device Panel, and initial device setup.
+Learn how to access Lumyn Studio, navigate the interface, connect to your device, and create your first configuration. Covers tabs, the device dialog, and initial device setup.
 
 #### [Zones and zone groups](zones-and-zone-groups)
 
 **When to use**: You need to divide channels into sections or control multiple zones together.
 
-Create zones on a channel and groups that control multiple zones at once. Essential for complex LED setups.
+Create zones on a channel and groups that control multiple zones at once.
 
 #### [Modules](modules)
 
@@ -34,7 +34,7 @@ Create zones on a channel and groups that control multiple zones at once. Essent
 
 Browse official modules, add modules to your configuration, and create custom modules. Covers finding, configuring, and integrating modules.
 
-### Creating content
+### Create content
 
 Build what appears on your LEDs.
 
@@ -50,21 +50,21 @@ Combine built-in animations, such as Blink, Chase, Fire, Confetti, and Plasma, i
 
 Import images or GIFs, or start from a blank canvas. Create keyframe-animated sequences with vector shapes, text, and images in the Motion Editor.
 
-### Managing and deploying
+### Manage and deploy
 
 Run the app day-to-day and get configurations onto hardware.
 
 #### [Device settings and management](device-settings-and-management)
 
-**When to use**: Managing connections, viewing logs, sending test commands, or changing Studio settings.
+**When to use**: Managing connections, viewing logs, sending test commands, or changing Lumyn Studio settings.
 
-Use the Connected Device Panel for events, module data, LED Commander, and logs. Adjust team number, cache refresh, and optional developer settings (debug mode and experiments) from the Settings tab.
+Use the device dialog for events, module data, LED Commander, and logs. Adjust team number, cache refresh, and optional developer settings (debug mode and experiments) from the Settings tab.
 
 #### [Saving and exporting configurations](saving-and-exporting-configurations)
 
 **When to use**: Ready to deploy your configuration or share it with your team.
 
-Export JSON or zip (with assets), use Send to Device when supported, or copy files to the microSD card.
+Export JSON or zip (with assets), use Send to device when supported, or copy files to the microSD card.
 
 ## Key concepts
 
@@ -77,31 +77,15 @@ A quick glossary of common terms used throughout the docs and Lumyn Studio:
 - **Strip zone**: A linear sequence of LEDs.
 - **Matrix zone**: A 2D grid of LEDs, used with image sequences and text.
 - **Group**: A collection of zones controlled together.
-- **Animation**: A built-in effect (for example Blink, Chase, Fire, Confetti, Plasma, Heartbeat). Lumyn Studio includes 26 built-in animations.
+- **Animation**: A built-in effect (for example Blink, Chase, Fire, Confetti, Plasma, Heartbeat). Lumyn Studio includes 37 built-in animations.
 - **Animation sequence**: An ordered list of animations with timings and parameters.
 - **Image sequence**: A timeline-based animation of vector shapes, text, and images, rendered as frames for a matrix zone.
 - **LLA (Lumyn LED Animation)**: A compact animation file format (`.lla`) for matrix zones. Exported from Lumyn Studio when your configuration includes image sequences.
 - **DirectLED**: A mode for high-frequency per-pixel LED control from robot code, bypassing built-in animations. Uses compression for efficiency.
 - **Vendordep (Vendor Dependency)**: A WPILib mechanism for adding third-party libraries to FRC robot projects. The Lumyn Labs vendordep provides Java and C++ APIs for controlling ConnectorX devices.
 - **Module**: An extension providing data or behavior via I2C/SPI/UART/digital/analog.
-- **Polling Rate**: How often (in milliseconds) a module reads data from its sensor and reports it to the host.
+- **Polling rate**: How often (in milliseconds) a module reads data from its sensor and reports it to the host.
 - **Brightness Auto**: Device-managed brightness based on LED count and power constraints.
-
-## Common workflows
-
-**Setting up a new device:**
-1. [Getting started with Lumyn Studio](getting-started-with-lumyn-studio) → Connect device and create channels/zones
-2. [Animation sequences](animation-sequences) or [Image sequences](image-sequences-matrix) → Create content
-3. [Saving and exporting configurations](saving-and-exporting-configurations) → Deploy to device
-
-**Adding sensors:**
-1. [Modules](modules) → Browse and add modules
-2. [Device settings and management](device-settings-and-management) → Monitor module data
-
-**Creating complex LED effects:**
-1. [Zones and zone groups](zones-and-zone-groups) → Organize your LEDs
-2. [Animation sequences](animation-sequences) → Create sequences
-3. [Image sequences (matrix)](image-sequences-matrix) → Create matrix content
 
 ```{toctree}
 :caption: Setup and configuration
@@ -114,7 +98,7 @@ modules
 ```
 
 ```{toctree}
-:caption: Creating content
+:caption: Create content
 :maxdepth: 1
 :hidden:
 
@@ -123,7 +107,7 @@ image-sequences-matrix
 ```
 
 ```{toctree}
-:caption: Managing and deploying
+:caption: Manage and deploy
 :maxdepth: 1
 :hidden:
 

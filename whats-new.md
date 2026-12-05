@@ -4,7 +4,7 @@ hide-toc: true
 
 # What's new in 2027
 
-This release brings firmware 4.4, a refreshed Lumyn Studio, and a vendordep for WPILib 2027 on SystemCore. Read [Upgrading from 2026](#upgrading-from-2026) before you update a board or a robot project.
+This release brings firmware 4.4, a refreshed Lumyn Studio, and a vendordep for WPILib 2027 on Systemcore. Read [Upgrading from 2026](#upgrade-from-2026) before you update a board or a robot project.
 
 ---
 
@@ -24,7 +24,7 @@ All 26 earlier animations now play on matrix zones, sized to the zone. Before 4.
 
 LEDs now show the color you picked. Dim and middle colors aren't washed out, grays stay gray, and a dimmed color keeps its hue.
 
-### Live config
+### Live configuration
 
 A configuration you upload is used at once, with no restart, and is saved for the next power-up. Zones that didn't change keep playing. A configuration the board can't parse is refused, and the saved one keeps running. See [Configurations the board refuses](config-reference.md#configurations-the-board-refuses).
 
@@ -39,19 +39,19 @@ If the firmware crashes, the board reboots and reports what failed instead of fr
 Lumyn Studio has a new look, new navigation, and redesigned device, module, sequence, and image pages. See the [Lumyn Studio guide](user-guide/index).
 
 - **Live LED preview**: The preview shows what the selected zone is displaying, read from the board. It needs firmware 4.4.
-- **Animation previews**: Studio previews all 37 animations, on strips and on matrices, with the same animation code as the board.
-- **Code page**: Each device has a Code page with Java and C++ snippets for its zones, groups, and sequences. The snippets are for WPILib 2027 on SystemCore.
-- **Live config**: With firmware 4.4, an uploaded configuration is used at once. Studio reads it back to confirm, and tells you if the board refused it and kept its saved one.
+- **Animation previews**: Lumyn Studio previews all 37 animations, on strips and on matrices, with the same animation code as the board.
+- **Code page**: Each device has a Code page with Java and C++ snippets for its zones, groups, and sequences. The snippets are for WPILib 2027 on Systemcore.
+- **Live configuration**: With firmware 4.4, an uploaded configuration is used at once. Lumyn Studio reads it back to confirm, and tells you if the board refused it and kept its saved one.
 
 ---
 
-## WPILib 2027 and SystemCore
+## WPILib 2027 and Systemcore
 
-The vendordep builds against WPILib 2027 and runs on SystemCore. Robot projects use GradleRIO 2027.0.0-alpha-8 and Java 25. See [Getting started with the WPILib vendordep](programming-guide/getting-started-wpilib).
+The vendordep builds against WPILib 2027 and runs on Systemcore. Robot projects use GradleRIO 2027.0.0-alpha-8 and Java 25. See [Getting started with the WPILib vendordep](programming-guide/getting-started-wpilib).
 
 ### ApplyConfiguration returns a ConfigResult
 
-`ApplyConfiguration` returns a `ConfigResult` at once and never blocks the robot thread. Check it later to see whether the board is running the configuration. See [Applying configuration](programming-guide/device-configuration.md#applying-configuration).
+`ApplyConfiguration` returns a `ConfigResult` at once and never blocks the robot thread. Check it later to see whether the board is running the configuration. See [Applying configuration](programming-guide/device-configuration.md#apply-a-configuration).
 
 ::::{tab-set}
 :sync-group: language
@@ -137,13 +137,13 @@ See [Animation builder](programming-guide/led-animations.md#animation-builder).
 
 ---
 
-## Coming soon: Lumyn Studio for SystemCore
+## Coming soon: Lumyn Studio for Systemcore
 
-A stripped-down version of Lumyn Studio that you open from the SystemCore, with no USB cable to your laptop, is coming soon. It will inspect a board's configuration, send LED commands, and show module data. It can't change a configuration or update firmware. We don't have a date yet.
+A stripped-down version of Lumyn Studio that you open from the Systemcore, with no USB cable to your laptop, is coming soon. It will inspect a board's configuration, send LED commands, and show module data. It can't change a configuration or update firmware. We don't have a date yet.
 
 ---
 
-## Upgrading from 2026
+## Upgrade from 2026
 
 ### Before you update a board
 
@@ -151,10 +151,9 @@ A stripped-down version of Lumyn Studio that you open from the SystemCore, with 
 
 ### Before you update robot code
 
-- **Use WPILib 2027 and SystemCore.** The vendordep needs WPILib 2027.0.0-alpha-8 and Java 25. roboRIO robots stay on the 2026 vendordep. Apply WPILib's own 2027 renames: `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer` in Java, and `wpi::util::Color` and `wpi::units::millisecond_t` in C++.
-- **Use builders.** The direct calls that take a zone or group ID are removed: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("front")`, `SetText("HI").ForZone("matrix")`, or `SetImageSequence("id").ForZone("matrix")`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
+- **Use WPILib 2027 and Systemcore.** The vendordep needs WPILib 2027.0.0-alpha-8 and Java 25. roboRIO robots stay on the 2026 vendordep. Apply WPILib's own 2027 renames: `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer` in Java, and `wpi::util::Color` and `wpi::units::millisecond_t` in C++.
+- **Use builders.** The direct calls that take a zone or group ID are removed: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber")`, `SetText("HI").ForZone("front-matrix")`, or `SetImageSequence("robot").ForZone("front-matrix")`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
 - **Handle the ConfigResult.** Code that ignores it still compiles. With a board older than firmware 4.4, `ApplyConfiguration` restarts the board first.
 - **Use public C++ names.** Names in `lumyn::internal` are removed. Use `lumyn::event::Event`, `lumyn::config::NetworkType`, and `lumyn::led::MatrixTextScrollDirection`. In Java, use `ConfigBuilder` instead of `LumynDeviceConfig.Builder`.
-- **Don't expect UART on SystemCore yet.** `Connect(UARTPort...)` logs an error and returns `false`. Connect over USB. See [UART connection](programming-guide/connecting-to-devices.md#uart-connection-connectorx-only).
 
 The [changelog](changelog) lists every change in this release. If you hit a problem, see the [troubleshooting FAQ](troubleshooting-faq) or write to [support@lumynlabs.com](mailto:support@lumynlabs.com).

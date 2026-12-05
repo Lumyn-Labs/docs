@@ -4,17 +4,15 @@ hide-toc: true
 
 # Modules
 
-The Lumyn Labs Module ecosystem allows you to easily integrate sensor and peripheral data into your applications without writing custom code.
+Modules read sensors and other peripherals connected to the board, and send their data to your code.
 
-## Overview
-
-The Modules page lists available modules and allows you to filter by category or search. Don't see a module for your sensor or peripheral? Use **Create Module** to author a custom module.
+The Modules page lists available modules and allows you to filter by category or search. Don't see a module for your sensor or peripheral? Use **Create module** to author a custom module.
 
 ```{image} ../assets/lumyn-studio/modules-page/modules-page.png
 :alt: Modules Page
 ```
 
-Click a module to open its detail page. Every module specifies its category, supported interfaces, configurable fields, and source code. Use **Back to Modules** to return to the catalog.
+Click a module to open its detail page. Every module specifies its category, supported interfaces, configurable fields, and source code. Use **Back to modules** to return to the catalog.
 
 ```{image} ../assets/lumyn-studio/modules-page/module-preview.png
 :alt: Module Preview
@@ -22,10 +20,10 @@ Click a module to open its detail page. Every module specifies its category, sup
 
 ## Add a module to a device
 
-From a module's detail view, click **Add to Device**. The form is organized into:
+From a module's detail view, click **Add to device**. The form is organized into:
 
 - **Provisioning**: Module ID, target device, and connection type.
-- **Behavior**: **Enable Polling** and **Polling Rate (ms)**.
+- **Behavior**: **Enable polling** and **Polling rate**.
 - **Configuration**: Dynamic fields defined by the module (pins, options, and so on).
 
 Connection type options are filtered by the selected device's supported interfaces. Configuration fields appear when the module defines configuration options and a target device is selected.
@@ -34,21 +32,21 @@ Connection type options are filtered by the selected device's supported interfac
 :alt: Add a Module
 ```
 
-## Creating a custom module
+## Create a custom module
 
-To create a custom module, navigate to the Modules page and click **Create Module**.
+To create a custom module, navigate to the Modules page and click **Create module**.
 
 ```{image} ../assets/lumyn-studio/modules-page/create-module.png
 :alt: Create Module Dialog
 ```
 
-In the **Create Custom Module** dialog, enter a **Module ID** and optional **Display Name**, then click **Create Module**. The Module ID must be PascalCase (for example, `TemperatureSensor`). New modules open in the edit workspace so you can start defining behavior and configuration fields.
+In the **Create custom module** dialog, enter a **Module ID** and optional **Display name**, then click **Create module**. The Module ID must be PascalCase (for example, `TemperatureSensor`). New modules open in the edit workspace so you can start defining behavior and configuration fields.
 
 ```{image} ../assets/lumyn-studio/modules-page/module-editor.png
 :alt: Module Editor
 ```
 
-Studio provides two detail experiences:
+Lumyn Studio provides two detail experiences:
 
 - **Catalog module detail**: A read-focused view with **Overview**, **README**, **Data**, and **Source**.
 - **Custom module editor**: An authoring view with **Preview** and **Edit** modes and five sections:
@@ -59,7 +57,7 @@ Studio provides two detail experiences:
 - **Data**: Define the module's payload data structure and configuration fields.
 - **Source**: View generated source artifacts for use in custom firmware.
 
-For custom modules, **Add to Device** is available from preview mode after saving changes (it is hidden while editing or when there are unsaved edits).
+For custom modules, **Add to device** is available from preview mode after saving changes (it is hidden while editing or when there are unsaved edits).
 
 ### Module data
 

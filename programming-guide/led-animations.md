@@ -6,7 +6,7 @@ hide-toc: true
 
 Control LED strips with solid colors, built-in animations, and animation sequences.
 
-## Setting colors
+## Set colors
 
 Display a solid color on a zone or group using the `Fill` animation.
 
@@ -95,7 +95,7 @@ Display a solid color on multiple zones:
 
 ```java
 cXAnimate.leds.SetAnimation(Animation.Fill)
-    .ForGroup("all-climbers")
+    .ForGroup("climbers")
     .WithColor(new Color(0, 1.0, 0))
     .WithDelay(Units.Milliseconds.of(0))
     .RunOnce(false);
@@ -106,7 +106,7 @@ cXAnimate.leds.SetAnimation(Animation.Fill)
 
 ```cpp
 m_animate.SetAnimation(lumyn::led::Animation::Fill)
-    .ForGroup("all-climbers")
+    .ForGroup("climbers")
     .WithColor(wpi::util::Color{0, 255, 0})
     .WithDelay(0_ms)
     .RunOnce(false);
@@ -119,7 +119,7 @@ m_animate.SetAnimation(lumyn::led::Animation::Fill)
 from lumyn_sdk import Animation
 
 cx_animate.leds.set_animation(Animation.Fill) \
-    .for_group("all-climbers") \
+    .for_group("climbers") \
     .with_color((0, 255, 0)) \
     .with_delay(0) \
     .run_once(False)
@@ -131,7 +131,7 @@ cx_animate.leds.set_animation(Animation.Fill) \
 
 ```cpp
 cx.SetAnimation(lumyn::led::Animation::Fill)
-    .ForGroup("all-climbers")
+    .ForGroup("climbers")
     .WithColor({0, 255, 0})
     .WithDelay(0)
     .RunOnce(false);
@@ -143,7 +143,7 @@ cx.SetAnimation(lumyn::led::Animation::Fill)
 
 ```c
 lumyn_color_t green = {0, 255, 0};
-lumyn_SetGroupAnimation(LUMYN_BASE_PTR(&cx), "all-climbers",
+lumyn_SetGroupAnimation(LUMYN_BASE_PTR(&cx), "climbers",
     LUMYN_ANIMATION_FILL, green, 0, false, false);
 ```
 :::
@@ -151,7 +151,7 @@ lumyn_SetGroupAnimation(LUMYN_BASE_PTR(&cx), "all-climbers",
 
 ## Built-in animations
 
-Use the builder API to configure and play animations. The builder pattern provides a fluent interface for setting animation parameters.
+Use the builder API to configure and play animations.
 
 ### Available animations
 
@@ -160,7 +160,7 @@ There are 37 built-in animations, plus `None`. The last 11 in the table, from `S
 | Animation | Description |
 |-----------|-------------|
 | `None` | No animation |
-| `Fill` | Solid fill — use this to display a solid color on a zone |
+| `Fill` | Solid fill. Use this to display a solid color on a zone |
 | `Blink` | On/off blinking |
 | `Breathe` | Smooth fade in/out |
 | `Chase` | Moving dot pattern |
@@ -202,7 +202,7 @@ There are 37 built-in animations, plus `None`. The last 11 in the table, from `S
 The builder API follows this pattern:
 
 1. Call `SetAnimation(animation)` with your chosen animation
-2. Target a zone with `ForZone("zone-id")` or group with `ForGroup("group-id")`
+2. Target a zone with `ForZone("left-climber")` or group with `ForGroup("climbers")`
 3. Set color with `WithColor(color)`
 4. Set timing with `WithDelay(delay)`
 5. Optionally set `Reverse(bool)` for direction
@@ -223,7 +223,7 @@ import org.wpilib.util.Color;
 import org.wpilib.units.Units;
 import com.lumynlabs.domain.led.Animation;
 
-// Gold chase animation, 40ms between frames, looping
+// Gold chase animation, 40 ms between frames, looping
 cXAnimate.leds.SetAnimation(Animation.Chase)
     .ForZone("left-climber")
     .WithColor(new Color(0.78, 0.47, 0.06))  // Gold
@@ -233,15 +233,14 @@ cXAnimate.leds.SetAnimation(Animation.Chase)
 
 // Red chase on a group, reversed, runs once
 cXAnimate.leds.SetAnimation(Animation.Chase)
-    .ForGroup("right-climber")
+    .ForGroup("climbers")
     .WithColor(new Color(1.0, 0, 0))
     .WithDelay(Units.Milliseconds.of(40))
     .Reverse(true)
     .RunOnce(true);
 
-// Rainbow roll animation
 cXAnimate.leds.SetAnimation(Animation.RainbowRoll)
-    .ForZone("front")
+    .ForZone("left-climber")
     .WithColor(new Color(1.0, 1.0, 1.0))  // Color tint
     .WithDelay(Units.Milliseconds.of(50))
     .Reverse(false)
@@ -259,7 +258,7 @@ cXAnimate.leds.SetAnimation(Animation.RainbowRoll)
 
 using lumyn::led::Animation;
 
-// Gold chase animation, 40ms between frames, looping
+// Gold chase animation, 40 ms between frames, looping
 m_animate.SetAnimation(Animation::Chase)
     .ForZone("left-climber")
     .WithColor(wpi::util::Color{200, 120, 15})
@@ -269,15 +268,14 @@ m_animate.SetAnimation(Animation::Chase)
 
 // Red chase on a group, reversed, runs once
 m_animate.SetAnimation(Animation::Chase)
-    .ForGroup("right-climber")
+    .ForGroup("climbers")
     .WithColor(wpi::util::Color{255, 0, 0})
     .WithDelay(40_ms)
     .Reverse(true)
     .RunOnce(true);
 
-// Rainbow roll animation
 m_animate.SetAnimation(Animation::RainbowRoll)
-    .ForZone("front")
+    .ForZone("left-climber")
     .WithColor(wpi::util::Color{255, 255, 255})
     .WithDelay(50_ms)
     .Reverse(false)
@@ -288,7 +286,7 @@ m_animate.SetAnimation(Animation::RainbowRoll)
 ```python
 from lumyn_sdk import Animation
 
-# Gold chase animation, 40ms between frames, looping
+# Gold chase animation, 40 ms between frames, looping
 cx_animate.leds.set_animation(Animation.Chase) \
     .for_zone("left-climber") \
     .with_color((200, 120, 15)) \
@@ -298,15 +296,14 @@ cx_animate.leds.set_animation(Animation.Chase) \
 
 # Red chase on a group, reversed, runs once
 cx_animate.leds.set_animation(Animation.Chase) \
-    .for_group("right-climber") \
+    .for_group("climbers") \
     .with_color((255, 0, 0)) \
     .with_delay(40) \
     .reverse(True) \
     .run_once(True)
 
-# Rainbow roll animation
 cx_animate.leds.set_animation(Animation.RainbowRoll) \
-    .for_zone("front") \
+    .for_zone("left-climber") \
     .with_color((255, 255, 255)) \
     .with_delay(50) \
     .reverse(False) \
@@ -318,7 +315,7 @@ cx_animate.leds.set_animation(Animation.RainbowRoll) \
 ```cpp
 #include <lumyn/cpp/connectorXVariant/ConnectorXAnimate.hpp>
 
-// Gold chase animation, 40ms between frames, looping
+// Gold chase animation, 40 ms between frames, looping
 cx.SetAnimation(lumyn::led::Animation::Chase)
     .ForZone("left-climber")
     .WithColor({200, 120, 15})
@@ -328,7 +325,7 @@ cx.SetAnimation(lumyn::led::Animation::Chase)
 
 // Red chase on a group, reversed, runs once
 cx.SetAnimation(lumyn::led::Animation::Chase)
-    .ForGroup("right-climber")
+    .ForGroup("climbers")
     .WithColor({255, 0, 0})
     .WithDelay(40)
     .Reverse(true)
@@ -360,67 +357,56 @@ Animation sequences **play once** and stop. They do not loop. After the last ste
 Starting a new animation with `SetAnimation` while a sequence is playing will **cancel the sequence** and replace it with the new animation.
 ```
 
-### Playing a sequence
+### Play a sequence
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
-// Play the "intake-sequence" on the "intake" zone
-cXAnimate.leds.SetAnimationSequence("intake", "intake-sequence");
+cXAnimate.leds.SetAnimationSequence("left-climber", "celebrate");
 
 // Play on a group of zones
-cXAnimate.leds.SetGroupAnimationSequence("all-intake", "intake-sequence");
+cXAnimate.leds.SetGroupAnimationSequence("climbers", "celebrate");
 ```
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
-// Play the "intake-sequence" on the "intake" zone
-m_animate.SetAnimationSequence("intake", "intake-sequence");
+m_animate.SetAnimationSequence("left-climber", "celebrate");
 
 // Play on a group of zones
-m_animate.SetGroupAnimationSequence("all-intake", "intake-sequence");
+m_animate.SetGroupAnimationSequence("climbers", "celebrate");
 ```
 :::
 :::{tab-item} Python
 ```python
-# Play the "intake-sequence" on the "intake" zone
-cx_animate.leds.set_animation_sequence("intake", "intake-sequence")
+cx_animate.leds.set_animation_sequence("left-climber", "celebrate")
 
 # Play on a group of zones
-cx_animate.leds.set_group_animation_sequence("all-intake", "intake-sequence")
+cx_animate.leds.set_group_animation_sequence("climbers", "celebrate")
 ```
 :::
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
-cx.SetAnimationSequence("intake", "intake-sequence");
-cx.SetGroupAnimationSequence("all-intake", "intake-sequence");
+cx.SetAnimationSequence("left-climber", "celebrate");
+cx.SetGroupAnimationSequence("climbers", "celebrate");
 ```
 :::
 :::{tab-item} C
 ```c
-lumyn_SetAnimationSequence(LUMYN_BASE_PTR(&cx), "intake", "intake-sequence");
-lumyn_SetGroupAnimationSequence(LUMYN_BASE_PTR(&cx), "all-intake", "intake-sequence");
+lumyn_SetAnimationSequence(LUMYN_BASE_PTR(&cx), "left-climber", "celebrate");
+lumyn_SetGroupAnimationSequence(LUMYN_BASE_PTR(&cx), "climbers", "celebrate");
 ```
 :::
 ::::
 
-### Creating sequences
+### Create sequences
 
 Animation sequences are typically created in Lumyn Studio:
 
-1. Open the **Animation Sequences** tab
+1. Open the **Animation sequences** tab
 2. Click **Create sequence**
 3. Add steps with animations, colors, delays, and repeat counts
 4. Use the preview to visualize the sequence
 5. Save and export to your device
 
 See [Animation sequences](../user-guide/animation-sequences) in the Lumyn Studio guide for details.
-
-## Zones vs groups
-
-Understanding zones and groups is key to effective LED control:
-
-**Zone**: A logical subsection of a channel that you control independently. Configured in Lumyn Studio with an ID like `"left-climber"` or `"front"`.
-
-**Group**: A collection of zones that receive the same command simultaneously. Groups are configured in Lumyn Studio and referenced by their group ID.

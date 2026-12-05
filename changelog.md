@@ -8,17 +8,17 @@ All notable changes to Lumyn Labs products will be documented here.
 
 ---
 
-## December 1, 2026
+## December 3, 2026
 
 ### Firmware 4.5
 
 #### Added
 
-- **Matrix text scrolls up and down**: Text sent with the `Up` or `Down` direction enters from the bottom or top edge and moves a pixel at a time, placed across the matrix by its alignment. Earlier firmware scrolls it right. See [Text builder options](programming-guide/led-matrices.md#text-builder-options).
+- **Matrix text scrolls up and down**: Text sent with the `Up` or `Down` direction enters from the bottom or top edge and moves a pixel at a time. See [Text builder options](programming-guide/led-matrices.md#text-builder-options).
 
 #### Changed
 
-- **Image sequences play as Lumyn animations**: `SetImageSequence` plays the Lumyn animation (`.lla` file) with the same ID when the board has one, without the color tint, so robot code that calls it plays the image sequences Lumyn Studio sends. Otherwise it plays the bitmap sequence, as before.
+- **Image sequences play as Lumyn animations**: `SetImageSequence` plays the Lumyn animation (`.lla` file) with the same ID when the board has one, so robot code that calls it plays the image sequences Lumyn Studio sends.
 
 #### Deprecated
 
@@ -45,6 +45,28 @@ All notable changes to Lumyn Labs products will be documented here.
 
 - **Image sequence calls**: `SetImageSequence` and `ImageSequenceBuilder`, the `ConfigBuilder` bitmap methods (`addBitmap` and `BitmapBuilder` in Java, `AddBitmap` in C++), and `lumyn_SetImageSequence` and `lumyn_SetGroupImageSequence` in C. Use `SetLumynAnimation`.
 
+### C and C++ SDK 4.4
+
+#### Changed
+
+- **Matrix text**: Text longer than 24 characters returns `LUMYN_ERR_INVALID_ARGUMENT`.
+
+#### Fixed
+
+- **macOS**: The serial port receives data.
+- **Windows**: Ports COM10 and up open.
+- **Unplugged boards**: `lumyn_serial_update` returns `LUMYN_ERR_IO` once the board is gone, and the SDK stops using a full CPU core on the port.
+- **Disconnecting**: Data that arrives while you disconnect no longer crashes the program.
+- **`lumyn_GetEvents`**: Events past `max_count` wait for the next call.
+
+### Vendordep 2027.0.0-alpha-2
+
+#### Fixed
+
+- **Unplugged boards**: Unplugging a board from the Systemcore no longer leaves the vendordep using a full CPU core.
+- **Disconnecting**: Data that arrives while the board disconnects no longer crashes robot code.
+- **Monitor**: `Animation.Monitor` defaults to red, as on the board.
+
 ---
 
 ## October 27, 2026
@@ -66,9 +88,9 @@ All notable changes to Lumyn Labs products will be documented here.
 
 #### Changed
 
-- **WPILib 2027**: The vendordep builds against WPILib 2027.0.0-alpha-8 and runs on SystemCore. Robot projects use GradleRIO 2027.0.0-alpha-8, and Java projects use Java 25. The roboRIO is no longer supported; roboRIO robots keep using the 2026 vendordep.
+- **WPILib 2027**: The vendordep builds against WPILib 2027.0.0-alpha-8 and runs on Systemcore. Robot projects use GradleRIO 2027.0.0-alpha-8, and Java projects use Java 25. The roboRIO is no longer supported; roboRIO robots keep using the 2026 vendordep.
 - **WPILib 2027 types**: Lumyn methods take WPILib 2027's types. In Java: `org.wpilib.util.Color` and `Color8Bit`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer`. In C++: `wpi::util::Color`, `wpi::units::millisecond_t`, and `wpi::AddressableLED::LEDData`. Lumyn's own class and method names are unchanged; apply WPILib's 2027 renames in your robot code.
-- **USB on SystemCore**: With one board plugged in, `kUSB1` and `kUSB2` both find it. With two, each device object takes a board of its own type, and `kUSB1` and `kUSB2` follow USB port order. A board can be open in only one device object at a time.
+- **USB on Systemcore**: With one board plugged in, `kUSB1` and `kUSB2` both find it. With two, each device object takes a board of its own type, and `kUSB1` and `kUSB2` follow USB port order. A board can be open in only one device object at a time.
 - **Alerts**: Device alerts use WPILib 2027's alert levels. Errors are `Level.HIGH` and warnings are `Level.MEDIUM`.
 - **ApplyConfiguration result**: In Java and C++, `ApplyConfiguration` returns a `ConfigResult` at once and does not block the robot thread. Check it later with `isDone()`, `succeeded()`, `getReason()` and `getReasonText()` in Java, or `IsDone()`, `Succeeded()`, `GetReason()` and `GetReasonText()` in C++. `succeeded()` is true only when the board is running that configuration. A configuration that isn't applied also shows a Driver Station warning.
 - **Connect doesn't block**: In Java and C++, `Connect(USBPort)` (and C++ `Connect(ISerialIO*)`) returns at once. The board is found, opened and greeted in the background; `true` means connecting has started. Check `IsConnected()` later. The vendordep keeps trying every second, and connects again if the board is unplugged and plugged back in. A configuration applied or requested right after `Connect` waits up to 10 seconds for the connection.
@@ -82,10 +104,6 @@ All notable changes to Lumyn Labs products will be documented here.
 - The `SetAnimation` and `SetGroupAnimation` methods that take a zone or group ID, an animation name, and a color are removed. Use the animation builders, such as `SetAnimation(Animation.Chase).ForZone("left-climber")`.
 - Names in the `lumyn::internal` namespace are removed. Use the public names, such as `lumyn::event::Event`, `lumyn::config::NetworkType`, and `lumyn::led::MatrixTextScrollDirection`.
 
-#### Known issues
-
-- UART does not connect on SystemCore: `Connect(UARTPort...)` logs an error and returns `false`. Connect over USB.
-
 ---
 
 ## [2026.2.0] - April 2026
@@ -98,7 +116,7 @@ Major release featuring a redesigned Lumyn Studio, OTA firmware updates, the LLA
 
 - **OTA firmware updates**: Devices running firmware 4.3 or newer can be updated over the air directly from Lumyn Studio. No bootloader mode or manual UF2 flashing required.
 - **LLA File Support**: New Lumyn Labs Animation (`.lla`) file format for image sequences. LLA files are highly compressed compared to raw bitmap data, load faster on-device, and are portable between teams.
-- **Direct Config and Asset Uploads**: Configurations and image sequence assets can now be streamed to the device over USB from Studio, eliminating manual SD card file transfers.
+- **Direct Config and Asset Uploads**: Configurations and image sequence assets can now be streamed to the device over USB from Lumyn Studio, eliminating manual SD card file transfers.
 - **Module Support on ConnectorX Animate**: ConnectorX Animate now supports up to two I2C modules, bringing sensor integration to the multi-channel LED controller.
 
 #### Changed
@@ -110,14 +128,14 @@ Major release featuring a redesigned Lumyn Studio, OTA firmware updates, the LLA
 #### Added
 
 - **Redesigned Interface**: Lumyn Studio has been rebuilt from the ground up with a new dark-mode-first UI. Every panel, dialog, and editor has been revisited for clarity and speed.
-- **OTA firmware update prompt**: When a connected device has a newer firmware version available, Studio displays an update prompt. Users can apply the update in one click without entering bootloader mode.
+- **OTA firmware update prompt**: When a connected device has a newer firmware version available, Lumyn Studio displays an update prompt. Users can apply the update in one click without entering bootloader mode.
 - **LLA Export**: The Export Configuration dialog now offers an **Export as LLA animation files** option when image sequences are included. LLA files replace raw bitmap frames with a compact, device-rendered format.
 - **Direct Upload to Device**: A new **Send to Device** button in the Export Configuration dialog streams the configuration (and assets, when applicable) directly to a connected device over USB.
 - **Redesigned Custom Module Workflow**: The custom module editor now guides users through creating modules step by step with dedicated sections for Overview, Details, README, Data (payload and configuration fields), and Source (generated firmware boilerplate).
 - **Improved Animation Sequence Editor**: Cleaner timeline, better performance, more responsive previews, and a redesigned step editor with inline controls.
 - **Image Sequence Editor 2.0 (Motion Editor)**: Completely rebuilt editor with layer support, vector shapes and text, keyframe-based animation, GIF import/export, and timeline transport controls.
 - **Redesigned LED Commander**: The testing utility now populates command targets from the device configuration and shows live animation previews. Supports Animation, Animation Sequence, Image Sequence, Lumyn Animation (LLA), Matrix Text Scroll, and Color command types.
-- **Configuration sync**: Studio automatically reads the device configuration on connect and prompts the user to resolve conflicts when Studio and device configurations differ.
+- **Configuration sync**: Lumyn Studio automatically reads the device configuration on connect and prompts the user to resolve conflicts when Studio and device configurations differ.
 - **Image Sequence Preview at Matrix Size**: Image sequences can now be previewed at the exact pixel resolution of the target LED matrix.
 
 #### Changed

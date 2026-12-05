@@ -6,8 +6,6 @@ hide-toc: true
 
 Load, build, and apply device configurations programmatically.
 
-## Overview
-
 Device configurations define your LED channels, zones, groups, and modules. You can:
 
 - Load configurations from JSON files
@@ -15,7 +13,7 @@ Device configurations define your LED channels, zones, groups, and modules. You 
 - Request the current configuration from a connected device
 - Apply configurations to hardware or simulation
 
-## Loading from file
+## Load a configuration from a file
 
 Load a JSON configuration from your project's deploy directory (WPILib) or any file path (Python).
 
@@ -116,7 +114,7 @@ free(config_json);
 :::
 ::::
 
-## Building with ConfigBuilder
+## Build with ConfigBuilder
 
 Build configurations programmatically using the fluent builder API.
 
@@ -136,9 +134,9 @@ ConfigBuilder builder = new ConfigBuilder();
 LumynDeviceConfig cfg = builder
     .forTeam("9993")
     .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 120)  // Channel 1, name, total LEDs
-        .addStripZone("front", 60)       // Zone name, LED count
-        .addStripZone("back", 60)
+    .addChannel(1, "climbers", 120)  // Channel 1, name, total LEDs
+        .addStripZone("left-climber", 60)       // Zone name, LED count
+        .addStripZone("right-climber", 60)
         .endChannel()
     .build();
 
@@ -156,9 +154,9 @@ lumyn::config::ConfigBuilder builder;
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 120)
-        .AddStripZone("front", 60)
-        .AddStripZone("back", 60)
+    .AddChannel(1, "climbers", 120)
+        .AddStripZone("left-climber", 60)
+        .AddStripZone("right-climber", 60)
         .EndChannel()
     .Build();
 
@@ -174,9 +172,9 @@ from lumyn_sdk import ConfigBuilder, NetworkType, SerializeConfigToJson
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 120) \
-        .AddStripZone("front", 60, False) \
-        .AddStripZone("back", 60, False) \
+    .AddChannel(1, "climbers", 120) \
+        .AddStripZone("left-climber", 60, False) \
+        .AddStripZone("right-climber", 60, False) \
         .EndChannel() \
     .Build()
 
@@ -255,7 +253,7 @@ lumyn_ApplyConfig(&cx.base, config_json, strlen(config_json));
 LumynDeviceConfig cfg = builder
     .forTeam("9993")
     .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 316)
+    .addChannel(1, "climbers", 316)
         .addStripZone("strip", 60)
         .addMatrixZone("front-matrix", 16, 16)  // 16x16 matrix
         .endChannel()
@@ -269,7 +267,7 @@ LumynDeviceConfig cfg = builder
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 316)
+    .AddChannel(1, "climbers", 316)
         .AddStripZone("strip", 60)
         .AddMatrixZone("front-matrix", 16, 16)
         .EndChannel()
@@ -283,7 +281,7 @@ auto cfg = builder
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 316) \
+    .AddChannel(1, "climbers", 316) \
         .AddStripZone("strip", 60, False) \
         .AddMatrixZone("front-matrix", 16, 16, 100) \
         .EndChannel() \
@@ -303,7 +301,7 @@ config = ConfigBuilder() \
 LumynDeviceConfig cfg = builder
     .forTeam("9993")
     .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 60)
+    .addChannel(1, "climbers", 60)
         .addStripZone("strip", 60)
         .endChannel()
     .addModule("digital-input", "DigitalInput", 50, "DIO")
@@ -322,7 +320,7 @@ LumynDeviceConfig cfg = builder
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 60)
+    .AddChannel(1, "climbers", 60)
         .AddStripZone("strip", 60)
         .EndChannel()
     .AddModule("digital-input", "DigitalInput", 50, "DIO")
@@ -341,7 +339,7 @@ auto cfg = builder
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 60) \
+    .AddChannel(1, "climbers", 60) \
         .AddStripZone("strip", 60, False) \
         .EndChannel() \
     .AddModule("digital-input", "DigitalInput", 50, "DIO") \
@@ -355,7 +353,7 @@ config = ConfigBuilder() \
 :::
 ::::
 
-## Requesting from device
+## Request the configuration from the device
 
 Retrieve the current configuration from a connected device.
 
@@ -428,7 +426,7 @@ if (err == LUMYN_OK && config_json) {
 :::
 ::::
 
-## Applying configuration
+## Apply a configuration
 
 `ApplyConfiguration` works the same way for hardware and simulation:
 
@@ -528,9 +526,9 @@ lumyn_ApplyConfig(&cx.base, config_json, strlen(config_json));
 :::
 ::::
 
-## SDK example config JSONs (standalone C/C++)
+## SDK example configurations (standalone C/C++)
 
-These are the exact configs used by the tested standalone example programs.
+The standalone C and C++ example programs use these configurations.
 
 ::::{tab-set}
 

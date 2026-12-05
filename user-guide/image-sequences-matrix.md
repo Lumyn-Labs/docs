@@ -8,11 +8,11 @@ Create and manage image sequences for LED matrices.
 
 ## Create a new image sequence
 
-Open the Image Sequences page. If none exist, the page is empty. Click **Create sequence** and pick a source:
+Open the Image sequences page. If none exist, the page is empty. Click **Create sequence** and pick a source:
 
-- **Import GIF**: Split an animated GIF into frames.
-- **Import Image**: Start from a single image as one frame.
-- **Free-draw**: Start with a blank canvas.
+- **A GIF**: Split an animated GIF into frames.
+- **An image**: Start from a single image as one frame.
+- **A blank canvas**: Start with a blank canvas.
 
 The creation flow (**Project setup**) walks through:
 
@@ -26,12 +26,12 @@ The creation flow (**Project setup**) walks through:
 
 ## Edit an image sequence
 
-The **Motion Editor** includes:
+The editor includes:
 
-- **Toolbar**: Back, sequence name (with unsaved indicator), resolution preset (for example Auto, native size, or a connected matrix size), **Preview** (GIF), **Download** (GIF), **Settings**, **Add to Device**, **Delete**, and **Save**.
+- **Toolbar**: Back, sequence name (with unsaved indicator), resolution preset (for example Auto, native size, or a connected matrix size), **Preview** (GIF), **Download** (GIF), **Settings**, **Add to device**, **Delete**, and **Save**.
 - **Left sidebar**: Select tool; add Rectangle, Circle, Triangle, Text, Line, or Image; and a **Layers** list with drag reorder, visibility, lock, delete, and rename.
 - **Center canvas**: Vector canvas with transparency grid, selection and transform handles, zoom, and fit-to-viewport.
-- **Right panel**: When a layer is selected—transform (position, scale, rotation, opacity), lifetime (start/end frame), appearance (fill, stroke), text options, geometry, and **Add Keyframe** for animated properties.
+- **Right panel**: When a layer is selected: transform (position, scale, rotation, opacity), lifetime (start/end frame), appearance (fill, stroke), text options, geometry, and keyframes for animated properties.
 - **Bottom timeline**: Transport (play, step, jump to start/end), FPS, per-layer lifetime bars, keyframe markers, interpolation, ruler, and playhead.
 
 ```{image} ../assets/lumyn-studio/image-sequences/editor-page.png
@@ -48,7 +48,7 @@ Click **Save** in the toolbar to persist your project. Use **Preview** to genera
 
 ## Add to a device configuration
 
-From the Image Sequences page or the editor, use **Add to Device**.
+From the Image sequences page or the editor, use **Add to device**.
 
 ```{image} ../assets/lumyn-studio/image-sequences/add-to-device.png
 :alt: Add to Device Dialog

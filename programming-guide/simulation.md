@@ -4,7 +4,7 @@ hide-toc: true
 
 # Simulation
 
-The WPILib vendordep integrates with WPILib's desktop simulator, allowing you to test your LED code on your development computer without connecting physical hardware. The simulator visualizes LED strips and matrices in real-time as your code runs.
+Test your LED code on your computer, without a board, in WPILib's desktop simulator. It shows your LED strips and matrices as your code runs.
 
 ```{note}
 Simulation requires the Java/C++ WPILib vendordep. Python and standalone C/C++ SDKs do not support simulation.
@@ -50,13 +50,13 @@ When you run the simulation GUI, a new window appears that visualizes your LED z
 | **Modules** | Inject sensor data to test callbacks |
 | **Device** | Simulate connection state and error events |
 
-## Injecting module data
+## Inject module data
 
 Test sensor-driven logic without hardware:
 
 1. Open the **Modules** tab
 2. Find your module, such as `DigitalInput`
-3. Set the value and click **Inject**
+3. Set the value and click **Inject Data**
 4. Your code receives the data
 
 ## Image sequences
@@ -68,5 +68,5 @@ Place image folders in `deploy/connectorx/<sequenceId>/` with files named `0.bmp
 | Problem | Solution |
 | ------- | -------- |
 | No zones visible | Call `ApplyConfiguration()` in the `Robot` constructor |
-| Modules tab empty | Ensure modules are in your config file |
+| Modules tab empty | Ensure modules are in your configuration file |
 | Images don't display | Check folder path and file naming |

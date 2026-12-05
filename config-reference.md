@@ -45,9 +45,7 @@ Modules go under `sensors`. The board does not read a `modules` key.
 | `mode` | string | `"USB"` or `"UART"`. Required. |
 | `baudRate` | integer | UART speed, from 9600 to 921600. Required when `mode` is `"UART"`. |
 
-USB is always available, whatever `mode` says. `"UART"` adds a UART connection and works on ConnectorX only. A WPILib robot program on SystemCore can't connect over UART yet; connect over USB.
-
-The board also accepts `"I2C"` (with an `address` from 2 to 126) and `"CAN"`, but neither ConnectorX nor ConnectorX Animate has those connections.
+USB is always available, whatever `mode` says. `"UART"` adds a UART connection and works on ConnectorX only.
 
 A change to `network` takes effect the next time the board starts.
 
@@ -241,7 +239,7 @@ A group lets your code control several zones with one command.
 With firmware 4.4 and later, a configuration you send is checked before it replaces the saved one. The board refuses the whole file, and keeps running its saved configuration, when any of these is true:
 
 - The file is not valid JSON.
-- `network` or `network.mode` is missing, `mode` is not one of `"USB"`, `"UART"`, `"I2C"`, or `"CAN"`, or a UART or I2C setting is missing or out of range.
+- `network` or `network.mode` is missing, `mode` is not a mode the board knows, or a UART setting is missing or out of range.
 - `team` is a string that is not a number from 0 to 99999.
 - A channel has no `id`, `length`, or `zones`, or its `length` is above 320.
 - A zone has no `id` or `type`, its `type` is not `"strip"` or `"matrix"`, a strip has no `length`, or a matrix has no `rows`, `cols`, or any of the four `orientation` fields.

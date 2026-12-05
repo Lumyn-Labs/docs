@@ -4,7 +4,7 @@ hide-toc: true
 
 # Getting started with Python SDK
 
-Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and other host controllers. The Python SDK provides a Pythonic API for LED control, modules, and configuration.
+Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and other host controllers.
 
 ```{warning}
 **Beta Software**: The Python SDK is currently in beta and may be unstable. APIs and functionality are subject to change. Please report any issues to [support@lumynlabs.com](mailto:support@lumynlabs.com).
@@ -12,7 +12,7 @@ Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and o
 
 ## Prerequisites
 
-- **Python 3.11** (recommended)
+- **Python 3.10, 3.11, or 3.12**
 - **uv** package manager
 - **USB or UART connection** to your device
 
@@ -62,6 +62,54 @@ python -m pip install -U pip
 python -m pip install --only-binary=:all: lumyn-sdk
 ```
 
+## Complete example
+
+```python
+from lumyn_sdk import ConnectorX, Animation, EventType, MatrixTextScrollDirection
+from lumyn_sdk.interfaces.i_event_callback import IEventCallback
+from lumyn_sdk.domain.event.event import Event
+import time
+
+class EventHandler(IEventCallback):
+    def handle_event(self, event: Event) -> None:
+        print(f"Event: {event.type}")
+
+cx = ConnectorX()
+cx.add_event_callback(EventHandler())
+cx.set_auto_poll_events(True)
+cx.connect("COM3")
+
+while not cx.is_connected():
+    time.sleep(0.1)
+
+print("Connected!")
+
+# Change the color of the currently running animation
+cx.leds.set_color("left-climber", (255, 0, 0))
+time.sleep(2)
+
+cx.leds.set_animation(Animation.RainbowRoll) \
+    .for_zone("left-climber") \
+    .with_color((255, 255, 255)) \
+    .with_delay(40) \
+    .reverse(False) \
+    .run_once(False)
+
+cx.leds.set_text("Python SDK") \
+    .for_zone("front-matrix") \
+    .with_color((0, 255, 255)) \
+    .with_direction(MatrixTextScrollDirection.LEFT) \
+    .with_delay(80) \
+    .run_once(False)
+
+try:
+    while True:
+        time.sleep(1)
+except KeyboardInterrupt:
+    cx.close()
+    print("Exiting...")
+```
+
 ## Choose your device class
 
 The Python SDK provides two device classes that correspond to the physical hardware you own:
@@ -99,15 +147,12 @@ You must use the correct class for your physical device. Using the wrong class m
 ```python
 from lumyn_sdk import ConnectorX
 
-# Create device instance
 cx = ConnectorX()
 
-# Connect via USB
 cx.connect("COM3")  # Windows
 # cx.connect("/dev/ttyACM0")  # Linux
 # cx.connect("/dev/cu.usbmodem1101")  # macOS; the number varies
 
-# Check connection status
 if cx.is_connected():
     print("Connected!")
 ```
@@ -142,13 +187,13 @@ On macOS, the `/dev` folder has two entries for each USB serial device, `/dev/cu
 
 ```python
 # Change the color of the currently running animation on a zone (strip zones only)
-cx.leds.set_color("strip-zone", (255, 0, 0))  # Red
+cx.leds.set_color("left-climber", (255, 0, 0))  # Red
 
 # Change the color on a group of zones
-cx.leds.set_group_color("group-id", (0, 255, 0))  # Green
+cx.leds.set_group_color("climbers", (0, 255, 0))  # Green
 
 # To display a solid color from scratch, use the Fill animation
-cx.leds.set_animation("strip-zone", Animation.Fill, (255, 0, 0), 0)
+cx.leds.set_animation("left-climber", Animation.Fill, (255, 0, 0), 0)
 ```
 
 ### Play animations
@@ -157,22 +202,22 @@ cx.leds.set_animation("strip-zone", Animation.Fill, (255, 0, 0), 0)
 from lumyn_sdk import Animation
 
 # Set an animation (short form - zone, animation, color, delay)
-cx.leds.set_animation("strip-zone", Animation.Chase, (0, 0, 255), 40)
+cx.leds.set_animation("left-climber", Animation.Chase, (0, 0, 255), 40)
 
 # With optional parameters
-cx.leds.set_animation("strip-zone", Animation.Breathe, (0, 255, 0), 30,
+cx.leds.set_animation("left-climber", Animation.Breathe, (0, 255, 0), 30,
                        reversed=True, one_shot=True)
 
 # Or use the builder pattern for more control
 cx.leds.set_animation(Animation.RainbowRoll) \
-    .for_zone("strip-zone") \
+    .for_zone("left-climber") \
     .with_color((255, 255, 255)) \
     .with_delay(50) \
     .reverse(False) \
     .run_once(False)
 
 # Play a pre-configured animation sequence
-cx.leds.set_animation_sequence("strip-zone", "sequence-id")
+cx.leds.set_animation_sequence("left-climber", "celebrate")
 ```
 
 ### Display text on matrix
@@ -182,7 +227,7 @@ from lumyn_sdk import MatrixTextScrollDirection
 
 # Scrolling text using builder pattern
 cx.leds.set_text("Hello World") \
-    .for_zone("matrix-zone") \
+    .for_zone("front-matrix") \
     .with_color((255, 255, 0)) \
     .with_direction(MatrixTextScrollDirection.LEFT) \
     .with_delay(100) \
@@ -190,7 +235,7 @@ cx.leds.set_text("Hello World") \
 
 # Static centered text
 cx.leds.set_text("GO!") \
-    .for_zone("matrix-zone") \
+    .for_zone("front-matrix") \
     .with_color((0, 255, 0)) \
     .no_scroll(True) \
     .run_once(False)
@@ -211,7 +256,6 @@ class MyEventHandler(IEventCallback):
         elif event.type == EventType.Disconnected:
             print("Device disconnected!")
 
-# Register event handler
 cx.add_event_callback(MyEventHandler())
 
 # Enable background event polling
@@ -222,7 +266,7 @@ cx.set_auto_poll_events(True)
 
 ```python
 # Create DirectLED controller for a zone
-direct = cx.leds.create_direct_led("strip-zone", 60)
+direct = cx.leds.create_direct_led("left-climber", 60)
 
 # Create RGB buffer (3 bytes per LED: R, G, B)
 buffer = bytearray(60 * 3)
@@ -233,7 +277,6 @@ for i in range(60):
     buffer[i * 3 + 1] = 0    # Green
     buffer[i * 3 + 2] = 255  # Blue
 
-# Update the LEDs
 direct.update(bytes(buffer))
 
 # Reset (force full refresh)
@@ -253,66 +296,10 @@ with open("device_config.json") as f:
 cx.apply_configuration_json(config_json)
 ```
 
-## Complete example
-
-Here's a complete example that demonstrates multiple features:
-
-```python
-from lumyn_sdk import ConnectorX, Animation, EventType, MatrixTextScrollDirection
-from lumyn_sdk.interfaces.i_event_callback import IEventCallback
-from lumyn_sdk.domain.event.event import Event
-import time
-
-# Event handler
-class EventHandler(IEventCallback):
-    def handle_event(self, event: Event) -> None:
-        print(f"Event: {event.type}")
-
-# Create and connect
-cx = ConnectorX()
-cx.add_event_callback(EventHandler())
-cx.set_auto_poll_events(True)
-cx.connect("COM3")
-
-# Wait for connection
-while not cx.is_connected():
-    time.sleep(0.1)
-
-print("Connected!")
-
-# Change the color of the currently running animation
-cx.leds.set_color("strip-zone", (255, 0, 0))
-time.sleep(2)
-
-# Play an animation using builder pattern
-cx.leds.set_animation(Animation.RainbowRoll) \
-    .for_zone("strip-zone") \
-    .with_color((255, 255, 255)) \
-    .with_delay(40) \
-    .reverse(False) \
-    .run_once(False)
-
-# Display text on matrix using builder pattern
-cx.leds.set_text("Python SDK") \
-    .for_zone("matrix-zone") \
-    .with_color((0, 255, 255)) \
-    .with_direction(MatrixTextScrollDirection.LEFT) \
-    .with_delay(80) \
-    .run_once(False)
-
-# Keep running
-try:
-    while True:
-        time.sleep(1)
-except KeyboardInterrupt:
-    cx.close()
-    print("Exiting...")
-```
-
 ## Next steps
 
 - [Connecting to devices](connecting-to-devices) - USB, UART, events, status
-- [LED Animations](led-animations) - Colors, animations, sequences
+- [LED strip animations](led-animations) - Colors, animations, sequences
 - [LED matrices](led-matrices) - Text, fonts, image sequences
 - [DirectLED](directled) - High-frequency per-pixel control
 - [Modules and sensors](modules-and-sensors) - Module callbacks, typed helpers

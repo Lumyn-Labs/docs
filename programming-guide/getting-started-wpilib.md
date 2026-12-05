@@ -7,7 +7,7 @@ hide-toc: true
 Add the Lumyn Labs vendor library to your WPILib robot project and control your first LED.
 
 ```{note}
-The current vendordep is for WPILib 2027.0.0-alpha-8 and the SystemCore robot controller. It does not support the roboRIO. For a roboRIO robot, use the 2026 vendordep, which works with firmware 4.0.2 and later.
+The current vendordep is for WPILib 2027.0.0-alpha-8 and the Systemcore robot controller. It does not support the roboRIO. For a roboRIO robot, use the 2026 vendordep, which works with firmware 4.0.2 and later.
 ```
 
 ## Prerequisites
@@ -16,9 +16,9 @@ Before you begin, ensure you have:
 
 - WPILib 2027.0.0-alpha-8 installed, with VS Code and the WPILib extension
 - A Java or C++ robot project that uses GradleRIO 2027.0.0-alpha-8. Java projects build with Java 25.
-- A SystemCore robot controller
+- A Systemcore robot controller
 - A ConnectorX or ConnectorX Animate with up-to-date firmware
-- A USB cable from the board to a SystemCore USB port
+- A USB cable from the board to a Systemcore USB port
 
 A 2027 project's `build.gradle` names the GradleRIO plugin like this:
 
@@ -34,7 +34,7 @@ plugins {
 
 1. Open your robot project in VS Code.
 2. Click the WPILib icon in the sidebar.
-3. Under **Available Dependencies**, find **Lumyn Labs**.
+3. Under **Available Dependencies**, find **LumynLabs**.
 4. Click **Install**.
 
 To update later, open this list and click **To Latest**.
@@ -72,16 +72,14 @@ public class Robot extends TimedRobot {
     private ConnectorXAnimate m_leds = new ConnectorXAnimate();
 
     public Robot() {
-        // Connect to the device on USB port 1
         boolean connected = m_leds.Connect(USBPort.kUSB1);
         System.out.println("ConnectorX connected: " + connected);
     }
 
     @Override
     public void teleopInit() {
-        // Display a solid green color on the "front" zone
         m_leds.leds.SetAnimation(Animation.Fill)
-            .ForZone("front")
+            .ForZone("left-climber")
             .WithColor(new Color(new Color8Bit(0, 255, 0)))
             .WithDelay(Units.Milliseconds.of(0))
             .RunOnce(false);
@@ -89,9 +87,8 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        // Play a rainbow animation on the "front" zone
         m_leds.leds.SetAnimation(Animation.RainbowRoll)
-            .ForZone("front")
+            .ForZone("left-climber")
             .WithColor(new Color(new Color8Bit(255, 255, 255)))
             .WithDelay(Units.Milliseconds.of(50))
             .Reverse(false)
@@ -131,24 +128,21 @@ private:
 using lumyn::led::Animation;
 
 Robot::Robot() {
-    // Connect to the device on USB port 1
     bool connected = m_leds.Connect(lumyn::connection::USBPort::kUSB1);
     std::cout << "ConnectorX connected: " << connected << std::endl;
 }
 
 void Robot::TeleopInit() {
-    // Display a solid green color on the "front" zone
     m_leds.SetAnimation(Animation::Fill)
-        .ForZone("front")
+        .ForZone("left-climber")
         .WithColor(wpi::util::Color{0, 255, 0})
         .WithDelay(0_ms)
         .RunOnce(false);
 }
 
 void Robot::AutonomousInit() {
-    // Play a rainbow animation on the "front" zone
     m_leds.SetAnimation(Animation::RainbowRoll)
-        .ForZone("front")
+        .ForZone("left-climber")
         .WithColor(wpi::util::Color{255, 255, 255})
         .WithDelay(50_ms)
         .Reverse(false)
@@ -158,7 +152,7 @@ void Robot::AutonomousInit() {
 :::
 ::::
 
-## Key concepts
+## Zones, groups, and ports
 
 ### Zones and groups
 
@@ -171,7 +165,7 @@ Zones are named sections of your LED strips/matrices configured in Lumyn Studio.
 m_leds.leds.SetColor("left-climber", new Color(new Color8Bit(255, 0, 0)));
 
 // Change the color on a group of zones
-m_leds.leds.SetGroupColor("all-climbers", new Color(new Color8Bit(0, 255, 0)));
+m_leds.leds.SetGroupColor("climbers", new Color(new Color8Bit(0, 255, 0)));
 ```
 :::
 :::{tab-item} C++
@@ -180,35 +174,18 @@ m_leds.leds.SetGroupColor("all-climbers", new Color(new Color8Bit(0, 255, 0)));
 m_leds.SetColor("left-climber", wpi::util::Color{255, 0, 0});
 
 // Change the color on a group of zones
-m_leds.SetGroupColor("all-climbers", wpi::util::Color{0, 255, 0});
+m_leds.SetGroupColor("climbers", wpi::util::Color{0, 255, 0});
 ```
 :::
 ::::
 
 ### Connection ports
 
-On SystemCore, connect over USB with the `USBPort` enum, `USBPort.kUSB1` or `USBPort.kUSB2` (`USBPort::kUSB1` or `USBPort::kUSB2` in C++):
+On Systemcore, connect over USB with the `USBPort` enum, `USBPort.kUSB1` or `USBPort.kUSB2` (`USBPort::kUSB1` or `USBPort::kUSB2` in C++):
 
 - With one board plugged in, `kUSB1` and `kUSB2` both find it.
-- With two boards plugged in, each device object takes a board of its own type: a `ConnectorXAnimate` object opens the ConnectorX Animate, and a `ConnectorX` object opens the ConnectorX. When two boards are the same type, `kUSB1` and `kUSB2` follow the order of the SystemCore USB ports they are plugged into.
+- With two boards plugged in, each device object takes a board of its own type: a `ConnectorXAnimate` object opens the ConnectorX Animate, and a `ConnectorX` object opens the ConnectorX. When two boards are the same type, `kUSB1` and `kUSB2` follow the order of the Systemcore USB ports they are plugged into.
 - A board can be open in only one device object at a time.
-
-ConnectorX also has a UART connection. On SystemCore, UART does not connect yet: `Connect` logs an error and returns `false`. Connect over USB instead. In simulation, a UART connection connects to the simulated board.
-
-::::{tab-set}
-:::{tab-item} Java
-```java
-m_cx.Connect(UARTPort.MXP);
-m_cx.Connect(UARTPort.MXP, 230400);  // Custom baud rate
-```
-:::
-:::{tab-item} C++
-```cpp
-m_cx.Connect(lumyn::connection::UARTPort::kMXP);
-m_cx.Connect(lumyn::connection::UARTPort::kMXP, 230400);  // Custom baud rate
-```
-:::
-::::
 
 ## Next steps
 

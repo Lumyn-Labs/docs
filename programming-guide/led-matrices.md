@@ -6,7 +6,7 @@ hide-toc: true
 
 Display text and image sequences on LED matrix zones.
 
-## Displaying text
+## Display text
 
 Use the text builder API to show scrolling or static text on matrix zones.
 
@@ -101,7 +101,7 @@ Display the same text across multiple matrix zones:
 :sync: java
 ```java
 cXAnimate.leds.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor(new Color(1.0, 1.0, 0))
     .WithDirection(MatrixTextScrollDirection.Right)
     .WithDelay(Units.Milliseconds.of(500))
@@ -113,7 +113,7 @@ cXAnimate.leds.SetText("GO TEAM!")
 :sync: cpp
 ```cpp
 m_animate.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor(wpi::util::Color{1.0, 1.0, 0.0})
     .WithDirection(lumyn::led::MatrixTextScrollDirection::RIGHT)
     .WithDelay(500_ms)
@@ -125,7 +125,7 @@ m_animate.SetText("GO TEAM!")
 :sync: python
 ```python
 cx_animate.leds.set_text("GO TEAM!") \
-    .for_group("all-matrices") \
+    .for_group("matrices") \
     .with_color((255, 255, 0)) \
     .with_direction(MatrixTextScrollDirection.RIGHT) \
     .with_delay(500) \
@@ -137,7 +137,7 @@ cx_animate.leds.set_text("GO TEAM!") \
 :sync: cpp-standalone
 ```cpp
 cx.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor({255, 255, 0})
     .WithDirection(LUMYN_MATRIX_TEXT_SCROLL_RIGHT)
     .WithDelay(500)
@@ -149,19 +149,17 @@ cx.SetText("GO TEAM!")
 :sync: c
 ```c
 lumyn_color_t yellow = {255, 255, 0};
-lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "all-matrices", "GO TEAM!",
+lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "matrices", "GO TEAM!",
     yellow, LUMYN_MATRIX_TEXT_SCROLL_RIGHT, 500, false);
 ```
 :::
 ::::
 
-## Advanced text options
-
-The text builder supports many formatting options for fine-tuned control.
+## Fonts, backgrounds, and alignment
 
 ### Available fonts
 
-| Category | Fonts | Best For |
+| Category | Fonts | Best for |
 |----------|-------|----------|
 | Tiny (3-6px) | `BUILTIN`, `TINY_3X3`, `PICOPIXEL`, `TOM_THUMB`, `ORG_01` | 8x8 matrices |
 | Small (9pt) | `FREE_MONO_9`, `FREE_MONO_BOLD_9`, `FREE_SANS_9`, `FREE_SANS_BOLD_9`, `FREE_SERIF_9`, `FREE_SERIF_BOLD_9` | 16x16 to 32x32 |
@@ -294,7 +292,7 @@ import com.lumynlabs.domain.led.MatrixTextFont;
 import com.lumynlabs.domain.led.MatrixTextAlign;
 
 cXAnimate.leds.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor(new Color(0, 1.0, 0))
     .WithNoScroll(true)
     .WithAlign(MatrixTextAlign.Center)
@@ -310,7 +308,7 @@ using Font = lumyn::led::MatrixTextFont;
 using Align = lumyn::led::MatrixTextAlign;
 
 m_animate.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor(wpi::util::Color{0.0, 1.0, 0.0})
     .WithNoScroll(true)
     .WithAlign(Align::CENTER)
@@ -325,7 +323,7 @@ m_animate.SetText("READY")
 from lumyn_sdk import MatrixTextFont, MatrixTextAlign
 
 cx_animate.leds.set_text("READY") \
-    .for_zone("status-matrix") \
+    .for_zone("front-matrix") \
     .with_color((0, 255, 0)) \
     .no_scroll(True) \
     .with_align(MatrixTextAlign.CENTER) \
@@ -338,7 +336,7 @@ cx_animate.leds.set_text("READY") \
 :sync: cpp-standalone
 ```cpp
 cx.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor({0, 255, 0})
     .NoScroll(true)
     .WithAlign(LUMYN_MATRIX_TEXT_ALIGN_CENTER)
@@ -354,7 +352,7 @@ lumyn_matrix_text_flags_t flags = {0};
 flags.noScroll = 1;
 
 lumyn_SetTextAdvanced(
-    LUMYN_BASE_PTR(&cx), "status-matrix", "READY", (lumyn_color_t){0, 255, 0},
+    LUMYN_BASE_PTR(&cx), "front-matrix", "READY", (lumyn_color_t){0, 255, 0},
     LUMYN_MATRIX_TEXT_SCROLL_LEFT, 50, false,
     (lumyn_color_t){0, 0, 0},
     LUMYN_MATRIX_TEXT_FONT_TOM_THUMB,
@@ -385,7 +383,7 @@ cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
 
 // Play it once on every matrix in a group
 cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .RunOnce(true);
 ```
 :::
@@ -400,7 +398,7 @@ m_animate.SetLumynAnimation("robot-eyes_32x8")
 
 // Play it once on every matrix in a group
 m_animate.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .RunOnce(true);
 ```
 :::
@@ -415,7 +413,7 @@ cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
     .run_once(False)
 
 cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
-    .for_group("all-matrices") \
+    .for_group("matrices") \
     .run_once(True)
 ```
 :::
@@ -430,7 +428,7 @@ cx.SetLumynAnimation("robot-eyes_32x8")
     .RunOnce(false);
 
 cx.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .RunOnce(true);
 ```
 :::
@@ -440,7 +438,7 @@ cx.SetLumynAnimation("robot-eyes_32x8")
 ```c
 lumyn_SetLumynAnimation(LUMYN_BASE_PTR(&cx), "front-matrix", "robot-eyes_32x8", false);
 
-lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "all-matrices", "robot-eyes_32x8", true);
+lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "matrices", "robot-eyes_32x8", true);
 ```
 :::
 ::::
@@ -455,12 +453,12 @@ lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "all-matrices", "robot-eyes_32
 
 The animation's size must match the zone's columns and rows. A Lumyn animation keeps its own colors, so there's no color tint.
 
-### Creating image sequences
+### Create image sequences
 
 Image sequences are created in Lumyn Studio:
 
-1. Open the **Image Sequences** tab
-2. Click **Create Image Sequence**
+1. Open the **Image sequences** tab
+2. Click **Create sequence**
 3. Import images, animated GIFs, or draw directly
 4. Configure frame timing
 5. Export to your device

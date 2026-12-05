@@ -4,7 +4,7 @@ hide-toc: true
 
 # Connecting to devices
 
-This page covers how to establish connections to Lumyn Labs devices, handle events, and manage device status across all SDKs.
+Connect to a board from your code, handle its events, and restart it.
 
 ## Connection methods
 
@@ -14,7 +14,7 @@ All devices support USB connections. This is the most common connection method.
 
 In a WPILib robot program, `Connect` returns at once and never blocks the robot thread. Finding the board, opening it and the handshake happen in the background, so `Connect` returning `true` means connecting has started, not that the board is connected. Check `IsConnected()` later, for example in a periodic method. The vendordep keeps trying every second until the board answers, and connects again if the board is unplugged and plugged back in. Calling `Connect` again while it is connecting does nothing.
 
-Nothing you send before the board connects is lost. LED commands, text, sequences, DirectLED frames and module JSON sent while the board isn't connected wait, and go out in the order you sent them as soon as it connects, before anything newer. Up to 64 wait; past that the oldest are dropped, and the Driver Station shows one warning. Commands sent while the board is disconnected later wait the same way. A configuration applied, or requested, before the board connects waits for it for up to 10 seconds; if the board hasn't connected by then, the result fails as not connected.
+LED commands, text, sequences, DirectLED frames, and module JSON sent while the board isn't connected wait, and go out in the order you sent them as soon as it connects, before anything newer. Up to 64 wait; past that the oldest are dropped, and the Driver Station shows one warning. Commands sent while the board is disconnected later wait the same way. A configuration applied, or requested, before the board connects waits for it for up to 10 seconds; if the board hasn't connected by then, the result fails as not connected.
 
 ::::{tab-set}
 :sync-group: language
@@ -117,51 +117,17 @@ if (err == LUMYN_OK) {
 :::
 ::::
 
-### Choosing kUSB1 or kUSB2 on SystemCore
+### Choose kUSB1 or kUSB2 on Systemcore
 
-With one board plugged into SystemCore, `kUSB1` and `kUSB2` both find it. With two boards, each device object takes a board of its own type, so a `ConnectorXAnimate` object opens the ConnectorX Animate even if a ConnectorX is plugged in beside it. When both boards are the same type, `kUSB1` and `kUSB2` follow the order of the USB ports they are plugged into. A board that is already open in one device object can't be opened by another.
+With one board plugged into Systemcore, `kUSB1` and `kUSB2` both find it. With two boards, each device object takes a board of its own type, so a `ConnectorXAnimate` object opens the ConnectorX Animate even if a ConnectorX is plugged in beside it. When both boards are the same type, `kUSB1` and `kUSB2` follow the order of the USB ports they are plugged into. A board that is already open in one device object can't be opened by another.
 
 ### UART connection (ConnectorX only)
 
-```{note}
-In a WPILib robot program on SystemCore, UART does not connect yet: `Connect(UARTPort...)` logs an error and returns `false`. Connect over USB. In simulation, a UART connection connects to the simulated board. The Python and standalone C and C++ SDKs connect over UART on any serial port the computer has.
-```
+The Python and standalone C and C++ SDKs connect over UART on any serial port the computer has.
 
 ::::{tab-set}
 :sync-group: language
 
-:::{tab-item} Java (WPILib)
-:sync: java
-
-```java
-import com.lumynlabs.devices.ConnectorX;
-import com.lumynlabs.connection.uart.UARTPort;
-
-ConnectorX cX = new ConnectorX();
-
-// UART connection with default baud rate (115200)
-boolean connected = cX.Connect(UARTPort.MXP);
-
-// UART connection with custom baud rate
-boolean fastConnected = cX.Connect(UARTPort.MXP, 230400);
-```
-:::
-:::{tab-item} C++ (WPILib)
-:sync: cpp
-
-```cpp
-#include <lumyn/device/ConnectorX.h>
-#include <lumyn/connection/UARTPort.h>
-
-lumyn::device::ConnectorX m_cx;
-
-// UART connection with default baud rate (115200)
-bool connected = m_cx.Connect(lumyn::connection::UARTPort::kMXP);
-
-// UART connection with custom baud rate
-bool fastConnected = m_cx.Connect(lumyn::connection::UARTPort::kMXP, 230400);
-```
-:::
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 
@@ -267,14 +233,13 @@ Devices emit events to report state changes. Use these to respond to connections
 | `PinInterrupt` | GPIO pin state change |
 | `HeartBeat` | Keep-alive signal |
 
-### Registering event handlers
+### Register event handlers
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
 import com.lumynlabs.domain.event.Event;
 
-// Register an event handler
 cXAnimate.AddEventHandler((e) -> {
     switch (e.type) {
         case Connected:
@@ -351,7 +316,7 @@ lumyn_AddEventHandler(LUMYN_BASE_PTR(&cx), my_event_handler, NULL);
 
 By default, events are polled automatically in a background thread. You can control this behavior:
 
-**Auto Polling (default)**: Events are polled automatically and handlers are called on the background thread.
+**Auto polling (default)**: Events are polled automatically and handlers are called on the background thread.
 
 **Manual polling**: Disable auto polling and call `PollEvents()` from your main loop.
 
@@ -428,7 +393,7 @@ m_cx.SetAlertsEnabled(false);
 
 ### Restart device
 
-Restart a device from code, for example to recover from an error. With firmware 4.4 and later, you don't need to restart after applying a configuration; see [Device configuration](device-configuration.md#applying-configuration).
+Restart a device from code, for example to recover from an error. With firmware 4.4 and later, you don't need to restart after applying a configuration; see [Device configuration](device-configuration.md#apply-a-configuration).
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)

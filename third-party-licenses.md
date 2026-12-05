@@ -4,9 +4,9 @@ hide-toc: true
 
 # Third-party licenses
 
-This page contains the licenses for all open source software used in Lumyn Labs products and documentation. We are committed to complying with all open source license requirements and providing transparency about the third-party software we use.
+This page contains the licenses for all open source software used in Lumyn Labs products and documentation.
 
-## Firmware Dependencies
+## Firmware dependencies
 
 ### FastLED
 
@@ -444,36 +444,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
-
-**Used in**: ConnectorX and ConnectorX Animate firmware
-
-### Soldered CAN Bus Breakout Arduino Library
-
-**License**: MIT License
-
-```
-The MIT License (MIT)
-
-Copyright (c) 2018 Longan Labs Inc.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 ```
 
 **Used in**: ConnectorX and ConnectorX Animate firmware
@@ -1366,7 +1336,7 @@ Library.
 
 **Used in**: ConnectorX and ConnectorX Animate firmware
 
-## SDK Dependencies
+## SDK dependencies
 
 ### nlohmann/json
 
@@ -1471,7 +1441,7 @@ external contributions to this project including patches, pull requests, etc.
 
 **Used in**: lumyn-sdk-python (native bindings build)
 
-## WPILib Vendordep Dependencies
+## WPILib vendordep dependencies
 
 ### nlohmann/json
 
@@ -1503,7 +1473,7 @@ SOFTWARE.
 
 **Used in**: WPILib vendordep
 
-### Additional WPILib Vendordep Dependencies
+### Additional WPILib vendordep dependencies
 
 The vendordep also pulls in the following libraries:
 
@@ -1513,7 +1483,7 @@ The vendordep also pulls in the following libraries:
 - Jackson (jackson-annotations, jackson-core, jackson-databind) - Apache License 2.0
 - imguiSuite, wpigui (desktop simulation) - see WPILib third-party notices
 
-## Lumyn Studio Dependencies
+## Lumyn Studio dependencies
 
 Lumyn Studio is a web application that uses the following open source packages. Dependencies are organized by license type.
 
@@ -1819,7 +1789,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### Dual Licensed Packages
+### Dual-licensed packages
 
 **chroma-js**: Licensed under (BSD-3-Clause AND Apache-2.0)
 
@@ -1827,7 +1797,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 When using jszip, we use it under the MIT license option.
 
-## License Compliance
+## License compliance
 
 All third-party software included in Lumyn Labs products is used in accordance with their respective licenses. We make every effort to:
 

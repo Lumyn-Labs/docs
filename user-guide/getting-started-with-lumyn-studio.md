@@ -4,41 +4,41 @@ hide-toc: true
 
 # Getting started with Lumyn Studio
 
-To get started with Lumyn Studio, you'll need a Chromium-based browser, such as Chrome or Edge, and a Lumyn Labs device. You can explore most features without a device, but applying configurations requires hardware.
+To get started with Lumyn Studio, you'll need a browser that supports Web Serial, such as Chrome, Edge, or Firefox, and a Lumyn Labs device. You can explore most features without a device, but applying configurations requires hardware.
 
-## Accessing Lumyn Studio
+## Open Lumyn Studio
 
 Open: [studio.lumynlabs.com](https://studio.lumynlabs.com)
 
 ## Interface overview
 
-The Studio interface is organized into tabs:
+The Lumyn Studio interface is organized into tabs:
 
 - Devices: Lists saved devices and lets you view, edit, and export a device configuration.
 - Modules: Browse official modules and read module API details.
-- Animation Sequences: Create and manage LED strip animation sequences.
-- Image Sequences: Create and manage LED matrix image sequences.
-- Settings: Studio-level settings including FRC team number, the theme selector (Automatic / Light / Dark), network cache refresh, links to documentation and support.
+- Animation sequences: Create and manage LED strip animation sequences.
+- Image sequences: Create and manage LED matrix image sequences.
+- Settings: Lumyn Studio settings, including FRC team number, the theme selector (Automatic / Light / Dark), network cache refresh, links to documentation and support.
 
 The title bar shows the Lumyn Studio brand and version on the left, the five navigation tabs in the center, and the connected device link (when connected) and connection button on the right.
 
-## Connecting to a device
+## Connect to a device
 
 ```{note}
-Connecting requires a Chromium-based browser that supports the Web Serial API. If connecting fails, try a different browser.
+Connecting requires a browser that supports the Web Serial API. If connecting fails, try a different browser.
 ```
 
-Connect your device via USB and wait for it to boot. Click the connection icon in the top-right of the navigation bar. In the dialog, click **Connect Device**, then select your Lumyn device from the serial port list. When connected, the Connected Device Panel opens.
+Connect your device via USB and wait for it to boot. Click the connection icon in the top-right of the navigation bar. In the dialog, click **Connect device**, then select your Lumyn device from the serial port list. When connected, the device dialog opens.
 
 ```{note}
-**Configuration sync**: Studio automatically reads your device configuration when you connect. If you have a different configuration saved in Studio for the same device, you'll be asked whether to keep the device's configuration or Studio's saved version. You'll also be notified if a new firmware version is available.
+**Configuration sync**: Lumyn Studio automatically reads your device configuration when you connect. If you have a different configuration saved in Lumyn Studio for the same device, you'll be asked whether to keep the device's configuration or Lumyn Studio's saved version. You'll also be notified if a new firmware version is available.
 ```
 
 ```{image} ../assets/lumyn-studio/getting-started/new-device.png
 :alt: New Device
 ```
 
-Click **Set Up This Device**, choose a setup mode (**Create new device** to name and create a new Studio entry, or **Associate existing** to link this hardware to an existing Studio device), then click **Create Device** or **Associate Device**.
+Click **Set up this device**, choose a setup mode (**Create new device** to name and create a new Lumyn Studio entry, or **Associate existing** to link this hardware to an existing Lumyn Studio device), then click **Create device** or **Associate device**.
 
 ```{image} ../assets/lumyn-studio/getting-started/new-config.png
 :alt: Setting up a new device
@@ -55,12 +55,13 @@ The Devices tab shows your device and its configuration overview, including chan
 Left-side navigation:
 
 - Configuration: Overview of the device plus channels, sequences, and modules.
-- LED Channels: Configure channels, zones, and groups (shown when the device supports LEDs).
+- LED channels: Configure channels, zones, and groups (shown when the device supports LEDs).
 - Modules: View and edit modules added to the device (shown when the device supports modules).
-- Animation Sequences: Preview and edit sequence assets on the device (shown when the device supports LEDs).
-- Image Sequences: Preview and edit image sequences on the device (shown when the device supports LEDs).
+- Animation sequences: Preview and edit sequence assets on the device (shown when the device supports LEDs).
+- Image sequences: Preview and edit image sequences on the device (shown when the device supports LEDs).
+- Code: Snippets for this device's zones, groups, and sequences, in Java and C++ for a robot, and Python, C, and C++ for a computer.
 - Information: Device variant, firmware version, serial number, rename, specifications, communication modes, and peripheral support.
-- Back to Devices: Return to the device list.
+- Back to devices: Return to the device list.
 
 ```{image} ../assets/lumyn-studio/getting-started/configuration-overview.png
 :alt: Configuration Overview

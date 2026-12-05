@@ -4,13 +4,13 @@ hide-toc: true
 
 # Drivers and firmware
 
-This page covers installing drivers on Windows and updating device firmware.
+Update your board's firmware, and install a USB driver on Windows if Lumyn Studio can't find the board.
 
-## Installing drivers (Windows)
+## Install drivers on Windows
 
 On Windows, you may need to install a specific driver to allow Lumyn Studio to communicate with the ConnectorX device over USB.
 
-### Using Zadig
+### Use Zadig
 
 If your device doesn't appear in Device Manager, use the [Zadig](https://zadig.akeo.ie/) utility to install the correct driver:
 
@@ -20,11 +20,29 @@ If your device doesn't appear in Device Manager, use the [Zadig](https://zadig.a
 4. **Install the USB CDC driver** for this device.
 5. **Reconnect your device** and try again.
 
-## Updating firmware
+(updating-firmware)=
+## Update firmware
 
-Firmware updates are performed by putting your device into bootloader mode and copying a UF2 file to the USB mass storage device that appears.
+### Update from Lumyn Studio
 
-### Downloading firmware
+Lumyn Studio offers newer firmware when you connect, and installs it over USB on boards running firmware 4.3 or later:
+
+```{image} assets/ota-update-available-prompt.png
+:alt: Firmware update available prompt in Lumyn Studio
+```
+
+1. Connect the board in Lumyn Studio.
+2. When **Firmware update available** appears, click **Flash via USB**.
+3. Click **Select Downloaded UF2** and choose the file your browser downloaded.
+4. Keep the cable plugged in and Lumyn Studio open until the board restarts.
+
+```{image} assets/ota-update-upload-in-progress.png
+:alt: Firmware upload in progress in Lumyn Studio
+```
+
+If the update fails, the prompt links to the matching GitHub release, so you can download the firmware and flash it with the steps below. If your board is running firmware older than 4.3, or doesn't start, you may need to apply the update manually.
+
+### Download firmware
 
 1. Go to the [Lumyn Labs releases page](https://github.com/Lumyn-Labs/Releases/releases) and open the latest **ConnectorX Firmware** release. The page also lists SDK releases; skip those.
 2. Download the file for your board:
@@ -33,7 +51,8 @@ Firmware updates are performed by putting your device into bootloader mode and c
 
    Each file is built for one board. Flash the one that matches your board.
 
-### Entering bootloader mode
+(entering-bootloader-mode)=
+### Enter bootloader mode
 
 Both boards have two buttons, labeled `BOOTSEL` and `RST`. This works whatever firmware the board runs, including firmware that doesn't start.
 
@@ -44,35 +63,8 @@ Both boards have two buttons, labeled `BOOTSEL` and `RST`. This works whatever f
 
 The board appears on your computer as a removable drive named `RPI-RP2`.
 
-### Flashing firmware
+### Flash firmware
 
 1. **Copy the UF2 file**: Drag the downloaded UF2 firmware file onto the `RPI-RP2` drive.
 2. **Wait for completion**: The device will automatically flash the firmware and restart. The `RPI-RP2` drive will disappear when the update is complete.
 3. **Verify**: The device should boot normally with the new firmware version.
-
-### Firmware notifications in Lumyn Studio
-
-When you connect a device, Lumyn Studio notifies you if a newer firmware version is available.
-
-```{image} assets/ota-update-available-prompt.png
-:alt: OTA update available prompt in Lumyn Studio
-```
-
-#### OTA update flow (firmware 4.3+)
-
-On devices running firmware **4.3** or newer, you can apply firmware updates **over the air (OTA)** directly from Studio:
-
-1. Connect the device in Lumyn Studio.
-2. When the update prompt appears, choose the OTA update option.
-3. Keep the USB connection stable and avoid closing Studio during upload.
-4. Wait for the upload to complete and for the device to restart.
-5. Reconnect if prompted, then confirm the new firmware version in the connection panel.
-
-```{image} assets/ota-update-upload-in-progress.png
-:alt: OTA firmware upload in progress in Lumyn Studio
-```
-
-```{note}
-If OTA fails or is unavailable, use the bootloader UF2 method above. The prompt includes a link to the corresponding GitHub release so you can download and flash manually.
-```
-

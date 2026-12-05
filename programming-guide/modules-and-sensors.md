@@ -18,8 +18,6 @@ Extend ConnectorX and ConnectorX Animate with sensor inputs and hardware interfa
 
 Lumyn Studio offers only the connection types each device supports. In the WPILib vendordep and the C and C++ SDKs, both device types have the same module API. In the Python SDK, only `ConnectorX` has a `modules` handler; `ConnectorXAnimate` has none.
 
-## Overview
-
 Modules provide data from I2C, SPI, UART, digital, and analog peripherals. Common use cases include:
 
 - Time-of-flight distance sensors (VL53L1X)
@@ -36,9 +34,9 @@ The SDK provides both typed helper classes for built-in modules and raw callback
 | `AnalogInputModule` | `rawValue` (int), `scaledValue` (int) | Analog voltage reading |
 | `VL53L1XModule` | `valid` (byte), `dist` (short, mm) | Time-of-flight distance |
 
-## Using typed helpers
+## Use typed helpers
 
-Typed helper classes handle payload parsing automatically and provide a clean API.
+Typed helper classes parse the payload for you.
 
 ### DigitalInputModule
 
@@ -420,6 +418,8 @@ bool sent = m_cx.SendModuleJson("screen", R"({"text":"Hello","size":2})");
 :::
 :::{tab-item} Python
 :sync: python
+Python SDK 4.4 and later:
+
 ```python
 # A dict is encoded as JSON; a str is sent as it is.
 # Raises ValueError if the JSON is empty, or too large to send while connected.
