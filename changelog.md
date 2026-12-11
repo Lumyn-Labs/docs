@@ -76,9 +76,16 @@ All notable changes to Lumyn Labs products will be documented here.
 - **`set_image_sequence`**, with bitmap sequences. Use `set_lumyn_animation`. On firmware 4.5 and later, `set_image_sequence` plays the Lumyn animation with the same ID when the board has one.
 - **Direct LED calls**: `set_animation`, `set_group_animation`, and `set_text` with a zone or group ID. Use the builders.
 
+#### Removed
+
+- `lumyn_sdk.util`'s `ISerialIO`, `PySerialIO`, `TransmissionPortListener`, and `DeltaCompressor`, and `lumyn_sdk.serial_adapter`.
+
 #### Fixed
 
 - **macOS**: The SDK receives data from the board on macOS.
+- **COM10 and up**: Windows ports COM10 and up open, written in any case.
+- **An unplugged board**: The SDK stops reading a port whose board is gone, instead of using a full CPU core on it.
+- **`delay_ms=100`**: An explicit delay of 100 ms reaches the board.
 - **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
 
 ---
