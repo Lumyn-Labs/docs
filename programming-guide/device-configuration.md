@@ -64,14 +64,15 @@ from lumyn_sdk import ConnectorX
 cx = ConnectorX()
 cx.connect("COM3")
 
-# Load and apply configuration from file (returns True on success)
-success = cx.load_configuration_from_file("my_config.json")
+# Apply a configuration from a file. This returns at once; wait() waits until the board runs it.
+result = cx.load_configuration_from_file("my_config.json")
+if not result.wait():
+    print(f"Configuration not applied: {result.reason_text}")
 
-# Or apply configuration from JSON string
-import json
+# Or apply one from a JSON string
 with open("my_config.json") as f:
-    config_json = f.read()
-cx.apply_configuration_json(config_json)
+    result = cx.apply_configuration_json(f.read())
+result.wait()
 ```
 :::
 
@@ -83,8 +84,10 @@ cx.apply_configuration_json(config_json)
 lumyn::device::ConnectorX cx;
 cx.Connect("/dev/ttyACM0");
 
-// Load and apply from any JSON file path
-bool ok = cx.LoadConfigurationFromFile("my_config.json");
+// Apply a configuration from any JSON file. This returns at once; Wait waits until the board runs it.
+lumyn::ConfigResult result = cx.LoadConfigurationFromFile("my_config.json");
+if (!result.Wait(std::chrono::minutes(1)) || !result.Succeeded())
+  std::printf("Configuration not applied: %s\n", result.GetReasonText());
 ```
 :::
 
@@ -132,13 +135,13 @@ import com.lumynlabs.domain.config.NetworkType;
 
 ConfigBuilder builder = new ConfigBuilder();
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "climbers", 120)  // Channel 1, name, total LEDs
-        .addStripZone("left-climber", 60)       // Zone name, LED count
-        .addStripZone("right-climber", 60)
-        .endChannel()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 120)  // Channel 1, name, total LEDs
+        .AddStripZone("left-climber", 60)       // Zone name, LED count
+        .AddStripZone("right-climber", 60)
+        .EndChannel()
+    .Build();
 
 mCx.ApplyConfiguration(cfg);
 ```
@@ -251,13 +254,13 @@ lumyn_ApplyConfig(&cx.base, config_json, strlen(config_json));
 :sync: java
 ```java
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "climbers", 316)
-        .addStripZone("strip", 60)
-        .addMatrixZone("front-matrix", 16, 16)  // 16x16 matrix
-        .endChannel()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 316)
+        .AddStripZone("strip", 60)
+        .AddMatrixZone("front-matrix", 16, 16)  // 16x16 matrix
+        .EndChannel()
+    .Build();
 ```
 :::
 
@@ -299,18 +302,18 @@ config = ConfigBuilder() \
 :sync: java
 ```java
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "climbers", 60)
-        .addStripZone("strip", 60)
-        .endChannel()
-    .addModule("digital-input", "DigitalInput", 50, "DIO")
-        .withConfig("pin", "DIO0")
-        .endModule()
-    .addModule("tof-sensor", "VL53L1X", 100, "I2C")
-        .withConfig("address", "0x29")
-        .endModule()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 60)
+        .AddStripZone("strip", 60)
+        .EndChannel()
+    .AddModule("digital-input", "DigitalInput", 50, "DIO")
+        .WithConfig("pin", "DIO0")
+        .EndModule()
+    .AddModule("tof-sensor", "VL53L1X", 100, "I2C")
+        .WithConfig("address", "0x29")
+        .EndModule()
+    .Build();
 ```
 :::
 
@@ -357,7 +360,7 @@ config = ConfigBuilder() \
 
 Retrieve the current configuration from a connected device.
 
-In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once and never blocks the robot thread. The board's answer arrives in the background. Check the result later: `isDone()` and `succeeded()` in Java, `IsDone()` and `Succeeded()` in C++. Once it succeeded, `getConfig()` (Java) or `GetConfig()` (C++) returns the configuration. If it failed, `getReason()` or `GetReason()` says why: the board isn't connected, it didn't answer, or its answer isn't a configuration.
+In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once and never blocks the robot thread. The board's answer arrives in the background. Check the result later with `IsDone()` and `Succeeded()`. Once it succeeded, `GetConfig()` returns the configuration. If it failed, `GetReason()` says why: the board isn't connected, it didn't answer, or its answer isn't a configuration.
 
 ::::{tab-set}
 :sync-group: language
@@ -369,8 +372,8 @@ In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once a
 RequestedConfig requested = mCx.RequestConfig();
 
 // Later, in a periodic method:
-if (requested.isDone() && requested.succeeded()) {
-    requested.getConfig().ifPresent(cfg -> System.out.println("Channels: " + cfg.channels.size()));
+if (requested.IsDone() && requested.Succeeded()) {
+    requested.GetConfig().ifPresent(cfg -> System.out.println("Channels: " + cfg.channels.size()));
 }
 ```
 :::
@@ -444,7 +447,7 @@ The call to apply a configuration in each SDK:
 
 | SDK | Call |
 |---|---|
-| WPILib Java | `ApplyConfiguration(cfg)` or `applyConfiguration(cfg)` |
+| WPILib Java | `ApplyConfiguration(cfg)` |
 | WPILib C++ | `ApplyConfiguration(cfg)` |
 | Python | `apply_configuration_json(json_text)` |
 | Standalone C++ | `ApplyConfigurationJson(json_text)` |
@@ -452,12 +455,12 @@ The call to apply a configuration in each SDK:
 
 In a WPILib robot program, `ApplyConfiguration` returns a `ConfigResult` at once and never blocks the robot thread. The vendordep sends the configuration and checks it in the background. Later, check the result:
 
-| Java | C++ | Meaning |
-|---|---|---|
-| `isDone()` | `IsDone()` | The check has finished. |
-| `succeeded()` | `Succeeded()` | The board is running that configuration. |
-| `getReason()` | `GetReason()` | Why it failed: `NotConnected`, `TooLarge`, `Refused` or `NoAnswer` (`kNotConnected` and so on in C++). |
-| `getReasonText()` | `GetReasonText()` | The reason as a short sentence. |
+| Java and C++ | Meaning |
+|---|---|
+| `IsDone()` | The check has finished. |
+| `Succeeded()` | The board is running that configuration. |
+| `GetReason()` | Why it failed: `NotConnected`, `TooLarge`, `Refused` or `NoAnswer` (`kNotConnected` and so on in C++). |
+| `GetReasonText()` | The reason as a short sentence. |
 
 If the configuration isn't applied, the Driver Station also shows a warning: `[Lumyn] The config was not applied:` followed by the reason.
 
@@ -473,8 +476,8 @@ A configuration applied right after `Connect` waits up to 10 seconds for that co
 ConfigResult result = mCx.ApplyConfiguration(cfg);
 
 // Later, in a periodic method:
-if (result.isDone() && !result.succeeded()) {
-    System.out.println("Config not applied: " + result.getReasonText());
+if (result.IsDone() && !result.Succeeded()) {
+    System.out.println("Config not applied: " + result.GetReasonText());
 }
 ```
 :::

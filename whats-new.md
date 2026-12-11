@@ -63,8 +63,8 @@ The vendordep builds against WPILib 2027 and runs on Systemcore. Robot projects 
 ConfigResult result = mCx.ApplyConfiguration(cfg);
 
 // Later, in a periodic method:
-if (result.isDone() && !result.succeeded()) {
-    System.out.println("Config not applied: " + result.getReasonText());
+if (result.IsDone() && !result.Succeeded()) {
+    System.out.println("Config not applied: " + result.GetReasonText());
 }
 ```
 :::
@@ -112,7 +112,8 @@ cXAnimate.leds.SetAnimation(Animation.Chase)
     .WithColor(new Color(0.78, 0.47, 0.06))
     .WithDelay(Units.Milliseconds.of(40))
     .Reverse(false)
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -152,7 +153,9 @@ A stripped-down version of Lumyn Studio that you open from the Systemcore, with 
 ### Before you update robot code
 
 - **Use WPILib 2027 and Systemcore.** The vendordep needs WPILib 2027.0.0-alpha-8 and Java 25. roboRIO robots stay on the 2026 vendordep. Apply WPILib's own 2027 renames: `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer` in Java, and `wpi::util::Color` and `wpi::units::millisecond_t` in C++.
-- **Use builders.** The direct calls that take a zone or group ID are removed: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber")`, `SetText("HI").ForZone("front-matrix")`, or `SetImageSequence("robot").ForZone("front-matrix")`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
+- **End each Java builder with `Execute()`.** A builder sends its command when you call `.Execute()`. `.RunOnce(true)` or `.RunOnce(false)` only sets whether it plays once, so a chain that ends there compiles and sends nothing.
+- **Use the new Java method names.** Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. The 2026 names still work this season, with a deprecation warning that names the new one.
+- **Use builders.** The direct calls that take a zone or group ID are deprecated: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber")`, `SetText("HI").ForZone("front-matrix")`, or `SetLumynAnimation("robot-eyes_32x8").ForZone("front-matrix")`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
 - **Handle the ConfigResult.** Code that ignores it still compiles. With a board older than firmware 4.4, `ApplyConfiguration` restarts the board first.
 - **Use public C++ names.** Names in `lumyn::internal` are removed. Use `lumyn::event::Event`, `lumyn::config::NetworkType`, and `lumyn::led::MatrixTextScrollDirection`. In Java, use `ConfigBuilder` instead of `LumynDeviceConfig.Builder`.
 

@@ -32,6 +32,12 @@ Connection type options are filtered by the selected device's supported interfac
 :alt: Add a Module
 ```
 
+## See a module's readings
+
+With the board connected, open the connection dialog's **Modules** tab, then pick a module. **Readings** graphs each of its fields, and **Values** shows the latest of each. A module that sends JSON shows it under **Messages**.
+
+Select **Send** to send the module values for its fields, or JSON.
+
 ## Create a custom module
 
 To create a custom module, navigate to the Modules page and click **Create module**.

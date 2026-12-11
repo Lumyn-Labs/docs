@@ -40,33 +40,35 @@ if (auto cfg = m_cx.LoadConfigurationFromDeploy()) {
 :::
 ::::
 
-When you run the simulation GUI, a new window appears that visualizes your LED zones.
+When you run the simulation GUI, the **ConnectorX Simulation** window shows your LED zones.
+
+Each board your robot code connects to is simulated on its own, with its own LEDs, module readings, and saved configuration. With more than one, pick the board to show at the top of the window. Two boards of the same kind are named by their port, such as "ConnectorX Animate (USB 1)".
 
 ## Simulator tabs
 
 | Tab | Purpose |
 | --- | ------- |
-| **LEDs** | Real-time LED visualization for strips and matrices |
-| **Modules** | Inject sensor data to test callbacks |
-| **Device** | Simulate connection state and error events |
+| **LEDs** | Your strips and matrices as your code drives them. Send a color or an animation to a zone to try it. |
+| **Modules** | Type in a module's readings and send them to your robot code. |
+| **Device** | Restart the board, or report an error event to your robot code. |
 
-## Inject module data
+Turn on **Send on change** to send each change as you make it.
+
+## Send module readings
 
 Test sensor-driven logic without hardware:
 
-1. Open the **Modules** tab
-2. Find your module, such as `DigitalInput`
-3. Set the value and click **Inject Data**
-4. Your code receives the data
+1. Open the **Modules** tab.
+2. Type the readings into your module's fields, such as a distance sensor's distance.
+3. Select **Send**. Your robot code gets the readings as it would from the board.
 
 ## Image sequences
 
-Place image folders in `deploy/connectorx/<sequenceId>/` with files named `0.bmp`, `1.bmp`, and so on.
+The **LEDs** tab names the image sequence each zone plays. The simulator doesn't draw an image sequence's frames yet.
 
 ## Troubleshooting
 
 | Problem | Solution |
 | ------- | -------- |
 | No zones visible | Call `ApplyConfiguration()` in the `Robot` constructor |
-| Modules tab empty | Ensure modules are in your configuration file |
-| Images don't display | Check folder path and file naming |
+| Modules tab empty | Add the modules to your configuration |

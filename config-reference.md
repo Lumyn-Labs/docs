@@ -215,14 +215,16 @@ Each board runs a limited number of modules, on the connections it has:
 | `config` | object | No | Settings for the module type, as string, number, or boolean values. For example, `DigitalInput` and `AnalogInput` take a `pin`, such as `"DIO0"` or `"AIO0"`. |
 
 ```json
-"sensors": [
-  {
-    "id": "tof-sensor",
-    "type": "VL53L1X",
-    "pollingRateMs": 100,
-    "connection": "I2C"
-  }
-]
+{
+  "sensors": [
+    {
+      "id": "tof-sensor",
+      "type": "VL53L1X",
+      "pollingRateMs": 100,
+      "connection": "I2C"
+    }
+  ]
+}
 ```
 
 ## Groups

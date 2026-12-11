@@ -31,7 +31,7 @@ Connecting requires a browser that supports the Web Serial API. If connecting fa
 Connect your device via USB and wait for it to boot. Click the connection icon in the top-right of the navigation bar. In the dialog, click **Connect device**, then select your Lumyn device from the serial port list. When connected, the device dialog opens.
 
 ```{note}
-**Configuration sync**: Lumyn Studio automatically reads your device configuration when you connect. If you have a different configuration saved in Lumyn Studio for the same device, you'll be asked whether to keep the device's configuration or Lumyn Studio's saved version. You'll also be notified if a new firmware version is available.
+**Configuration sync**: Lumyn Studio reads your device's configuration when you connect. If it differs from the one saved in Lumyn Studio, you're asked whether to import the board's or upload Lumyn Studio's. See [Work on one board from several computers](saving-and-exporting-configurations.md#work-on-one-board-from-several-computers). You'll also be notified if a new firmware version is available.
 ```
 
 ```{image} ../assets/lumyn-studio/getting-started/new-device.png

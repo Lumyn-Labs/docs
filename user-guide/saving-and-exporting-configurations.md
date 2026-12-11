@@ -29,6 +29,34 @@ With a compatible device connected, use **Send to device** in the **Export confi
 
 Keep the structure intact so the device can locate assets.
 
+## Work on one board from several computers
+
+A team can set up one board from more than one computer, such as two laptops in the pit. Each computer keeps its own copy of the device in Lumyn Studio, and Lumyn Studio tells you when the copies differ.
+
+To add a board another computer set up, connect it, then add the device. Under **Start from**, choose **This board's configuration** to start from its zones, sequences, image sequences, and modules.
+
+When you connect, Lumyn Studio compares this computer's copy with the board's:
+
+- If the board changed on another computer, it asks to import the board's configuration. **Import configuration** replaces this computer's copy.
+- If only this computer changed, it asks to upload. **Upload configuration** sends this computer's copy to the board.
+- If both changed, it asks which configuration to keep.
+
+Select **Compare** to see the differences first. **Not now** leaves both as they are, and Lumyn Studio asks again the next time the board connects.
+
+An image sequence that plays on matrices of two sizes comes back from the board as two image sequences, one for each size. The larger keeps its name, and the other is named for its size, such as "Logo 16 × 16". Robot code plays each one by the same ID as before.
+
+If the board is missing an image sequence its configuration names, for example after its microSD card was swapped, the device's status says "The board is missing some of this device's image sequences." Select **Upload configuration** to send them.
+
+## History
+
+Each device's **History** page lists every configuration you uploaded to the board or imported from it, newest first, with what changed since the one before. For each one, you can:
+
+- Download its `config.json`.
+- Select **Compare** to see how it differs from the device's configuration now.
+- Select **Replace current configuration** to go back to it. With the board connected, **Replace and upload** sends it to the board too.
+
+When an import replaces changes you hadn't uploaded, History keeps them as **Before importing from the board**, so you can go back to them.
+
 ## Next steps
 
 - Create sequences: [Animation sequences](animation-sequences)

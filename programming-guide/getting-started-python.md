@@ -12,7 +12,7 @@ Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and o
 
 ## Prerequisites
 
-- **Python 3.10, 3.11, or 3.12**
+- **Python 3.10 to 3.13**, on Linux (x64 or ARM64, including Raspberry Pi OS 64-bit), Windows (x64), or macOS (Apple silicon)
 - **uv** package manager
 - **USB or UART connection** to your device
 
@@ -58,8 +58,12 @@ python -m pip install -U pip
 
 #### Step 5: Install the SDK
 
+1. Open the [Lumyn Python SDK 4.4.0 release](https://github.com/Lumyn-Labs/Releases/releases/tag/python/4.4.0).
+2. Download the wheel for your Python version and computer. Its name says which: `cp311` is Python 3.11, and `manylinux` with `x86_64` or `aarch64` is Linux, `win_amd64` is Windows, and `macosx` with `arm64` is macOS.
+3. Install it:
+
 ```bash
-python -m pip install --only-binary=:all: lumyn-sdk
+python -m pip install ~/Downloads/lumyn_sdk-4.4.0-cp311-*.whl
 ```
 
 ## Complete example
@@ -193,7 +197,7 @@ cx.leds.set_color("left-climber", (255, 0, 0))  # Red
 cx.leds.set_group_color("climbers", (0, 255, 0))  # Green
 
 # To display a solid color from scratch, use the Fill animation
-cx.leds.set_animation("left-climber", Animation.Fill, (255, 0, 0), 0)
+cx.leds.set_animation(Animation.Fill).for_zone("left-climber").with_color((255, 0, 0)).execute()
 ```
 
 ### Play animations
@@ -201,14 +205,17 @@ cx.leds.set_animation("left-climber", Animation.Fill, (255, 0, 0), 0)
 ```python
 from lumyn_sdk import Animation
 
-# Set an animation (short form - zone, animation, color, delay)
-cx.leds.set_animation("left-climber", Animation.Chase, (0, 0, 255), 40)
+# A blue chase, 40 ms between frames, looping
+cx.leds.set_animation(Animation.Chase).for_zone("left-climber").with_color((0, 0, 255)).with_delay(40).execute()
 
-# With optional parameters
-cx.leds.set_animation("left-climber", Animation.Breathe, (0, 255, 0), 30,
-                       reversed=True, one_shot=True)
+# A green breathe, reversed, played once
+cx.leds.set_animation(Animation.Breathe) \
+    .for_zone("left-climber") \
+    .with_color((0, 255, 0)) \
+    .with_delay(30) \
+    .reverse(True) \
+    .run_once(True)
 
-# Or use the builder pattern for more control
 cx.leds.set_animation(Animation.RainbowRoll) \
     .for_zone("left-climber") \
     .with_color((255, 255, 255)) \
@@ -286,14 +293,15 @@ direct.reset()
 ### Load configuration
 
 ```python
-# Load and apply configuration from file (returns True on success)
-success = cx.load_configuration_from_file("device_config.json")
+# Apply a configuration from a file. This returns at once; wait() waits until the board runs it.
+result = cx.load_configuration_from_file("device_config.json")
+if not result.wait():
+    print(f"Configuration not applied: {result.reason_text}")
 
-# Or apply configuration from JSON string
-import json
+# Or apply one from a JSON string
 with open("device_config.json") as f:
-    config_json = f.read()
-cx.apply_configuration_json(config_json)
+    result = cx.apply_configuration_json(f.read())
+result.wait()
 ```
 
 ## Next steps

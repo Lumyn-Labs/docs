@@ -27,7 +27,8 @@ cXAnimate.leds.SetAnimation(Animation.Fill)
     .ForZone("left-climber")
     .WithColor(new Color(1.0, 0, 0))
     .WithDelay(Units.Milliseconds.of(0))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -52,7 +53,11 @@ m_animate.SetAnimation(lumyn::led::Animation::Fill)
 ```python
 from lumyn_sdk import Animation
 
-cx_animate.leds.set_animation("left-climber", Animation.Fill, (255, 0, 0), 0)
+cx_animate.leds.set_animation(Animation.Fill) \
+    .for_zone("left-climber") \
+    .with_color((255, 0, 0)) \
+    .with_delay(0) \
+    .run_once(False)
 ```
 :::
 
@@ -98,7 +103,8 @@ cXAnimate.leds.SetAnimation(Animation.Fill)
     .ForGroup("climbers")
     .WithColor(new Color(0, 1.0, 0))
     .WithDelay(Units.Milliseconds.of(0))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -206,10 +212,11 @@ The builder API follows this pattern:
 3. Set color with `WithColor(color)`
 4. Set timing with `WithDelay(delay)`
 5. Optionally set `Reverse(bool)` for direction
-6. Call `RunOnce(bool)` to set one-shot behavior, or call `.execute()` to send with defaults
+6. Optionally call `RunOnce(true)` to play it once instead of looping
+7. Send it with `Execute()`
 
 ```{tip}
-In C++/Java, you can end the builder chain with either `.RunOnce(false)` or `.execute()`. Using `.execute()` will send the command with the default settings (looping, not reversed).
+In Java, a builder sends only on `Execute()`, so end each chain with it. In C++ and Python, `RunOnce(...)` sends too, so end a chain with either `RunOnce(...)` or `Execute()` (`execute()` in Python and the standalone C++ SDK), not both.
 ```
 
 ::::{tab-set}
@@ -229,7 +236,8 @@ cXAnimate.leds.SetAnimation(Animation.Chase)
     .WithColor(new Color(0.78, 0.47, 0.06))  // Gold
     .WithDelay(Units.Milliseconds.of(40))
     .Reverse(false)
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 
 // Red chase on a group, reversed, runs once
 cXAnimate.leds.SetAnimation(Animation.Chase)
@@ -237,14 +245,16 @@ cXAnimate.leds.SetAnimation(Animation.Chase)
     .WithColor(new Color(1.0, 0, 0))
     .WithDelay(Units.Milliseconds.of(40))
     .Reverse(true)
-    .RunOnce(true);
+    .RunOnce(true)
+    .Execute();
 
 cXAnimate.leds.SetAnimation(Animation.RainbowRoll)
     .ForZone("left-climber")
     .WithColor(new Color(1.0, 1.0, 1.0))  // Color tint
     .WithDelay(Units.Milliseconds.of(50))
     .Reverse(false)
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 :::{tab-item} C++ (WPILib)

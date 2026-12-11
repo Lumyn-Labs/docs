@@ -82,7 +82,8 @@ public class Robot extends TimedRobot {
             .ForZone("left-climber")
             .WithColor(new Color(new Color8Bit(0, 255, 0)))
             .WithDelay(Units.Milliseconds.of(0))
-            .RunOnce(false);
+            .RunOnce(false)
+            .Execute();
     }
 
     @Override
@@ -92,7 +93,8 @@ public class Robot extends TimedRobot {
             .WithColor(new Color(new Color8Bit(255, 255, 255)))
             .WithDelay(Units.Milliseconds.of(50))
             .Reverse(false)
-            .RunOnce(false);
+            .RunOnce(false)
+            .Execute();
     }
 }
 ```

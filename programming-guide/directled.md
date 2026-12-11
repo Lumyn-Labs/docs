@@ -31,9 +31,7 @@ import com.lumynlabs.connection.usb.USBPort;
 ConnectorX cx = new ConnectorX();
 cx.Connect(USBPort.kUSB1);
 
-// Recommended: create via the leds handler
-DirectLED direct = cx.leds.createDirectLED("left-climber", 60);
-// Equivalent shorthand: cx.createDirectLED("left-climber", 60)
+DirectLED direct = cx.leds.CreateDirectLED("left-climber", 60);
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -94,7 +92,7 @@ LEDPattern scrolling = rainbow.scrollAtAbsoluteVelocity(MetersPerSecond.of(0.1),
 @Override
 public void robotPeriodic() {
     scrolling.applyTo(buffer);
-    direct.update(buffer);
+    direct.Update(buffer);
 }
 ```
 :::
@@ -118,7 +116,7 @@ auto scrolling = rainbow.ScrollAtAbsoluteVelocity(0.1_mps, kLedSpacing);
 // In RobotPeriodic
 void Robot::RobotPeriodic() {
     scrolling.ApplyTo(buffer);
-    direct->Update(buffer);
+    direct.Update(buffer);
 }
 ```
 :::
@@ -237,7 +235,7 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         m_leds.Connect(USBPort.kUSB1);
-        m_direct = m_leds.leds.createDirectLED("left-climber", STRIP_LENGTH);
+        m_direct = m_leds.leds.CreateDirectLED("left-climber", STRIP_LENGTH);
         
         // Scrolling rainbow
         m_pattern = LEDPattern.rainbow(255, 128)
@@ -247,7 +245,7 @@ public class Robot extends TimedRobot {
     @Override
     public void robotPeriodic() {
         m_pattern.applyTo(m_buffer);
-        m_direct.update(m_buffer);
+        m_direct.Update(m_buffer);
     }
 }
 ```
@@ -350,12 +348,12 @@ To send the entire buffer without delta compression (useful for the first frame,
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
-direct.forceFullUpdate(buffer);
+direct.ForceFullUpdate(buffer);
 ```
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
-direct->ForceFullUpdate(buffer);
+direct.ForceFullUpdate(buffer);
 ```
 :::
 :::{tab-item} Python
@@ -377,21 +375,21 @@ lumyn_DirectLEDForceFullUpdateRaw(direct, buffer, sizeof(buffer));
 
 ## Reset and resync
 
-If the buffer gets out of sync (after a large change or reconnection), call `reset()` to reset the delta compression state. The next `update()` call will then send a full buffer:
+If the buffer gets out of sync (after a large change or reconnection), call `Reset()` (`reset()` in Python) to reset the delta compression state. The next update then sends the full buffer:
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
-direct.reset();
+direct.Reset();
 // Then send a new frame
-direct.update(buffer);
+direct.Update(buffer);
 ```
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
-direct->Reset();
+direct.Reset();
 // Then send a new frame
-direct->Update(buffer);
+direct.Update(buffer);
 ```
 :::
 :::{tab-item} Python
@@ -411,6 +409,6 @@ direct.update(buffer)
 
 3. **Call in robotPeriodic** - For consistent timing, update from your main loop.
 
-4. **Reset after large changes** - If you switch patterns dramatically, call `reset()` first.
+4. **Reset after large changes** - If you switch patterns dramatically, call `Reset()` first.
 
 5. **Consider zone grouping** - For synchronized multi-zone patterns, update each zone's DirectLED in sequence.

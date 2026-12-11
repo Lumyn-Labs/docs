@@ -28,7 +28,8 @@ cXAnimate.leds.SetText("Hello World!")
     .WithColor(new Color(1.0, 1.0, 1.0))
     .WithDirection(MatrixTextScrollDirection.Left)
     .WithDelay(Units.Milliseconds.of(300))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -105,7 +106,8 @@ cXAnimate.leds.SetText("GO TEAM!")
     .WithColor(new Color(1.0, 1.0, 0))
     .WithDirection(MatrixTextScrollDirection.Right)
     .WithDelay(Units.Milliseconds.of(500))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -207,7 +209,8 @@ cXAnimate.leds.SetText("Team 9993")
     .WithFont(MatrixTextFont.FreeSans9)
     .WithSmoothScroll(true)
     .WithDelay(Units.Milliseconds.of(40))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -297,7 +300,8 @@ cXAnimate.leds.SetText("READY")
     .WithNoScroll(true)
     .WithAlign(MatrixTextAlign.Center)
     .WithFont(MatrixTextFont.TomThumb)
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -379,12 +383,14 @@ The ID is the image sequence's ID and the size it plays at, width by height: `ro
 // Loop "robot-eyes" on one matrix
 cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
     .ForZone("front-matrix")
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 
 // Play it once on every matrix in a group
 cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
     .ForGroup("matrices")
-    .RunOnce(true);
+    .RunOnce(true)
+    .Execute();
 ```
 :::
 

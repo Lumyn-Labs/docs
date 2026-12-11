@@ -10,15 +10,76 @@ All notable changes to Lumyn Labs products will be documented here.
 
 ## December 11, 2026
 
+### Lumyn Studio 4.8
+
+#### Added
+
+- **Several computers on one board**: When a board connects, Lumyn Studio asks to import its configuration if another computer changed it, to upload if only this computer did, and which to keep if both did. A new device can start from the board's configuration. See [Work on one board from several computers](user-guide/saving-and-exporting-configurations.md#work-on-one-board-from-several-computers).
+- **History**: Each device's **History** page keeps every configuration you upload or import, with what changed, and can put one back. See [History](user-guide/saving-and-exporting-configurations.md#history).
+- **Module readings**: The connection dialog's **Modules** tab shows a module's readings, latest values, and JSON messages together, with **Send** beside them. See [See a module's readings](user-guide/modules.md#see-a-modules-readings).
+
+#### Fixed
+
+- **Image sequences on two matrix sizes**: An image sequence that plays on matrices of two sizes comes back from the board as one for each size, so an upload keeps each size's frames.
+- **Missing image sequences**: Lumyn Studio says when the board is missing an image sequence its configuration names, and the next upload sends it.
+- **Code page**: Its code builds with the 2027 SDKs without deprecation warnings.
+- **LED Commander**: It offers only the connected board's zones, not those of a board connected before it.
+- **Duplicate IDs**: A zone or module ID the device already has is refused.
+- **Required firmware**: The link to the firmware a board needs opens the firmware releases.
+
+### Vendordep 2027.0.0-alpha-3
+
+#### Changed
+
+- **Java builders send on `Execute()`**: A builder sends its command when you call `.Execute()`. `.RunOnce(...)` only sets whether it plays once, so a chain that ends there sends nothing. See [Animation builder](programming-guide/led-animations.md#animation-builder).
+- **Java method names**: Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. The 2026 names still work this season, with a deprecation warning that names the new one.
+- **C++ names**: Modules have `OnUpdate`, `Start`, `Stop`, and `Get`, builders have `Execute()`, and `RegisterModule` takes a callback of the payload alone. The old forms still work, with a deprecation warning.
+- **Simulator**: Each board robot code connects to is simulated on its own, with its own LEDs, module readings, and saved configuration, in one **ConnectorX Simulation** window. See [Simulation](programming-guide/simulation.md).
+
+#### Added
+
+- **Readings as booleans**: `IsHigh()` on a `DigitalInputModule` payload, `IsValid()` on a `VL53L1XModule` payload, and `IsEnabled()`, `IsConnectedUSB()`, and `IsCanOK()` on a heartbeat.
+
+#### Deprecated
+
+- **2026 calls**: The 2026 direct LED calls that take a zone or group ID (`SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`) and Java's `LumynDeviceConfig.Builder` work again, deprecated. Use the builders and `ConfigBuilder`.
+- **UART**: `UARTPort` and `Connect(UARTPort, ...)`. Systemcore has no UART.
+
+#### Fixed
+
+- **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
+- **Reading back a configuration**: `RequestConfig` reads back a configuration larger than 4 KB over USB, and answers within its timeout from boards before firmware 4.3.
+- **Two boards of one type**: Each gets its own alerts.
+- **Module data**: Data that arrives while a module registers is kept.
+
+### C and C++ SDK 4.4.1
+
+#### Fixed
+
+- **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
+
 ### Python SDK 4.4
 
 #### Added
 
 - **`set_lumyn_animation`**: Plays a Lumyn animation (`.lla` file), such as an image sequence from Lumyn Studio, on a zone or group: `leds.set_lumyn_animation("robot-eyes_32x8").for_zone("front-matrix").execute()`. It needs firmware 4.3 or later. See [Image sequences](programming-guide/led-matrices.md#image-sequences).
+- **`send_module_json`**: Sends JSON to a module on the board, such as a custom module.
+
+#### Changed
+
+- **Where to get it**: The SDK installs from the wheels on [Lumyn-Labs/Releases](https://github.com/Lumyn-Labs/Releases/releases/tag/python/4.4.0). See [Install the SDK](programming-guide/getting-started-python.md#step-5-install-the-sdk).
+- **Configuration results**: `apply_configuration_json` and `load_configuration_from_file` return a `ConfigResult`. Check `succeeded`, or call `wait()`. Code that tested the old `True` or `False` raises `TypeError`.
+- **Callbacks**: Event and module callbacks run on the device's own thread, and a callback can disconnect the device.
 
 #### Deprecated
 
 - **`set_image_sequence`**, with bitmap sequences. Use `set_lumyn_animation`. On firmware 4.5 and later, `set_image_sequence` plays the Lumyn animation with the same ID when the board has one.
+- **Direct LED calls**: `set_animation`, `set_group_animation`, and `set_text` with a zone or group ID. Use the builders.
+
+#### Fixed
+
+- **macOS**: The SDK receives data from the board on macOS.
+- **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
 
 ---
 
