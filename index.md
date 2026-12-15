@@ -29,14 +29,14 @@ What ConnectorX devices are and how they differ.
 :link: user-guide/index
 :link-type: doc
 
-Configure devices with our web application.
+Configure devices with the Lumyn Studio web application.
 :::
 
 :::{grid-item-card} What's new in 2027
 :link: whats-new
 :link-type: doc
 
-Firmware 4.4, the refreshed Lumyn Studio, WPILib 2027, and how to upgrade.
+Firmware 4.5, Lumyn Studio 4.8, WPILib 2027 on Systemcore, and how to upgrade.
 :::
 
 ::::

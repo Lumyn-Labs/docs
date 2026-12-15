@@ -26,15 +26,15 @@ Download from the [Lumyn Labs releases page](https://github.com/Lumyn-Labs/Relea
 
 Lumyn Labs provides several SDKs for different platforms and use cases:
 
-| SDK | Language | Platform | Use Case |
+| SDK | Language | Platform | Use case |
 |-----|----------|----------|----------|
 | **WPILib vendordep** | Java | Systemcore | FRC robots using Java |
 | **WPILib vendordep** | C++ | Systemcore | FRC robots using C++ |
 | **Python SDK** | Python | Desktop, Raspberry Pi | Host controllers, testing |
-| **C SDK** | C | Embedded, Desktop | Low-level integration |
+| **C/C++ SDK** | C, C++ | Embedded, Desktop, Raspberry Pi | Standalone host apps, low-level integration |
 
 :::{important}
-**Java vs C++ API Style Difference:** In Java, LED commands are accessed through the `.leds` sub-object (for example, `cXAnimate.leds.SetAnimation(...)`). In C++, LED commands are called directly on the device object (for example, `m_animate.SetAnimation(...)`). Module commands follow the same pattern: Java uses `cX.modules.RegisterModule(...)`, C++ uses `m_cx.RegisterModule(...)`.
+**Java and C++ API style difference:** In Java, call LED commands on the `.leds` sub-object (for example, `cXAnimate.leds.SetAnimation(...)`). In C++, call LED commands directly on the device object (for example, `m_animate.SetAnimation(...)`). Module commands follow the same pattern: Java uses `cX.modules.RegisterModule(...)`, C++ uses `m_cx.RegisterModule(...)`.
 :::
 
 :::{note}
@@ -43,7 +43,7 @@ This guide uses terminology from the [WPILib / FRC ecosystem](https://frcdocs.wp
 
 ## How Lumyn Studio and code connect
 
-The zone IDs, group IDs, module IDs, and sequence IDs you create in Lumyn Studio are the exact strings you use in your robot code. For example, if you create a strip zone called `left-climber` in Lumyn Studio, you reference it as `"left-climber"` in `SetAnimation(...).ForZone("left-climber")`. Keep IDs short, lowercase-with-hyphens, and consistent between Lumyn Studio and code.
+The zone IDs, group IDs, module IDs, and sequence IDs you create in Lumyn Studio are the exact strings you use in your robot code. For example, if you create a strip zone called `left-climber` in Lumyn Studio, reference it as `"left-climber"` in `SetAnimation(...).ForZone("left-climber").Execute()`. Keep IDs short, lowercase-with-hyphens, and consistent between Lumyn Studio and code.
 
 ## Task guide
 

@@ -65,7 +65,7 @@ cx_animate.leds.set_animation(Animation.Fill) \
 :sync: cpp-standalone
 
 ```cpp
-#include <lumyn/led/Animation.h>
+#include <lumyn/cpp/connectorXVariant/ConnectorXAnimate.hpp>
 
 lumyn::device::ConnectorXAnimate cx;
 cx.Connect("/dev/ttyACM0");
@@ -357,14 +357,14 @@ lumyn_SetAnimation(LUMYN_BASE_PTR(&cx), "right-climber",
 
 ## Animation sequences
 
-Animation sequences are predefined patterns configured on the device (via Lumyn Studio or configuration files). They chain multiple animations together with timing. Each step in a sequence has its own animation type, color, delay, direction, and optional repeat count.
+Animation sequences are predefined patterns configured on the device (with Lumyn Studio or configuration files). They chain multiple animations together with timing. Each step in a sequence has its own animation type, color, delay, direction, and optional repeat count.
 
 ```{important}
 Animation sequences **play once** and stop. They do not loop. After the last step completes, the zone goes idle. To replay a sequence, send the `SetAnimationSequence` command again.
 ```
 
 ```{note}
-Starting a new animation with `SetAnimation` while a sequence is playing will **cancel the sequence** and replace it with the new animation.
+Starting a new animation with `SetAnimation` while a sequence is playing **cancels the sequence** and replaces it with the new animation.
 ```
 
 ### Play a sequence

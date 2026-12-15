@@ -7,7 +7,7 @@ hide-toc: true
 Control Lumyn Labs devices using native C or C++ on Windows, Linux, macOS, and embedded systems.
 
 ```{warning}
-**Beta Software**: The standalone C/C++ SDK is currently in beta and may be unstable. APIs and functionality are subject to change. Please report any issues to [support@lumynlabs.com](mailto:support@lumynlabs.com).
+**Beta software**: The standalone C/C++ SDK is currently in beta and may be unstable. APIs and functionality are subject to change. Report any issues to [support@lumynlabs.com](mailto:support@lumynlabs.com).
 ```
 
 ## When to use this SDK
@@ -44,7 +44,7 @@ project(intake_lights LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-list(APPEND CMAKE_PREFIX_PATH "/path/to/lumyn-c-sdk-4.4.0-linux-x64")
+list(APPEND CMAKE_PREFIX_PATH "/path/to/lumyn-c-sdk-4.4.1-linux-x64")
 find_package(lumyn-sdk REQUIRED)
 
 add_executable(intake_lights main.cpp)
@@ -53,7 +53,14 @@ target_link_libraries(intake_lights PRIVATE lumyn::lumyn_sdk_cpp)
 
 For C, use `project(intake_lights LANGUAGES C)`, `main.c`, and `lumyn::lumyn_sdk_c`.
 
-On Windows, copy `lumyn_sdk_c.dll` or `lumyn_sdk_cpp.dll` from the `bin` folder next to your executable. On Linux, if the program can't find the library when it runs, add the `lib` folder to `LD_LIBRARY_PATH`.
+Configure and build:
+
+```bash
+cmake -B build
+cmake --build build
+```
+
+On Windows, copy `lumyn_sdk_c.dll` or `lumyn_sdk_cpp.dll` from the `bin` folder next to your executable. On Linux, if the program can't find the library when it runs, add the `lib` folder to `LD_LIBRARY_PATH` (on macOS, add `lib` to `DYLD_LIBRARY_PATH`).
 
 ### Include headers
 
@@ -405,6 +412,7 @@ int patch = lumyn_GetVersionPatch();
 ::::{tab-set}
 :::{tab-item} C++
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorXAnimate.hpp>
 
 lumyn::device::ConnectorXAnimate device;

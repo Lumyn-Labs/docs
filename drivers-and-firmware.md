@@ -32,24 +32,22 @@ Lumyn Studio offers newer firmware when you connect, and installs it over USB on
 ```
 
 1. Connect the board in Lumyn Studio.
-2. When **Firmware update available** appears, click **Flash via USB**.
-3. Click **Select Downloaded UF2** and choose the file your browser downloaded.
+2. When **Firmware update available** appears, click **Flash via USB**. Your browser automatically downloads the `.uf2` firmware file and the button changes to **Select Downloaded UF2**.
+3. Click **Select Downloaded UF2** and choose the file your browser just downloaded.
 4. Keep the cable plugged in and Lumyn Studio open until the board restarts.
 
 ```{image} assets/ota-update-upload-in-progress.png
 :alt: Firmware upload in progress in Lumyn Studio
 ```
 
-If the update fails, the prompt links to the matching GitHub release, so you can download the firmware and flash it with the steps below. If your board is running firmware older than 4.3, or doesn't start, you may need to apply the update manually.
+If Lumyn Studio shows **Firmware update required** (a major-version gap that only offers **Download UF2**), the update fails, the board is running firmware older than 4.3, or it doesn't boot, flash it manually using the steps below.
 
 ### Download firmware
 
-1. Go to the [Lumyn Labs releases page](https://github.com/Lumyn-Labs/Releases/releases) and open the latest **ConnectorX Firmware** release. The page also lists SDK releases; skip those.
-2. Download the file for your board:
+1. Go to the [Lumyn Labs releases page](https://github.com/Lumyn-Labs/Releases/releases) and open the latest **ConnectorX Firmware** release (skip the SDK releases).
+2. Download the UF2 file for your board:
    - ConnectorX: `connectorx-v<version>.uf2`
    - ConnectorX Animate: `connectorx-animate-v<version>.uf2`
-
-   Each file is built for one board. Flash the one that matches your board.
 
 (entering-bootloader-mode)=
 ### Enter bootloader mode
@@ -66,5 +64,5 @@ The board appears on your computer as a removable drive named `RPI-RP2`.
 ### Flash firmware
 
 1. **Copy the UF2 file**: Drag the downloaded UF2 firmware file onto the `RPI-RP2` drive.
-2. **Wait for completion**: The device will automatically flash the firmware and restart. The `RPI-RP2` drive will disappear when the update is complete.
-3. **Verify**: The device should boot normally with the new firmware version.
+2. **Wait for completion**: The device automatically flashes the firmware and restarts. The `RPI-RP2` drive disappears when the update completes.
+3. **Done**: The board reboots on the new firmware.

@@ -1366,7 +1366,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-**Used in**: lumyn-c-sdk, lumyn-sdk-python, wpilib-vendordep
+**Used in**: lumyn-c-sdk and lumyn-sdk-python through Common ([nlohmann/json 3.11.3](https://github.com/nlohmann/json/blob/v3.11.3/LICENSE.MIT))
 
 ### pyserial
 
@@ -1450,7 +1450,7 @@ external contributions to this project including patches, pull requests, etc.
 ```
 MIT License
 
-Copyright (c) 2013-2022 Niels Lohmann
+Copyright (c) 2013-2025 Niels Lohmann
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1471,17 +1471,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-**Used in**: WPILib vendordep
+**Used in**: WPILib vendordep ([nlohmann/json 3.12.0](https://github.com/nlohmann/json/blob/v3.12.0/LICENSE.MIT))
 
 ### Additional WPILib vendordep dependencies
 
-The vendordep also pulls in the following libraries:
+The WPILib project also uses these libraries. GradleRIO supplies Avaje JSON-B to robot projects.
 
-- WPILib Java libraries (cscore, cameraserver, ntcore, wpilibj, wpiutil, wpimath, wpiunits, hal) - BSD 3-Clause License
-- OpenCV (opencv-java) - BSD 3-Clause License
+- WPILib Java libraries (cscore, cameraserver, ntcore, wpilibj, wpiutil, wpimath, wpiunits, datalog, hal) - BSD 3-Clause License
+- OpenCV (opencv-java) - [Apache License 2.0](https://github.com/opencv/opencv/blob/4.13.0/LICENSE)
 - EJML (ejml-simple) - Apache License 2.0
-- Jackson (jackson-annotations, jackson-core, jackson-databind) - Apache License 2.0
+- Avaje JSON-B (avaje-jsonb) - [Apache License 2.0](https://github.com/avaje/avaje-jsonb/blob/master/LICENSE)
 - imguiSuite, wpigui (desktop simulation) - see WPILib third-party notices
+- Azeret Mono (desktop simulation) - SIL Open Font License 1.1 (Copyright 2021 The Azeret Project Authors, [github.com/displaay/azeret](https://github.com/displaay/azeret); full SIL OFL 1.1 text under [Matrix text fonts](#matrix-text-fonts))
+- Matrix text fonts (compiled into the driver) - see [Matrix text fonts](#matrix-text-fonts)
 
 ## Lumyn Studio dependencies
 
@@ -1491,7 +1493,12 @@ Lumyn Studio is a web application that uses the following open source packages. 
 
 The following packages are licensed under the MIT License:
 
+- @codemirror/lang-json
+- @codemirror/state
+- @codemirror/theme-one-dark
+- @codemirror/view
 - @jimp/types
+- @lezer/highlight
 - @pinia-orm/nuxt
 - @pinia/nuxt
 - @types/color
@@ -1499,9 +1506,9 @@ The following packages are licensed under the MIT License:
 - @vite-pwa/nuxt
 - @vueuse/core
 - @vueuse/integrations
-- bmp-ts
 - buffer
 - canvas
+- codemirror
 - color
 - crc
 - crypto-js
@@ -1509,10 +1516,13 @@ The following packages are licensed under the MIT License:
 - fabric
 - gifuct-js
 - gifwrap
+- image-q
 - jimp
+- konva
 - md-editor-v3
 - mustache
 - nuxt
+- omggif
 - pinia
 - pinia-orm
 - pinia-plugin-persistedstate
@@ -1525,9 +1535,9 @@ The following packages are licensed under the MIT License:
 - two.js
 - typed-struct
 - vue
+- vue-konva
 - vuedraggable
 - wait-for-event
-- vuetify
 
 **MIT License Text**:
 
@@ -1558,11 +1568,11 @@ SOFTWARE.
 The following packages are licensed under the Apache License 2.0:
 
 - @mdi/font
-- @openai/codex
 - fuse.js
 - localforage
 - mathjs
 - rxdb
+- rxjs
 - rxjs
 
 **Apache License 2.0 Text**:

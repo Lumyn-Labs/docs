@@ -4,11 +4,11 @@ hide-toc: true
 
 # What's new in 2027
 
-This release brings firmware 4.4, a refreshed Lumyn Studio, and a vendordep for WPILib 2027 on Systemcore. Read [Upgrading from 2026](#upgrade-from-2026) before you update a board or a robot project.
+This release brings firmware 4.4 and 4.5, Lumyn Studio 4.8, the WPILib 2027 vendordep for Systemcore, C/C++ SDK 4.4.1, and Python SDK 4.4. Read [Upgrading from 2026](#upgrade-from-2026) before you update a board or a robot project.
 
 ---
 
-## Firmware 4.4
+## Firmware 4.4 and 4.5
 
 ### 37 animations
 
@@ -20,13 +20,29 @@ Every built-in animation has its own default color, and each one is redrawn so t
 
 All 26 earlier animations now play on matrix zones, sized to the zone. Before 4.4, matrix zones refused them. See [LED matrices](programming-guide/led-matrices.md).
 
-### Color accuracy
+### Matrix text, now up and down
 
-LEDs now show the color you picked. Dim and middle colors aren't washed out, grays stay gray, and a dimmed color keeps its hue.
+Matrix text can scroll up and down on firmware 4.5 and later. Pick `Up` or `Down` in the LED Commander, or set the direction from robot code.
+
+```{image} assets/whats-new/matrix-updown.gif
+:alt: Matrix text scrolling up and down in Lumyn Studio LED Commander
+```
+
+### Image sequences as Lumyn animations (`.lla`)
+
+Lumyn Studio now sends and exports image sequences as `.lla` Lumyn animation files only, and `SetLumynAnimation` plays them in Java, C++, C, and Python. On firmware 4.5 and later, `SetImageSequence` also plays the `.lla` file with the same ID when the board has one. Legacy bitmap folders are deprecated. See [Image sequences](programming-guide/led-matrices.md#image-sequences).
+
+### OKLab blending and color accuracy
+
+Built-in animations now blend colors in OKLab instead of HSV, so cyan, orange, and pink stay vivid in gradients like `RainbowRoll`. The LED output engine is also tuned for WS2812B strips so dim and mid-brightness colors keep their hue instead of washing out.
 
 ### Live configuration
 
 A configuration you upload is used at once, with no restart, and is saved for the next power-up. Zones that didn't change keep playing. A configuration the board can't parse is refused, and the saved one keeps running. See [Configurations the board refuses](config-reference.md#configurations-the-board-refuses).
+
+```{image} assets/whats-new/live-config.gif
+:alt: Live config upload in Lumyn Studio without restarting the board
+```
 
 ### Reliability
 
@@ -34,20 +50,70 @@ If the firmware crashes, the board reboots and reports what failed instead of fr
 
 ---
 
-## Lumyn Studio
+## Lumyn Studio 4.8
 
-Lumyn Studio has a new look, new navigation, and redesigned device, module, sequence, and image pages. See the [Lumyn Studio guide](user-guide/index).
+Lumyn Studio has a new look, new navigation, and redesigned device, module, sequence, and image pages, plus live LED previews in LED Commander. See the [Lumyn Studio guide](user-guide/index).
 
-- **Live LED preview**: The preview shows what the selected zone is displaying, read from the board. It needs firmware 4.4.
-- **Animation previews**: Lumyn Studio previews all 37 animations, on strips and on matrices, with the same animation code as the board.
-- **Code page**: Each device has a Code page with Java and C++ snippets for its zones, groups, and sequences. The snippets are for WPILib 2027 on Systemcore.
-- **Live configuration**: With firmware 4.4, an uploaded configuration is used at once. Lumyn Studio reads it back to confirm, and tells you if the board refused it and kept its saved one.
+```{image} assets/whats-new/studio-refresh.gif
+:alt: The refreshed Lumyn Studio interface and live LED preview
+```
+
+### Team colors and avatars
+
+Add your FRC team number in Settings and your team's primary and secondary colors appear right in the color picker. You can also start a new image sequence directly from your team's avatar.
+
+```{image} assets/whats-new/team-colors.gif
+:alt: Using FRC team colors in Lumyn Studio's color picker
+```
+
+### Animation sequence templates
+
+Animation sequences can start from 12 built-in templates covering common robot states: alliance colors, Disabled, Low battery, game-piece confirmation flash, and Celebration with confetti and a rainbow. Each template shows how long it plays on the board.
+
+```{image} assets/whats-new/templates.gif
+:alt: Starting a new animation sequence from a built-in template
+```
+
+### Identify zones and channels
+
+Not sure which LED strip or matrix is which on your robot? Click **Identify** on any zone or channel and Lumyn Studio blinks those LEDs on the board so you can see where they are.
+
+### Start from a starter configuration
+
+When adding a new device, start from a ready-made layout (one strip, two strips, or one strip and a matrix) or import **This board's configuration** straight from a connected board.
+
+```{image} assets/whats-new/start-config.gif
+:alt: Starting a new device from a starter configuration
+```
+
+### Code for every SDK
+
+Each device's **Code** page writes copy-ready code for all five SDK targets based on your device's zones, groups, sequences, and modules: Java and C++ for a robot, and Python, C, and C++ for a computer or Raspberry Pi.
+
+```{image} assets/whats-new/code-sdks.gif
+:alt: Switching between Java, C++, Python, and C on the Code page
+```
+
+### More in Lumyn Studio
+
+- **Several computers on one board**: Lumyn Studio 4.8 detects whether the board, this computer, or both changed since they last agreed, lets you **Compare** diffs before choosing, and imports each matrix size of an image sequence on its own. See [Work on one board from several computers](user-guide/saving-and-exporting-configurations.md#work-on-one-board-from-several-computers).
+- **History**: Every device has a **History** page that records uploads, imports, and pre-import local snapshots with diffs, `config.json` downloads, and **Replace**. See [History](user-guide/saving-and-exporting-configurations.md#history).
+- **Live module readings and Send**: The connection dialog's **Modules** tab shows live graphs, latest values, JSON messages, and a side-by-side **Send** drawer (typed fields or raw JSON). See [See a module's readings](user-guide/modules.md#see-a-modules-readings).
+- **Live LED and animation previews**: Preview all 37 animations on strips and matrices with the same animation code as the board, and inspect what a connected zone is displaying live on firmware 4.4 and later.
 
 ---
 
 ## WPILib 2027 and Systemcore
 
 The vendordep builds against WPILib 2027 and runs on Systemcore. Robot projects use GradleRIO 2027.0.0-alpha-8 and Java 25. See [Getting started with the WPILib vendordep](programming-guide/getting-started-wpilib).
+
+### Multi-board WPILib simulator
+
+Each board robot code connects to is simulated on its own, with its own LEDs, module readings, and saved configuration. Inject simulated sensor data per board with `board.modules.InjectModuleData(...)` in Java or `board.InjectModuleData(...)` in C++. See [Simulation](programming-guide/simulation).
+
+```{image} assets/whats-new/simgui.gif
+:alt: WPILib SimGUI drawing a matrix animation
+```
 
 ### ApplyConfiguration returns a ConfigResult
 
@@ -95,7 +161,7 @@ Robot code can send JSON to a custom module with `SendModuleJson(moduleId, json)
 
 ### Animation builders
 
-Builders are the way to play an animation, a text scroll, or an image sequence.
+Builders are the way to play an animation, a text scroll, or a Lumyn animation. In Java, call `.Execute()` at the end of every builder chain.
 
 ::::{tab-set}
 :sync-group: language
@@ -138,9 +204,20 @@ See [Animation builder](programming-guide/led-animations.md#animation-builder).
 
 ---
 
-## Coming soon: Lumyn Studio for Systemcore
+## Python SDK 4.4 and C/C++ SDK 4.4.1
 
-A stripped-down version of Lumyn Studio that you open from the Systemcore, with no USB cable to your laptop, is coming soon. It will inspect a board's configuration, send LED commands, and show module data. It can't change a configuration or update firmware. We don't have a date yet.
+- **Python SDK 4.4**: Adds `set_lumyn_animation`, `send_module_json`, `start_request_config`, `ConfigResult` return values, device-thread callbacks that can safely disconnect, and macOS / Windows `COM10`+ fixes. Wheels install from [Lumyn-Labs/Releases](https://github.com/Lumyn-Labs/Releases/releases/tag/python/4.4.0). See [Getting started (Python)](programming-guide/getting-started-python).
+- **C and C++ SDK 4.4.1**: Adds `lumyn_SetLumynAnimation`, late-heartbeat tolerance, >4 KB USB `RequestConfig` over the files stream, and macOS / Windows `COM10`+ / unplug fixes. See [Getting started (C and C++ SDK)](programming-guide/getting-started-c-cpp-sdk).
+
+---
+
+## Coming soon: Lumyn Studio on Systemcore
+
+Open Lumyn Studio straight from the Systemcore web UI with no USB cable to your laptop. Inspect the board's configuration, play patterns on its zones, and watch live module data even while robot code is running (read-only; use Lumyn Studio on a laptop to edit configurations or update firmware).
+
+```{image} assets/whats-new/studio-systemcore.gif
+:alt: Opening Lumyn Studio from the Systemcore home page
+```
 
 ---
 
@@ -155,7 +232,7 @@ A stripped-down version of Lumyn Studio that you open from the Systemcore, with 
 - **Use WPILib 2027 and Systemcore.** The vendordep needs WPILib 2027.0.0-alpha-8 and Java 25. roboRIO robots stay on the 2026 vendordep. Apply WPILib's own 2027 renames: `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer` in Java, and `wpi::util::Color` and `wpi::units::millisecond_t` in C++.
 - **End each Java builder with `Execute()`.** A builder sends its command when you call `.Execute()`. `.RunOnce(true)` or `.RunOnce(false)` only sets whether it plays once, so a chain that ends there compiles and sends nothing.
 - **Use the new Java method names.** Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. The 2026 names still work this season, with a deprecation warning that names the new one.
-- **Use builders.** The direct calls that take a zone or group ID are deprecated: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber")`, `SetText("HI").ForZone("front-matrix")`, or `SetLumynAnimation("robot-eyes_32x8").ForZone("front-matrix")`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
+- **Use builders.** The direct calls that take a zone or group ID are removed: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber").Execute()`, `SetText("HI").ForZone("front-matrix").Execute()`, or `SetLumynAnimation("robot-eyes_32x8").ForZone("front-matrix").Execute()`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.
 - **Handle the ConfigResult.** Code that ignores it still compiles. With a board older than firmware 4.4, `ApplyConfiguration` restarts the board first.
 - **Use public C++ names.** Names in `lumyn::internal` are removed. Use `lumyn::event::Event`, `lumyn::config::NetworkType`, and `lumyn::led::MatrixTextScrollDirection`. In Java, use `ConfigBuilder` instead of `LumynDeviceConfig.Builder`.
 

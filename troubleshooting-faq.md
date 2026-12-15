@@ -15,7 +15,7 @@ hide-toc: true
 
 #### 2. Check your USB cable
 
-- Ensure the cable supports data, not just charging.
+- Ensure the cable supports data, not only charging.
 - In your OS device list, the device should appear under serial/COM interfaces.
 
 If the device is not listed, try a different USB cable.
@@ -44,8 +44,8 @@ If the device is not listed, try a different USB cable.
 
 #### 2. Verify the configuration file
 
-- Ensure the exported configuration JSON is correct and located on the microSD root as config.json.
-- For image sequences, export with assets and copy the folders to the microSD root.
+- Ensure the configuration JSON is valid and uploaded to the board (or placed on the microSD root as `config.json`).
+- For image sequences, upload directly from Lumyn Studio over USB, or export with assets and copy `config.json` and the `animations` folder to the microSD root.
 - To check each field, see the [Configuration file reference](config-reference).
 
 #### 3. Confirm the device is receiving 12 V power
@@ -67,7 +67,8 @@ If the device is not listed, try a different USB cable.
 - **Check configuration**: Ensure the module is configured in the device
 - **Check connection**: Modules require a stable connection
 - **Check module ID**: Verify the module ID matches your configuration
-- **Enable polling**: Ensure event/module polling is enabled (for example, `cx.set_auto_poll_events(True)` in Python)
+- **Start the module**: Make sure you called `Start()` (Java/C++) or `start()` (Python) on the typed module, or registered a callback with `RegisterModule` / `register_module`.
+- **Check polling rate**: Confirm the module's `pollingRateMs` in `config.json` is not `0` (unless it is push-only).
 
 ---
 
@@ -95,11 +96,10 @@ Install the SDK with uv. See [Getting started (Python)](programming-guide/gettin
 - Verify +12V IN and GND wiring; device regulates 5 V for LEDs.
 - Confirm DATA to the correct pin, and try a known-good WS2812B strip/matrix.
 
-### How do I export and deploy a configuration?
+### How do I deploy a configuration?
 
-- Open a device's **Configuration overview** page and click **Export configuration** in the toolbar.
-- Optionally include image assets to get a zip with folders.
-- Copy config.json (and any image folders) to the microSD root.
+- **Direct over USB (recommended)**: Connect your board in Lumyn Studio and click **Upload configuration** in the status banner on the device's **Configuration** page (shown whenever the board differs from Lumyn Studio), or open **Export configuration** (check **Include image assets in export** if you have image sequences) and click **Send to device**.
+- **Manually using a microSD card**: Click **Export configuration** in the toolbar, check **Include image assets in export** if you have image sequences, click **Download JSON** or **Download ZIP**, and copy `config.json` (and `animations/`) to the microSD root.
 
 If you need a default empty configuration to start with, see [Minimal configuration](config-reference.md#minimal-configuration) in the configuration file reference.
 
@@ -123,4 +123,4 @@ For urgent hardware issues, include:
 - OS and browser versions
 - Steps to reproduce and screenshots/logs
 
-We aim to respond within 2–3 business days.
+Lumyn Labs support aims to respond within 2–3 business days.

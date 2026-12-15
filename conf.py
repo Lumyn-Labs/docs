@@ -76,6 +76,8 @@ html_baseurl = 'https://docs.lumynlabs.com/'
 # Ensure proper navigation
 html_show_sourcelink = True
 html_show_sphinx = False
+html_permalinks_icon = '#'
+highlight_language = 'none'
 
 
 # :studio:`Devices <devices>` links straight into Lumyn Studio (hash-routed SPA).

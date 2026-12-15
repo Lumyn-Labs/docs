@@ -23,11 +23,8 @@ Before you begin, ensure you have the following:
 
 ### Hardware
 
-- **USB cable**: A USB-A to USB-C or USB-C to USB-C cable that supports **data transfer**. Some cheaper cables are for charging only and will not work.
-- **microSD Card**:
-  - **Format**: FAT32
-  - **Size**: 8 GB or larger recommended.
-  - The card must be formatted as FAT32 to be recognized by the device. exFAT and NTFS are not supported.
+- **USB cable**: A USB-A to USB-C or USB-C to USB-C cable that supports **data transfer**. Some cheaper cables are for charging only and don't work.
+- **microSD card**: 8 GB or larger, formatted as **FAT32** (exFAT and NTFS are not supported).
 - **Power supply**: A 12 V power source, such as the FRC Power Distribution Hub (PDH) or Power Distribution Panel (PDP). You need 12 V only to light LEDs. USB-C alone powers the board to connect to Lumyn Studio and configure it.
 
 ## First-time setup
@@ -78,7 +75,7 @@ The Lumyn Studio interface is organized into tabs: Devices, Modules, Animation s
 
 ### Step 6: Connect to the device
 
-1. Wait for the device to boot. The onboard RGB LED will breathe blue when it's ready.
+1. Wait for the device to boot. The onboard RGB LED breathes blue when it's ready.
 2. In Lumyn Studio, click the connection icon in the top-right corner of the navigation bar.
 
 ```{image} assets/quickstart/connect-button.png
@@ -91,33 +88,36 @@ The Lumyn Studio interface is organized into tabs: Devices, Modules, Animation s
 :alt: Click Connect in the device dialog
 ```
 
-4. A dialog will appear listing available serial ports. Select your Lumyn Labs device from the list and click **Connect**.
+4. A dialog appears listing available serial ports. Select your Lumyn Labs device from the list and click **Connect**.
 
 If you don't see your device, see the [Troubleshooting and FAQ](troubleshooting-faq) for help.
 
 ### Step 7: Update firmware
 
-Lumyn Studio offers newer firmware when you connect, and installs it over USB on boards running firmware 4.3 or later: click **Flash via USB**, then **Select Downloaded UF2**, and choose the file your browser downloaded. To update an older board, see [Drivers and firmware](drivers-and-firmware).
+Lumyn Studio offers newer firmware when you connect, and installs it over USB on boards running firmware 4.3 or later: click **Flash via USB** (your browser downloads the `.uf2` file automatically), then click **Select Downloaded UF2** and choose that file. To update an older board, see [Drivers and firmware](drivers-and-firmware).
 
 ### Step 8: Create your first configuration
 
-Once connected, Lumyn Studio can prompt you to set up the device. Click **Set up this device**, then choose **Create new device** (name and create a new entry) or **Associate existing** (link to an existing Lumyn Studio device). After that, you can configure channels, zones, and modules.
+Once connected, Lumyn Studio prompts you to set up the device. Click **Set up this device**, then choose **Create new device** or **Associate existing**:
+
+- **Create new device**: Enter a **Name**, optionally pick a starting point under **Start from** (an empty configuration, a starter template, or **This board's configuration** if the board already has one), then click **Create device** (if you choose a template, click **Next**, adjust the zone sizes, and click **Create device**).
+- **Associate existing**: Pick an existing Lumyn Studio device from the list and click **Associate device**.
+
+Close the device dialog to view your device's **Configuration** page.
 
 ### Step 9: Configure LEDs
 
-In the device's LED channels page, click an empty port and choose Configure. Set an ID, the number of LEDs, and brightness. Then add a zone (Strip for linear LEDs, Matrix for a 2D grid). See: [Getting started with Lumyn Studio](user-guide/getting-started-with-lumyn-studio)
+Open **LED channels** in the left sidebar. On ConnectorX Animate, click an empty port and choose **Configure** (on ConnectorX, you land directly on Port 1 with a **Configure** button). Set a **Channel ID**, **Length** (number of LEDs), and **Brightness**, then click **Configure channel**. Next, click **Create zone**, choose **Strip** (linear LEDs) or **Matrix** (2D grid), fill in the zone details, and click **Add zone**. See [Getting started with Lumyn Studio](user-guide/getting-started-with-lumyn-studio).
 
 ### Step 10: Add content
 
-- **For strips**: Open the Animation sequences tab, click Create sequence, and add animation steps with colors and timing. See: [Animation sequences](user-guide/animation-sequences)
-- **For matrices**: Open Image sequences, click Create sequence, and start from a GIF, an image, or a blank canvas. See: [Image sequences](user-guide/image-sequences-matrix)
+- **For strips**: Open the top-level **Animation sequences** tab, click **Create sequence**, and add animation steps with colors and timing. Then open your device's **Animation sequences** page in the left sidebar and click **Add animation sequence** to attach it to the device. See [Animation sequences](user-guide/animation-sequences).
+- **For matrices**: Open the top-level **Image sequences** tab, click **Create sequence**, and start from **A GIF**, **An image**, **Your team's avatar**, or **A blank canvas**. Then open your device's **Image sequences** page in the left sidebar and click **Add image sequence** to attach it to the device. See [Image sequences](user-guide/image-sequences-matrix).
 
-### Step 11: Export and deploy
+### Step 11: Upload your configuration
 
-- Click Export configuration on your device's overview page and download the JSON file.
-- Copy `config.json` to the root of your microSD card.
-- For configurations with images, export as a zip and copy all contents to the microSD card root.
-- Insert the microSD card into your device and power it on. See: [Saving and exporting configurations](user-guide/saving-and-exporting-configurations)
+- With your board connected over USB, open the device's **Configuration** page and click **Upload configuration** in the status banner (or click **Export configuration**, check **Include image assets in export** if you have image sequences, and click **Send to device**). Lumyn Studio sends `config.json` and any `.lla` image sequence files directly to the board, which applies them right away on firmware 4.4 and later.
+- To deploy manually using a microSD card instead, click **Export configuration** (check **Include image assets in export** if you have image sequences), copy `config.json` and the `animations` folder to the microSD root, and insert the card. See [Saving and exporting configurations](user-guide/saving-and-exporting-configurations).
 
 ## Next steps
 

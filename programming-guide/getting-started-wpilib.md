@@ -72,8 +72,8 @@ public class Robot extends TimedRobot {
     private ConnectorXAnimate m_leds = new ConnectorXAnimate();
 
     public Robot() {
-        boolean connected = m_leds.Connect(USBPort.kUSB1);
-        System.out.println("ConnectorX connected: " + connected);
+        // Starts connecting in the background; check IsConnected() for board status
+        m_leds.Connect(USBPort.kUSB1);
     }
 
     @Override
@@ -130,8 +130,8 @@ private:
 using lumyn::led::Animation;
 
 Robot::Robot() {
-    bool connected = m_leds.Connect(lumyn::connection::USBPort::kUSB1);
-    std::cout << "ConnectorX connected: " << connected << std::endl;
+    // Starts connecting in the background; check IsConnected() for board status
+    m_leds.Connect(lumyn::connection::USBPort::kUSB1);
 }
 
 void Robot::TeleopInit() {
@@ -193,7 +193,7 @@ On Systemcore, connect over USB with the `USBPort` enum, `USBPort.kUSB1` or `USB
 
 Now that you're connected, explore what you can do:
 
-- [Connecting to devices](connecting-to-devices) - USB, UART, event handling
+- [Connecting to devices](connecting-to-devices) - USB ports and event handling
 - [LED strip animations](led-animations) - Colors, animations, and sequences
 - [LED matrices](led-matrices) - Text and image display
 - [DirectLED](directled) - Per-pixel control with WPILib LEDPattern

@@ -26,8 +26,8 @@ Keys and string values are case-sensitive. Use the exact spellings on this page.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `team` | string | No | Your FRC team number, as digits, from `"0"` to `"99999"`. |
-| `network` | object | Yes | How the robot talks to the board. See [Network](#network). |
+| `team` | string or `null` | No | Your FRC team number, as digits from `"0"` to `"99999"`, or `null`. |
+| `network` | object | No | How the robot talks to the board. Defaults to `{"mode": "USB"}` when omitted. See [Network](#network). |
 | `channels` | object | No | LED channels, keyed by channel number. See [Channels](#channels). |
 | `sequences` | array | No | Animation sequences. See [Sequences](#sequences). |
 | `animations` | array | No | Image sequences, as Lumyn animation (`.lla`) files. See [Animation files](#animation-files). |
@@ -102,7 +102,7 @@ A zone is a section of a channel that your code controls by its `id`. A zone is 
 
 ## Matrix orientation
 
-The orientation tells the board where each LED of the matrix is, so text and images come out the right way up. Look at the matrix from the side you will view it from, and find the first LED, the one the data wire connects to.
+The orientation tells the board where each LED of the matrix is, so text and images come out the right way up. Look at the matrix from the side you view it from, and find the first LED, the one the data wire connects to.
 
 | Field | Values | Meaning |
 |---|---|---|
@@ -182,6 +182,7 @@ Each step:
 |---|---|---|---|
 | `id` | string | Yes | Animation name. `SetLumynAnimation` plays it by this name. |
 | `path` | string | Yes | Path to the `.lla` file on the board. |
+| `md5` | string | No | 32-character hex MD5 of the `.lla` file, written by Lumyn Studio so redrawn frames are detected across computers. Boards and SDKs ignore it. |
 
 ## Bitmaps
 
@@ -241,7 +242,7 @@ A group lets your code control several zones with one command.
 With firmware 4.4 and later, a configuration you send is checked before it replaces the saved one. The board refuses the whole file, and keeps running its saved configuration, when any of these is true:
 
 - The file is not valid JSON.
-- `network` or `network.mode` is missing, `mode` is not a mode the board knows, or a UART setting is missing or out of range.
+- `network` is present without a valid `mode`, `mode` is not a mode the board knows, or a UART setting is missing or out of range.
 - `team` is a string that is not a number from 0 to 99999.
 - A channel has no `id`, `length`, or `zones`, or its `length` is above 320.
 - A zone has no `id` or `type`, its `type` is not `"strip"` or `"matrix"`, a strip has no `length`, or a matrix has no `rows`, `cols`, or any of the four `orientation` fields.

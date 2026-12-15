@@ -79,6 +79,7 @@ result.wait()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <cstdio>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 lumyn::device::ConnectorX cx;
@@ -119,7 +120,9 @@ free(config_json);
 
 ## Build with ConfigBuilder
 
-Build configurations programmatically using the fluent builder API.
+In Java, import `com.lumynlabs.domain.config.ConfigBuilder` and replace `LumynDeviceConfig.Builder()` with `new ConfigBuilder()`. The chain still ends with `.Build()` and returns a `LumynDeviceConfig`.
+
+If your 2026 code names a nested builder type, use the type under `ConfigBuilder` instead. For example, `LumynDeviceConfig.ChannelBuilder` becomes `ConfigBuilder.ChannelBuilder` and `LumynDeviceConfig.StepBuilder` becomes `ConfigBuilder.SequenceBuilder.StepBuilder`. For I2C, change `SetI2CAddress` to `SetI2cAddress`. Omit `WithMd5` because configurations no longer carry a checksum.
 
 ### Basic configuration
 
@@ -181,7 +184,8 @@ config = ConfigBuilder() \
         .EndChannel() \
     .Build()
 
-cx.apply_configuration_json(SerializeConfigToJson(config))
+result = cx.apply_configuration_json(SerializeConfigToJson(config))
+result.wait(10.0)
 ```
 :::
 
@@ -210,7 +214,8 @@ std::string config_json = R"({
 
 lumyn::device::ConnectorX cx;
 cx.Connect("/dev/ttyACM0");
-cx.ApplyConfigurationJson(config_json);
+auto result = cx.ApplyConfigurationJson(config_json);
+result.Wait(std::chrono::seconds(10));
 ```
 :::
 
@@ -396,10 +401,16 @@ if (requested.IsDone() && requested.Succeeded()) {
 :::{tab-item} Python
 :sync: python
 ```python
+# Blocking read-back
 config = cx.request_config()
 if config:
     num_channels = len(config.channels) if config.channels else 0
     print(f"Channels: {num_channels}")
+
+# Or non-blocking in the background
+pending = cx.start_request_config(timeout_ms=5000)
+if pending.wait() and pending.config:
+    print(f"Channels: {len(pending.config.channels or [])}")
 ```
 :::
 
@@ -499,13 +510,15 @@ if (result.IsDone() && !result.Succeeded()) {
 :sync: python
 ```python
 from lumyn_sdk import SerializeConfigToJson
-cx.apply_configuration_json(SerializeConfigToJson(config))
+result = cx.apply_configuration_json(SerializeConfigToJson(config))
+result.wait(10.0)
 ```
 :::
 
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <chrono>
 #include <fstream>
 #include <iterator>
 #include <string>
@@ -513,7 +526,8 @@ cx.apply_configuration_json(SerializeConfigToJson(config))
 std::ifstream file("my_config.json", std::ios::binary);
 std::string config_json((std::istreambuf_iterator<char>(file)),
                          std::istreambuf_iterator<char>());
-cx.ApplyConfigurationJson(config_json);
+auto result = cx.ApplyConfigurationJson(config_json);
+result.Wait(std::chrono::seconds(10));
 ```
 :::
 
@@ -906,7 +920,7 @@ The standalone C and C++ example programs use these configurations.
       "id": "MyGroup",
       "zoneIds": [
         "MyStrip",
-        "strip"
+        "MyOtherStrip"
       ]
     }
   ]

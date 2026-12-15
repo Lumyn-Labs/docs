@@ -123,7 +123,7 @@ With one board plugged into Systemcore, `kUSB1` and `kUSB2` both find it. With t
 
 ### UART connection (ConnectorX only)
 
-The Python and standalone C and C++ SDKs connect over UART on any serial port the computer has.
+The Python and standalone C and C++ SDKs connect over UART on any serial port the computer has. Systemcore has no UART, so `UARTPort` and `Connect(UARTPort, ...)` are deprecated in the 2027 WPILib vendordep.
 
 ::::{tab-set}
 :sync-group: language
@@ -231,7 +231,7 @@ Devices emit events to report state changes. Use these to respond to connections
 | `RegisteredEntity` | Module/zone registered |
 | `Custom` | User-defined event |
 | `PinInterrupt` | GPIO pin state change |
-| `HeartBeat` | Keep-alive signal |
+| `HeartBeat` | Keep-alive signal (in Java, `e.heartBeat` provides `IsEnabled()`, `IsConnectedUSB()`, and `IsCanOK()`) |
 
 ### Register event handlers
 
@@ -356,7 +356,9 @@ auto all = m_cx.GetEvents();
 :::
 :::{tab-item} Python
 ```python
-# Disable auto polling before connecting
+# Disable background queue draining before connecting
+# Note: in Python, callbacks still run on the SDK's callback thread as events arrive;
+# poll_events_once() drains the queued events.
 cx.set_auto_poll_events(False)
 cx.connect("COM3")
 

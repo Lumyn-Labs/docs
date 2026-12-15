@@ -7,7 +7,7 @@ hide-toc: true
 Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and other host controllers.
 
 ```{warning}
-**Beta Software**: The Python SDK is currently in beta and may be unstable. APIs and functionality are subject to change. Please report any issues to [support@lumynlabs.com](mailto:support@lumynlabs.com).
+**Beta software**: The Python SDK is currently in beta and may be unstable. APIs and functionality are subject to change. Report any issues to [support@lumynlabs.com](mailto:support@lumynlabs.com).
 ```
 
 ## Prerequisites
@@ -24,17 +24,21 @@ Control Lumyn Labs devices from Python on desktop computers, Raspberry Pi, and o
 
 #### Step 1: Install uv
 
+::::{tab-set}
+:::{tab-item} Linux / macOS
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Add uv to your PATH:
-
-```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
-
-To make this permanent, add it to your shell profile, such as `~/.bashrc` or `~/.zshrc`.
+To make this permanent, add the `export` line to your shell profile (`~/.bashrc` or `~/.zshrc`).
+:::
+:::{tab-item} Windows (PowerShell)
+```powershell
+irm https://astral.sh/uv/install.ps1 | iex
+```
+Restart PowerShell if `uv` is not found yet.
+:::
+::::
 
 #### Step 2: Install Python 3.11
 
@@ -42,12 +46,22 @@ To make this permanent, add it to your shell profile, such as `~/.bashrc` or `~/
 uv python install 3.11
 ```
 
-#### Step 3: Create a virtual environment
+#### Step 3: Create and activate a virtual environment
 
+::::{tab-set}
+:::{tab-item} Linux / macOS
 ```bash
 uv venv --python 3.11 ~/venvs/lumyn311
 source ~/venvs/lumyn311/bin/activate
 ```
+:::
+:::{tab-item} Windows (PowerShell)
+```powershell
+uv venv --python 3.11 "$env:USERPROFILE\venvs\lumyn311"
+& "$env:USERPROFILE\venvs\lumyn311\Scripts\Activate.ps1"
+```
+:::
+::::
 
 #### Step 4: Install pip (if needed)
 
@@ -62,9 +76,18 @@ python -m pip install -U pip
 2. Download the wheel for your Python version and computer. Its name says which: `cp311` is Python 3.11, and `manylinux` with `x86_64` or `aarch64` is Linux, `win_amd64` is Windows, and `macosx` with `arm64` is macOS.
 3. Install it:
 
+::::{tab-set}
+:::{tab-item} Linux / macOS
 ```bash
 python -m pip install ~/Downloads/lumyn_sdk-4.4.0-cp311-*.whl
 ```
+:::
+:::{tab-item} Windows (PowerShell)
+```powershell
+uv pip install (Get-Item "$env:USERPROFILE\Downloads\lumyn_sdk-4.4.0-cp311-*.whl")
+```
+:::
+::::
 
 ## Complete example
 
@@ -81,10 +104,9 @@ class EventHandler(IEventCallback):
 cx = ConnectorX()
 cx.add_event_callback(EventHandler())
 cx.set_auto_poll_events(True)
-cx.connect("COM3")
 
-while not cx.is_connected():
-    time.sleep(0.1)
+if not cx.connect("COM3"):
+    raise RuntimeError("Could not connect to ConnectorX on COM3")
 
 print("Connected!")
 

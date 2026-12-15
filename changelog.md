@@ -4,11 +4,11 @@ hide-toc: true
 
 # Changelog
 
-All notable changes to Lumyn Labs products will be documented here.
+This page documents all notable changes to Lumyn Labs products.
 
 ---
 
-## December 11, 2026
+## December 15, 2026
 
 ### Lumyn Studio 4.8
 
@@ -26,15 +26,17 @@ All notable changes to Lumyn Labs products will be documented here.
 - **LED Commander**: It offers only the connected board's zones, not those of a board connected before it.
 - **Duplicate IDs**: A zone or module ID the device already has is refused.
 - **Required firmware**: The link to the firmware a board needs opens the firmware releases.
+- **Sync and upload integrity**: Per-laptop `team` settings no longer trigger false sync mismatches; unreadable local image sequences hold back uploads instead of marking the board in sync; uploads abort if `.lla` encoding fails or two image sequences collide on path or animation ID; board configs omitting `network` default to USB.
 
 ### Vendordep 2027.0.0-alpha-3
 
 #### Changed
 
-- **Java builders send on `Execute()`**: A builder sends its command when you call `.Execute()`. `.RunOnce(...)` only sets whether it plays once, so a chain that ends there sends nothing. See [Animation builder](programming-guide/led-animations.md#animation-builder).
-- **Java method names**: Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. The 2026 names still work this season, with a deprecation warning that names the new one.
-- **C++ names**: Modules have `OnUpdate`, `Start`, `Stop`, and `Get`, builders have `Execute()`, and `RegisterModule` takes a callback of the payload alone. The old forms still work, with a deprecation warning.
-- **Simulator**: Each board robot code connects to is simulated on its own, with its own LEDs, module readings, and saved configuration, in one **ConnectorX Simulation** window. See [Simulation](programming-guide/simulation.md).
+- **Java builders send on `Execute()`**: Call `.Execute()` at the end of every Java builder chain; `.RunOnce(...)` sets one-shot mode only. See [Animation builder](programming-guide/led-animations.md#animation-builder).
+- **Java method names**: Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. Deprecated spellings point to their replacements.
+- **Java configuration**: Use [`new ConfigBuilder()`](programming-guide/device-configuration.md#build-with-configbuilder) in place of `LumynDeviceConfig.Builder()`.
+- **C++ names**: Modules use `OnUpdate`, `Start`, `Stop`, and `Get`, builders use `Execute()`, and `RegisterModule` takes a callback of the payload alone. Previous spellings remain deprecated.
+- **Simulator**: Each board robot code connects to is simulated on its own, with its own LEDs, module readings, and saved configuration, in the WPILib simulation window. See [Simulation](programming-guide/simulation.md).
 
 #### Added
 
@@ -42,8 +44,12 @@ All notable changes to Lumyn Labs products will be documented here.
 
 #### Deprecated
 
-- **2026 calls**: The 2026 direct LED calls that take a zone or group ID (`SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`) and Java's `LumynDeviceConfig.Builder` work again, deprecated. Use the builders and `ConfigBuilder`.
 - **UART**: `UARTPort` and `Connect(UARTPort, ...)`. Systemcore has no UART.
+
+#### Removed
+
+- **2026 direct LED calls**: Removed the direct LED calls that take a zone or group ID (`SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`). Use the LED builders.
+- **Unused helpers and config fields**: Removed `EnumHelpers`, `AlertUtils`, `ConfigBuilder.withMd5`, and `LumynDeviceConfig.md5`.
 
 #### Fixed
 
@@ -57,6 +63,7 @@ All notable changes to Lumyn Labs products will be documented here.
 #### Fixed
 
 - **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
+- **Reading back a configuration**: `RequestConfig` / `StartRequestConfig` reads back configurations larger than 4 KB over the USB files stream, and answers within its timeout from boards before firmware 4.3.
 
 ### Python SDK 4.4
 
@@ -64,6 +71,7 @@ All notable changes to Lumyn Labs products will be documented here.
 
 - **`set_lumyn_animation`**: Plays a Lumyn animation (`.lla` file), such as an image sequence from Lumyn Studio, on a zone or group: `leds.set_lumyn_animation("robot-eyes_32x8").for_zone("front-matrix").execute()`. It needs firmware 4.3 or later. See [Image sequences](programming-guide/led-matrices.md#image-sequences).
 - **`send_module_json`**: Sends JSON to a module on the board, such as a custom module.
+- **`start_request_config`**: Reads the board's configuration in the background and returns a `ConfigResult`.
 
 #### Changed
 
@@ -87,6 +95,7 @@ All notable changes to Lumyn Labs products will be documented here.
 - **An unplugged board**: The SDK stops reading a port whose board is gone, instead of using a full CPU core on it.
 - **`delay_ms=100`**: An explicit delay of 100 ms reaches the board.
 - **Late heartbeats**: A board stays connected through a heartbeat that arrives a little late.
+- **`connect()` return value**: `connect()` and `connect_usb()` return `False` (instead of `None`) when opening the port fails.
 
 ---
 
@@ -106,16 +115,16 @@ All notable changes to Lumyn Labs products will be documented here.
 
 - **Bitmaps**: Bitmap images and sequences, a configuration's `bitmaps`, are deprecated, and a future firmware release will remove them. See [Bitmap sequences are deprecated](programming-guide/led-matrices.md#bitmap-sequences-are-deprecated).
 
-### Lumyn Studio
+### Lumyn Studio 4.7
 
 #### Added
 
-- **Matrix text up and down**: In the LED Commander, **Matrix Text Scroll** can scroll text up or down on boards with firmware 4.5 or later, with its preview showing where the board places it.
+- **Matrix text up and down**: In LED Commander, **Matrix Text Scroll** scrolls text up or down on firmware 4.5 and later with a live preview.
 
 #### Changed
 
-- **Image sequences as Lumyn animations only**: Lumyn Studio sends and exports image sequences only as Lumyn animation (`.lla`) files, so the export dialog's **Export as LLA animation files** option is gone. Sending a configuration with image sequences needs firmware 4.5 or later.
-- **LED Commander**: The **Image Sequence** command is gone. Play an image sequence with the **Lumyn Animation** command.
+- **Image sequences as Lumyn animations only**: Lumyn Studio sends and exports image sequences as `.lla` files only (firmware 4.5+ required when uploading image sequences).
+- **LED Commander**: Play image sequences with the **Lumyn Animation** command.
 
 ### Vendordep and SDKs
 
@@ -161,24 +170,23 @@ All notable changes to Lumyn Labs products will be documented here.
 
 #### Changed
 
-- **Live configuration**: A configuration sent to the board is used at once and saved for the next power-up. You no longer need to restart the board. A configuration the board can't parse is refused, and the saved one keeps running. A change to the network transport takes effect at the next boot.
-- **microSD card required**: Without a microSD card, the board no longer starts from a configuration in its internal storage. It flashes the status LED magenta, three quick flashes once a second, and restarts every few seconds until a card is in. See [Status LED](hardware-wiring-and-power.md#status-led).
-- **Internal storage repair**: At every boot, the board checks its internal storage, which holds only the screen logo. It reformats storage that's damaged or left from firmware 4.3, and restores the logo.
-- **Module limits**: The board refuses a configuration with more modules than it runs (5 on ConnectorX, 2 on ConnectorX Animate) or with a module on a connection it doesn't have. It keeps running its saved configuration. See [Configurations the board refuses](config-reference.md#configurations-the-board-refuses).
+- **Live configuration**: Configurations sent to the board apply right away and save for the next boot, with no restart. Invalid configurations are refused and the saved one keeps running. Network transport changes apply on the next boot.
+- **microSD card required**: Boards require a FAT32 microSD card to boot; if none is inserted, the status LED flashes magenta. See [Status LED](hardware-wiring-and-power.md#status-led).
+- **Internal storage repair**: At boot, the board automatically checks and repairs damaged internal storage.
+- **Module limits**: Configurations with more modules than the board supports (5 on ConnectorX, 2 on ConnectorX Animate) or unsupported connection types are refused, keeping the saved configuration. See [Configurations the board refuses](config-reference.md#configurations-the-board-refuses).
 
 ### Vendordep
 
 #### Changed
 
-- **WPILib 2027**: The vendordep builds against WPILib 2027.0.0-alpha-8 and runs on Systemcore. Robot projects use GradleRIO 2027.0.0-alpha-8, and Java projects use Java 25. The roboRIO is no longer supported; roboRIO robots keep using the 2026 vendordep.
-- **WPILib 2027 types**: Lumyn methods take WPILib 2027's types. In Java: `org.wpilib.util.Color` and `Color8Bit`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer`. In C++: `wpi::util::Color`, `wpi::units::millisecond_t`, and `wpi::AddressableLED::LEDData`. Lumyn's own class and method names are unchanged; apply WPILib's 2027 renames in your robot code.
-- **USB on Systemcore**: With one board plugged in, `kUSB1` and `kUSB2` both find it. With two, each device object takes a board of its own type, and `kUSB1` and `kUSB2` follow USB port order. A board can be open in only one device object at a time.
-- **Alerts**: Device alerts use WPILib 2027's alert levels. Errors are `Level.HIGH` and warnings are `Level.MEDIUM`.
-- **ApplyConfiguration result**: In Java and C++, `ApplyConfiguration` returns a `ConfigResult` at once and does not block the robot thread. Check it later with `isDone()`, `succeeded()`, `getReason()` and `getReasonText()` in Java, or `IsDone()`, `Succeeded()`, `GetReason()` and `GetReasonText()` in C++. `succeeded()` is true only when the board is running that configuration. A configuration that isn't applied also shows a Driver Station warning.
-- **Connect doesn't block**: In Java and C++, `Connect(USBPort)` (and C++ `Connect(ISerialIO*)`) returns at once. The board is found, opened and greeted in the background; `true` means connecting has started. Check `IsConnected()` later. The vendordep keeps trying every second, and connects again if the board is unplugged and plugged back in. A configuration applied or requested right after `Connect` waits up to 10 seconds for the connection.
-- **Nothing sent before the connection is lost**: Commands sent while the board isn't connected (LED commands, text, sequences, DirectLED frames, module JSON) wait and go out in order once it connects. Up to 64 wait; past that the oldest are dropped with one Driver Station warning. The Python and standalone C and C++ SDKs do the same, and log the drop.
-- **Module callback handles**: In Java and C++, registering a module callback (`RegisterModule`, or `registerListener` on the module dispatcher) returns a `ModuleHandle`; `UnregisterModule(handle)` removes just that callback, and the module's others keep running. Unregistering by module ID still removes them all. In C++, a typed module helper's `onUpdate` now adds a callback, as in Java, and its `stop()` removes only its own.
-- **RequestConfig result**: In Java and C++, `RequestConfig()` returns a `RequestedConfig` at once instead of the configuration, and does not block the robot thread. Once `succeeded()` (`Succeeded()` in C++), `getConfig()` (`GetConfig()`) returns the configuration.
+- **WPILib 2027**: Targets Systemcore (WPILib 2027.0.0-alpha-8, GradleRIO 2027.0.0-alpha-8, Java 25). roboRIO teams stay on the 2026 vendordep.
+- **WPILib 2027 types**: Lumyn methods take WPILib 2027's types (`org.wpilib.util.Color`, `org.wpilib.units`, `AddressableLEDBuffer` in Java; `wpi::util::Color`, `wpi::units::millisecond_t`, `wpi::AddressableLED::LEDData` in C++).
+- **USB on Systemcore**: With one board plugged in, `kUSB1` and `kUSB2` both find it. With two, each device object claims a board of its own type, and `kUSB1`/`kUSB2` follow USB port order.
+- **Alerts**: Device alerts use WPILib 2027 alert levels (`Level.HIGH` for errors, `Level.MEDIUM` for warnings).
+- **ApplyConfiguration result**: Returns a non-blocking `ConfigResult` immediately (`IsDone()`, `Succeeded()`, `GetReason()`, `GetReasonText()`).
+- **Non-blocking connect**: `Connect(USBPort)` returns immediately, connects and reconnects in the background, and queues commands sent before connection so they run in order once connected.
+- **Module callback handles**: `RegisterModule` returns a `ModuleHandle`; `UnregisterModule(handle)` removes just that callback while keeping others running.
+- **RequestConfig result**: Returns a non-blocking `RequestedConfig` immediately; once `Succeeded()`, `GetConfig()` returns the configuration.
 
 #### Removed
 
@@ -222,7 +230,7 @@ Major release featuring a redesigned Lumyn Studio, OTA firmware updates, the LLA
 
 #### Changed
 
-- Settings page reorganized with General, Advanced, Debug, Network, Experiments, and Resources sections.
+- Settings page reorganized with General, Advanced, Network, and Resources sections.
 - Module catalog and detail pages updated with new layout and navigation.
 - Device configuration overview page redesigned with clearer channel, sequence, and module cards.
 
@@ -238,7 +246,7 @@ Major release featuring a redesigned Lumyn Studio, OTA firmware updates, the LLA
 
 #### Fixed
 
-- Fixed an issue that could cause ConnectorX devices to fail to connect when used in conjunction with a CANivore.
+- Fixed ConnectorX connection failures alongside a CANivore.
 
 ---
 
@@ -300,10 +308,7 @@ This release introduces Matrix Text 2.0 with enhanced text rendering capabilitie
 
 ### Fixed
 
-- Patched edge cases discovered since kickoff
-- Overall stability improvements across all components
-- Major build tooling improvements for faster development cycles
-- Enhanced connection reliability
+- Improved connection reliability and overall stability across firmware and SDKs.
 
 ---
 

@@ -30,9 +30,9 @@ The SDK provides both typed helper classes for built-in modules and raw callback
 
 | Module | Payload Fields | Description |
 |--------|---------------|-------------|
-| `DigitalInputModule` | `state` (byte) | GPIO pin state (0 or non-zero) |
+| `DigitalInputModule` | `state` (byte), `IsHigh()` (Java) | GPIO pin state (0 or non-zero) |
 | `AnalogInputModule` | `rawValue` (int), `scaledValue` (int) | Analog voltage reading |
-| `VL53L1XModule` | `valid` (byte), `dist` (short, mm) | Time-of-flight distance |
+| `VL53L1XModule` | `valid` (byte), `dist` (`int` in Java / `uint16_t` in C++, mm), `IsValid()` (Java) | Time-of-flight distance |
 
 ## Use typed helpers
 
@@ -97,6 +97,7 @@ dio.start()
 :sync: cpp-standalone
 
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using the module system with raw callbacks
@@ -180,6 +181,7 @@ tof.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using raw callback for VL53L1X data
@@ -252,6 +254,7 @@ analog.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using raw callback for analog input data
@@ -288,7 +291,7 @@ lumyn_RegisterModule(LUMYN_BASE_PTR(&cx), "analog-input", analog_callback, NULL)
 
 For custom modules or when you need low-level control, register raw callbacks.
 
-In a WPILib robot program, registering a callback returns a `ModuleHandle`. Pass it to `UnregisterModule` to remove just that callback; the module's other callbacks keep running. `UnregisterModule` with the module ID removes them all. Registering the same callback twice registers it once and returns the same handle. In Java that means the same object (by `equals`); in C++ it means the same function, so each lambda you pass is a registration of its own. Keep the handle if you'll remove a lambda later.
+In a WPILib robot program, registering a callback returns a `ModuleHandle`. Pass it to `UnregisterModule` to remove only that callback; the module's other callbacks keep running. `UnregisterModule` with the module ID removes them all. Registering the same callback twice registers it once and returns the same handle. In Java that means the same object (by `equals`); in C++ it means the same function, so each lambda you pass is a registration of its own. Keep the handle if you plan to remove a lambda later.
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
@@ -321,14 +324,16 @@ cX.modules.RegisterModule("digital-input", (entry) -> {
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
+#pragma pack(push, 1)
 struct CustomPayload {
     uint8_t value1;
     uint16_t value2;
 };
+#pragma pack(pop)
 
 lumyn::device::ModuleHandle handle =
     m_cx.RegisterModule("custom-module", [this](const std::vector<uint8_t>& payload) {
-        if (payload.size() >= 3) {
+        if (payload.size() >= sizeof(CustomPayload)) {
             auto parsed = m_cx.ExtractFromPayload<CustomPayload>(payload);
             std::cout << "Value1: " << static_cast<int>(parsed.value1)
                       << ", Value2: " << parsed.value2 << std::endl;
@@ -342,6 +347,7 @@ m_cx.UnregisterModule(handle);
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 cx.RegisterModule("custom-module", [](const std::vector<uint8_t>& data) {
@@ -492,6 +498,7 @@ dispatcher.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 #include <chrono>
 #include <thread>
@@ -579,6 +586,7 @@ config = ConfigBuilder() \
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Apply a configuration from a JSON file, and wait until the board runs it

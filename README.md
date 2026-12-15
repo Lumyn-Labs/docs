@@ -1,4 +1,4 @@
-# Lumyn Labs Documentation
+# Lumyn Labs documentation
 
 This repository contains the official documentation for Lumyn Labs projects and services.
 

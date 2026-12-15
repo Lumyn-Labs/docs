@@ -6,8 +6,17 @@
   <label class="lumyn-topbar__menu" for="__navigation"><span class="visually-hidden">Toggle navigation</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none"/></svg></label>
   <a class="lumyn-topbar__brand" href="{{ pathto(master_doc) }}" aria-label="Lumyn Labs docs home">
     <img src="{{ pathto('_static/img/logo-h-white.svg', 1) }}" alt="Lumyn Labs" width="144" height="32">
+    <span class="lumyn-topbar__badge">Docs</span>
   </a>
+  <nav class="lumyn-topbar__nav" aria-label="Primary sections">
+    <a href="{{ pathto('quick-start') }}"{% if pagename == 'quick-start' %} aria-current="page"{% endif %}>Quick start</a>
+    <a href="{{ pathto('user-guide/index') }}"{% if pagename.startswith('user-guide/') %} aria-current="page"{% endif %}>Lumyn Studio</a>
+    <a href="{{ pathto('programming-guide/index') }}"{% if pagename.startswith('programming-guide/') %} aria-current="page"{% endif %}>Programming</a>
+    <a href="{{ pathto('config-reference') }}"{% if pagename == 'config-reference' %} aria-current="page"{% endif %}>Reference</a>
+    <a href="{{ pathto('changelog') }}"{% if pagename == 'changelog' %} aria-current="page"{% endif %}>Changelog</a>
+  </nav>
   <form class="lumyn-topbar__search" method="get" action="{{ pathto('search') }}" role="search">
+    <svg class="lumyn-topbar__search-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
     <input class="sidebar-search" placeholder="Search the docs" name="q" aria-label="Search the docs">
     <input type="hidden" name="check_keywords" value="yes">
     <input type="hidden" name="area" value="default">
@@ -39,10 +48,11 @@
   </div>
 </section>
 {%- endif %}
-{%- if parents %}
+{%- if pagename != master_doc and pagename != 'search' %}
 <nav class="lumyn-crumbs" aria-label="Breadcrumb">
   <a href="{{ pathto(master_doc) }}">Docs</a>
-  {%- for p in parents %}<span aria-hidden="true">/</span><a href="{{ p.link }}">{{ p.title }}</a>{% endfor %}
+  {%- for p in parents %}<span class="lumyn-crumbs__sep" aria-hidden="true">/</span><a href="{{ p.link }}">{{ p.title }}</a>{% endfor %}
+  <span class="lumyn-crumbs__sep" aria-hidden="true">/</span><span class="lumyn-crumbs__cur" aria-current="page">{{ title }}</span>
 </nav>
 {%- endif %}
 {%- if toc and pagename != master_doc %}
@@ -56,12 +66,12 @@
 <div class="related-pages">
   {% if prev -%}
   <a class="prev-page" href="{{ prev.link }}">
-    <span class="context">Previous</span><span class="title">{{ prev.title }}</span>
+    <span class="context">&larr; Previous</span><span class="title">{{ prev.title }}</span>
   </a>
   {%- else -%}<span></span>{%- endif %}
   {% if next -%}
   <a class="next-page" href="{{ next.link }}">
-    <span class="context">Next</span><span class="title">{{ next.title }}</span>
+    <span class="context">Next &rarr;</span><span class="title">{{ next.title }}</span>
   </a>
   {%- endif %}
 </div>

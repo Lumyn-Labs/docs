@@ -4,7 +4,7 @@ hide-toc: true
 
 # Getting started with Lumyn Studio
 
-To get started with Lumyn Studio, you'll need a browser that supports Web Serial, such as Chrome, Edge, or Firefox, and a Lumyn Labs device. You can explore most features without a device, but applying configurations requires hardware.
+To get started with Lumyn Studio, you need a browser that supports Web Serial, such as Chrome, Edge, or Firefox, and a Lumyn Labs device. You can explore most features without a device, but applying configurations requires hardware.
 
 ## Open Lumyn Studio
 
@@ -18,7 +18,7 @@ The Lumyn Studio interface is organized into tabs:
 - Modules: Browse official modules and read module API details.
 - Animation sequences: Create and manage LED strip animation sequences.
 - Image sequences: Create and manage LED matrix image sequences.
-- Settings: Lumyn Studio settings, including FRC team number, the theme selector (Automatic / Light / Dark), network cache refresh, links to documentation and support.
+- Settings: Lumyn Studio settings, including the theme selector (**Automatic (device)**, **Light**, **Dark**), team number, network cache refresh, and links to documentation and support.
 
 The title bar shows the Lumyn Studio brand and version on the left, the five navigation tabs in the center, and the connected device link (when connected) and connection button on the right.
 
@@ -28,40 +28,48 @@ The title bar shows the Lumyn Studio brand and version on the left, the five nav
 Connecting requires a browser that supports the Web Serial API. If connecting fails, try a different browser.
 ```
 
-Connect your device via USB and wait for it to boot. Click the connection icon in the top-right of the navigation bar. In the dialog, click **Connect device**, then select your Lumyn device from the serial port list. When connected, the device dialog opens.
+Connect your device over USB and wait for it to boot. Click the connection icon in the top-right of the navigation bar to open the device dialog, click **Connect device**, then select your Lumyn device from the serial port list and click **Connect**. The dialog updates to show your connected board.
 
 ```{note}
-**Configuration sync**: Lumyn Studio reads your device's configuration when you connect. If it differs from the one saved in Lumyn Studio, you're asked whether to import the board's or upload Lumyn Studio's. See [Work on one board from several computers](saving-and-exporting-configurations.md#work-on-one-board-from-several-computers). You'll also be notified if a new firmware version is available.
+**Configuration sync**: Lumyn Studio reads your device's configuration when you connect. If it differs from the one saved in Lumyn Studio, you're asked whether to import the board's or upload Lumyn Studio's. See [Work on one board from several computers](saving-and-exporting-configurations.md#work-on-one-board-from-several-computers). Lumyn Studio also notifies you when a new firmware version is available.
 ```
 
 ```{image} ../assets/lumyn-studio/getting-started/new-device.png
 :alt: New Device
 ```
 
-Click **Set up this device**, choose a setup mode (**Create new device** to name and create a new Lumyn Studio entry, or **Associate existing** to link this hardware to an existing Lumyn Studio device), then click **Create device** or **Associate device**.
+Click **Set up this device**, then choose a setup mode:
+
+- **Create new device**: Enter a **Name**, choose a starting point under **Start from** (**Empty**, a starter template, or **This board's configuration** when the board already has a saved configuration on firmware 4.3+), and click **Create device**. If you select a template, click **Next**, adjust the zone sizes, and click **Create device**.
+- **Associate existing**: Choose an **Existing device** from the dropdown and click **Associate device**.
 
 ```{image} ../assets/lumyn-studio/getting-started/new-config.png
 :alt: Setting up a new device
 ```
 
+```{image} ../assets/whats-new/start-config.gif
+:alt: Walkthrough of creating a new device from a starter configuration and uploading it
+```
+
 To learn more about this panel, see [Device settings and management](device-settings-and-management).
 
-Click outside the panel to explore the Devices tab.
+Close the dialog (or click outside it) to view your device's **Configuration** page.
 
 ## Device configuration page
 
 The Devices tab shows your device and its configuration overview, including channels, sequences, and modules. You can export the configuration from here.
 
-Left-side navigation:
+Left-side navigation (LED and module pages appear when the board supports them):
 
-- Configuration: Overview of the device plus channels, sequences, and modules.
-- LED channels: Configure channels, zones, and groups (shown when the device supports LEDs).
-- Modules: View and edit modules added to the device (shown when the device supports modules).
-- Animation sequences: Preview and edit sequence assets on the device (shown when the device supports LEDs).
-- Image sequences: Preview and edit image sequences on the device (shown when the device supports LEDs).
-- Code: Snippets for this device's zones, groups, and sequences, in Java and C++ for a robot, and Python, C, and C++ for a computer.
-- Information: Device variant, firmware version, serial number, rename, specifications, communication modes, and peripheral support.
-- Back to devices: Return to the device list.
+- **Configuration**: Overview of the device plus channels, sequences, and modules.
+- **LED channels**: Configure channels, zones, and groups.
+- **Modules**: View and edit modules on the device.
+- **Animation sequences**: Preview and edit animation sequences on the device.
+- **Image sequences**: Preview and edit image sequences on the device.
+- **Code**: Copy-ready snippets for this device's zones, groups, and sequences in Java, C++, Python, and C.
+- **History**: Every configuration uploaded to or imported from this board, with diffs, `config.json` downloads, and **Replace current configuration**.
+- **Information**: Variant, firmware version, serial number, rename, and hardware specs.
+- **Back to devices**: Return to the device list.
 
 ```{image} ../assets/lumyn-studio/getting-started/configuration-overview.png
 :alt: Configuration Overview

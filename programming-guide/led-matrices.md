@@ -10,6 +10,10 @@ Display text and image sequences on LED matrix zones.
 
 Use the text builder API to show scrolling or static text on matrix zones.
 
+```{image} ../assets/whats-new/matrix-updown.gif
+:alt: Matrix text scrolling up and down in Lumyn Studio LED Commander
+```
+
 ### Basic scrolling text
 
 ::::{tab-set}
@@ -161,6 +165,8 @@ lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "matrices", "GO TEAM!",
 
 ### Available fonts
 
+In Java, font names are PascalCase (`Builtin`, `TomThumb`, `FreeSans9`, and so on). In C++ and Python, they are `SCREAMING_SNAKE_CASE` as listed below.
+
 | Category | Fonts | Best for |
 |----------|-------|----------|
 | Tiny (3-6px) | `BUILTIN`, `TINY_3X3`, `PICOPIXEL`, `TOM_THUMB`, `ORG_01` | 8x8 matrices |
@@ -179,14 +185,15 @@ lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "matrices", "GO TEAM!",
 | `WithFont(font)` | Font selection |
 | `WithBackgroundColor(color)` | Background color |
 | `WithDelay(delay)` | Scroll speed |
-| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up` or `Down`. `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
+| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up`, or `Down` in Java (`LEFT`, `RIGHT`, `UP`, `DOWN` in C++). `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
 | `WithShowBackground(bool)` | Enable background rendering |
 | `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling. `Up` and `Down` always move a pixel at a time |
 | `WithPingPong(bool)` | Bounce back and forth |
 | `WithNoScroll(bool)` | Static text (use alignment) |
-| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right`, for static text and text scrolling up or down |
+| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right` in Java (`LEFT`, `CENTER`, `RIGHT` in C++), for static text and text scrolling up or down |
 | `WithYOffset(offset)` | Vertical offset |
 | `RunOnce(bool)` | Run once or loop |
+| `Execute()` | Send the command to the board (required at the end of every Java builder chain) |
 
 In C, and in C++ on a computer, the directions are `CONNECTORX_MATRIX_TEXT_SCROLL_DIRECTION_LEFT`, `_RIGHT`, `_UP` and `_DOWN`. `LUMYN_MATRIX_TEXT_SCROLL_LEFT` and `LUMYN_MATRIX_TEXT_SCROLL_RIGHT`, the names from SDK 4.2, still work.
 
@@ -456,6 +463,7 @@ lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "matrices", "robot-eyes_32x8",
 | `ForZone(zoneId)` | Target a single zone |
 | `ForGroup(groupId)` | Target multiple zones |
 | `RunOnce(bool)` | Play once (`true`) or loop (`false`) |
+| `Execute()` | Send the command to the board (required at the end of every Java builder chain) |
 
 The animation's size must match the zone's columns and rows. A Lumyn animation keeps its own colors, so there's no color tint.
 

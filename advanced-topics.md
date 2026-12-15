@@ -8,26 +8,23 @@ Build custom firmware with your own animations and modules.
 
 ## Custom firmware development
 
-Start from our firmware starter repositories and follow each repo's README for environment setup, building, and debugging:
+Start from the Lumyn Labs firmware starter repositories and follow each repo's README for environment setup, building, and debugging:
 
 - **ConnectorX**: [ConnectorX Firmware Starter](https://github.com/Lumyn-Labs/ConnectorX-Firmware-Starter)
 - **ConnectorX Animate**: [ConnectorX Animate Firmware Starter](https://github.com/Lumyn-Labs/ConnectorX-Animate-Firmware-Starter)
 
 ### When to use custom firmware
 
-Custom firmware development is typically only necessary if you need:
+You only need custom firmware if you want to write:
 
-- Custom Animations for use in Animation Sequences
-- Custom Modules to read from specialized sensors or hardware
-- Custom communication protocols
-- Performance optimizations for specific use cases
-- Integration with non-standard hardware
+- Custom built-in animations for Animation Sequences
+- Custom modules for specialized sensors or peripherals
 
 ### Setup
 
 #### Install PlatformIO
 
-After cloning the repository and opening in VS Code, [install the PlatformIO extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) and then [follow these instructions](https://arduino-pico.readthedocs.io/en/latest/platformio.html#important-steps-for-windows-users-before-installing) if you're on Windows to enable long filepaths.
+After cloning the repository and opening in VS Code, [install the PlatformIO extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) and, on Windows, [enable long filepaths in the Arduino-Pico PlatformIO guide](https://arduino-pico.readthedocs.io/en/latest/platformio.html#important-steps-for-windows-users-before-installing).
 
 Reopen the repository in VS Code after rebooting. PlatformIO installs the toolchains, libraries, and board files, which can take several minutes.
 
@@ -96,7 +93,7 @@ LumynLabs::registerAnimation(BumperChase);
 ```
 
 ```{note}
-Built-in animations are registered **automatically** by the SDK and should not need to be re-registered.
+The SDK registers built-in animations **automatically**, so you don't need to register them again.
 ```
 
 ### Register custom modules
@@ -132,12 +129,12 @@ When implementing module code:
 On the left pane in VS Code, click the PlatformIO icon (the ant), then open the folder labeled `cx` (`cx-animate` on ConnectorX Animate) and click `General > Upload` after ensuring your board is available for flashing (see [Recovery](#recovery) and follow through step 3).
 
 ```{warning}
-PlatformIO gives the option to **Upload Filesystem Image**. DO NOT CLICK THIS because the ConnectorX ships with its filesystem already flashed with important internal files that will render the device **inoperable** if deleted/overwritten.
+PlatformIO gives the option to **Upload Filesystem Image**. Do not click this: ConnectorX ships with internal files on its filesystem, and deleting or overwriting them renders the device **inoperable**.
 ```
 
 ### Recovery
 
-If you or your device get stuck, you can recover by flashing a default UF2 file. The firmware starter repositories contain a default UF2 file that is identical in function to the image that shipped on your device (no custom Modules or Animations), although be aware that future releases of the firmware will also be reflected in it, such as bug fixes or new features.
+If your board gets stuck, recover by flashing the default UF2 file from the firmware starter repository (stock firmware with no custom modules or animations).
 
 1. Put the board in bootloader mode. Follow the steps in [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).
 2. Drag the UF2 file from the repository's `firmware` folder onto the `RPI-RP2` drive, and wait for it to copy.
@@ -145,7 +142,7 @@ If you or your device get stuck, you can recover by flashing a default UF2 file.
 
 This works whatever firmware the board runs, including firmware stuck in an infinite loop.
 
-Alternatively, you can follow the setup instructions above to compile the default firmware locally and then flash via PlatformIO.
+Alternatively, you can follow the setup instructions above to compile the default firmware locally and flash with PlatformIO.
 
 ### Firmware APIs
 
@@ -155,11 +152,11 @@ Use `LumynLabs::System::init()` and `LumynLabs::System::initServices()` as shown
 
 #### LedService
 
-In here, you can manually register additional Channels, Animations, Animation Sequences, and Image Sequences. There are also methods that expose sending asynchronous LED commands from your code.
+Use `LedService` to manually register additional channels, animations, animation sequences, and image sequences, or to send asynchronous LED commands from your code.
 
 #### SerialLogger
 
-Use `SerialLogger` to log messages via the secondary serial port in a thread-safe way. There are 5 different logging levels: `Verbose`, `Info`, `Warn`, `Error`, and `Fatal`.
+Use `SerialLogger` to log messages over the secondary serial port in a thread-safe way. There are 5 different logging levels: `Verbose`, `Info`, `Warn`, `Error`, and `Fatal`.
 
 #### Event APIs
 
@@ -171,13 +168,13 @@ Custom modules in Lumyn Studio define metadata, payload shape, and configuration
 
 ### Workflow
 
-1. **Create Module**: Open the Create dialog, set a Module ID, and create your custom module.
-2. **Define Editor Sections**: Fill out Overview, Details, README, and Data sections in the custom module editor.
-3. **Model Payload + Config**: Define payload fields and configuration options that are passed into firmware at runtime.
-4. **Copy Source Artifacts**: Use the Source tab to copy:
+1. **Create a module**: Open the Create dialog, set a Module ID, and create your custom module.
+2. **Define editor sections**: Fill out Overview, Details, README, and Data sections in the custom module editor.
+3. **Model payload and config**: Define payload fields and configuration options that Lumyn Studio passes into firmware at runtime.
+4. **Copy source artifacts**: Use the Source tab to copy:
    - the generated module header template
    - the module registration snippet for `main.cpp`
-5. **Implement + Flash**: Complete TODOs in the generated template, build with PlatformIO, and flash your device.
+5. **Implement and flash**: Complete TODOs in the generated template, build with PlatformIO, and flash your device.
 
 See the [Modules](user-guide/modules) page for UI details and screenshots of the module creation interface.
 

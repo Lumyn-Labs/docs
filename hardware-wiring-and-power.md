@@ -20,7 +20,7 @@ Both boards have the same power design:
 | 5 V regulator output | 3000 mA | 6000 mA |
 | LED connectors powered from USB alone | No | No |
 
-The 5 V regulator output is shared by every LED connector on the board. Plan the LED count and brightness so the strips' total current stays under it.
+Every LED connector on the board shares the 5 V regulator output. Plan the LED count and brightness so the strips' total current stays under it.
 
 ```{warning}
 The 12 V input has no fuse and no reverse-polarity protection on the board. Power it from a fused output, such as a spare port on the Power Distribution Hub (PDH) or Power Distribution Panel (PDP), and check the polarity before you turn on the robot.
@@ -45,7 +45,7 @@ The LED connectors are 3-pin JST VH (3.96 mm pitch). The pins are labeled, from 
 
 Each LED connector has an **ACTIVE** indicator LED next to it. In a configuration, channel `"1"` is the connector labeled **CHAN 1** on ConnectorX, and channels `"1"` to `"4"` are the connectors labeled **1** to **4** on ConnectorX Animate.
 
-A configuration that sets a channel `length` above 320 is refused by the board. See [Configuration file reference](config-reference).
+The board refuses any configuration that sets a channel `length` above 320. See [Configuration file reference](config-reference).
 
 ## Module connectors
 

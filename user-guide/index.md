@@ -71,7 +71,7 @@ Export JSON or zip (with assets), use Send to device when supported, or copy fil
 A quick glossary of common terms used throughout the docs and Lumyn Studio:
 
 - **Device**: A Lumyn Labs controller such as ConnectorX or ConnectorX Animate.
-- **Configuration**: The saved settings and assets for a device (channels, zones, groups, modules, sequences, images). Exported as config.json plus optional image folders.
+- **Configuration**: The saved settings and assets for a device (channels, zones, groups, modules, sequences, images). Exported as `config.json` plus an optional `animations` folder of `.lla` files.
 - **Channel**: A physical LED output on the device. ConnectorX has one; ConnectorX Animate has four.
 - **Zone**: A logical subsection of a channel you can control independently (Strip Zone or Matrix Zone).
 - **Strip zone**: A linear sequence of LEDs.
@@ -83,7 +83,7 @@ A quick glossary of common terms used throughout the docs and Lumyn Studio:
 - **LLA (Lumyn LED Animation)**: A compact animation file format (`.lla`) for matrix zones. Exported from Lumyn Studio when your configuration includes image sequences.
 - **DirectLED**: A mode for high-frequency per-pixel LED control from robot code, bypassing built-in animations. Uses compression for efficiency.
 - **Vendordep (Vendor Dependency)**: A WPILib mechanism for adding third-party libraries to FRC robot projects. The Lumyn Labs vendordep provides Java and C++ APIs for controlling ConnectorX devices.
-- **Module**: An extension providing data or behavior via I2C/SPI/UART/digital/analog.
+- **Module**: An extension providing data or behavior over I2C, SPI, UART, digital, or analog.
 - **Polling rate**: How often (in milliseconds) a module reads data from its sensor and reports it to the host.
 - **Brightness Auto**: Device-managed brightness based on LED count and power constraints.
 
