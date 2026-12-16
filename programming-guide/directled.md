@@ -6,8 +6,6 @@ hide-toc: true
 
 DirectLED provides high-frequency per-pixel LED buffer control with delta compression. Use it for custom animations, WPILib LED patterns, or any scenario where you need direct control over individual LED colors.
 
-## Overview
-
 DirectLED is ideal for:
 
 - Per-pixel control (custom animations, gradients, patterns)
@@ -15,7 +13,7 @@ DirectLED is ideal for:
 - High-frequency updates (game-responsive lighting)
 - Minimal bandwidth usage (delta compression)
 
-## Creating a DirectLED controller
+## Create a DirectLED controller
 
 Create a DirectLED controller for a zone, specifying the number of LEDs:
 
@@ -33,9 +31,7 @@ import com.lumynlabs.connection.usb.USBPort;
 ConnectorX cx = new ConnectorX();
 cx.Connect(USBPort.kUSB1);
 
-// Recommended: create via the leds handler
-DirectLED direct = cx.leds.createDirectLED("strip-zone", 60);
-// Equivalent shorthand: cx.createDirectLED("strip-zone", 60)
+DirectLED direct = cx.leds.CreateDirectLED("left-climber", 60);
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -49,7 +45,7 @@ lumyn::device::ConnectorX m_cx;
 m_cx.Connect(lumyn::connection::USBPort::kUSB1);
 
 // Create DirectLED for a 60-LED zone
-auto direct = m_cx.CreateDirectLED("strip-zone", 60);
+auto direct = m_cx.CreateDirectLED("left-climber", 60);
 ```
 :::
 :::{tab-item} Python
@@ -62,12 +58,12 @@ cx = ConnectorX()
 cx.connect("COM3")
 
 # Create DirectLED for a 60-LED zone
-direct = cx.leds.create_direct_led("strip-zone", 60)
+direct = cx.leds.create_direct_led("left-climber", 60)
 ```
 :::
 ::::
 
-## Updating the buffer
+## Update the buffer
 
 Send LED data each frame. The SDK uses delta compression to minimize bandwidth.
 
@@ -96,7 +92,7 @@ LEDPattern scrolling = rainbow.scrollAtAbsoluteVelocity(MetersPerSecond.of(0.1),
 @Override
 public void robotPeriodic() {
     scrolling.applyTo(buffer);
-    direct.update(buffer);
+    direct.Update(buffer);
 }
 ```
 :::
@@ -120,7 +116,7 @@ auto scrolling = rainbow.ScrollAtAbsoluteVelocity(0.1_mps, kLedSpacing);
 // In RobotPeriodic
 void Robot::RobotPeriodic() {
     scrolling.ApplyTo(buffer);
-    direct->Update(buffer);
+    direct.Update(buffer);
 }
 ```
 :::
@@ -154,7 +150,7 @@ direct.update(bytes(buffer))
 lumyn::device::ConnectorXAnimate cx;
 cx.Connect("/dev/ttyACM0");
 
-auto direct = cx.CreateDirectLED("strip-zone", 60);
+auto direct = cx.CreateDirectLED("left-climber", 60);
 
 // Build a gradient buffer (3 bytes per LED: R, G, B)
 std::vector<uint8_t> buffer(60 * 3);
@@ -185,7 +181,7 @@ lumyn_Connect(LUMYN_BASE_PTR(&cx), "COM3");
 
 // Create DirectLED controller (60 LEDs, full refresh every 100 frames)
 lumyn_direct_led_t *direct = NULL;
-lumyn_DirectLEDCreate(LUMYN_BASE_PTR(&cx), "strip-zone", 60, 100, &direct);
+lumyn_DirectLEDCreate(LUMYN_BASE_PTR(&cx), "left-climber", 60, 100, &direct);
 
 // Build a gradient buffer (3 bytes per LED: R, G, B)
 uint8_t buffer[60 * 3];
@@ -202,22 +198,14 @@ for (int i = 0; i < 60; i++) {
 // Update the zone (raw bytes)
 lumyn_DirectLEDUpdateRaw(direct, buffer, sizeof(buffer));
 
-// Cleanup
 lumyn_DirectLEDDestroy(direct);
 ```
 :::
 ::::
 
-## Important behavior
+## Return to animations after DirectLED
 
-```{warning}
-When DirectLED writes pixel data to a zone, the zone's built-in animation is **frozen**. The animation is not cleared, but it stops updating. To resume normal animations after using DirectLED, you must explicitly send a `SetAnimation` command.
-```
-
-This means:
-- After you stop sending DirectLED frames, the zone will display the last frame indefinitely.
-- Calling `SetColor` after DirectLED will **not** make anything visible — the zone is frozen.
-- To return to built-in animations, call `SetAnimation` with any animation type, such as `Fill` for a solid color.
+When DirectLED writes to a zone, the zone's animation stops updating, and the zone shows the last frame you sent until you call `SetAnimation`. `SetColor` alone doesn't change it. To show a solid color, call `SetAnimation` with `Fill`.
 
 ## Full example
 
@@ -247,7 +235,7 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         m_leds.Connect(USBPort.kUSB1);
-        m_direct = m_leds.leds.createDirectLED("front", STRIP_LENGTH);
+        m_direct = m_leds.leds.CreateDirectLED("left-climber", STRIP_LENGTH);
         
         // Scrolling rainbow
         m_pattern = LEDPattern.rainbow(255, 128)
@@ -257,7 +245,7 @@ public class Robot extends TimedRobot {
     @Override
     public void robotPeriodic() {
         m_pattern.applyTo(m_buffer);
-        m_direct.update(m_buffer);
+        m_direct.Update(m_buffer);
     }
 }
 ```
@@ -300,7 +288,7 @@ private:
 Robot::Robot() {
     m_leds.Connect(lumyn::connection::USBPort::kUSB1);
     m_direct = std::make_unique<lumyn::device::DirectLED>(
-        m_leds.CreateDirectLED("front", kStripLength));
+        m_leds.CreateDirectLED("left-climber", kStripLength));
 }
 
 void Robot::RobotPeriodic() {
@@ -324,7 +312,7 @@ def main():
         print("Failed to connect")
         return
 
-    direct = cx.leds.create_direct_led("front", NUM_LEDS)
+    direct = cx.leds.create_direct_led("left-climber", NUM_LEDS)
     offset = 0
 
     try:
@@ -353,19 +341,19 @@ if __name__ == "__main__":
 :::
 ::::
 
-## Forcing a full update
+## Force a full update
 
 To send the entire buffer without delta compression (useful for the first frame, or after a drastic color change):
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
-direct.forceFullUpdate(buffer);
+direct.ForceFullUpdate(buffer);
 ```
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
-direct->ForceFullUpdate(buffer);
+direct.ForceFullUpdate(buffer);
 ```
 :::
 :::{tab-item} Python
@@ -387,21 +375,21 @@ lumyn_DirectLEDForceFullUpdateRaw(direct, buffer, sizeof(buffer));
 
 ## Reset and resync
 
-If the buffer gets out of sync (after a large change or reconnection), call `reset()` to reset the delta compression state. The next `update()` call will then send a full buffer:
+If the buffer gets out of sync (after a large change or reconnection), call `Reset()` (`reset()` in Python) to reset the delta compression state. The next update then sends the full buffer:
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
 ```java
-direct.reset();
+direct.Reset();
 // Then send a new frame
-direct.update(buffer);
+direct.Update(buffer);
 ```
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
-direct->Reset();
+direct.Reset();
 // Then send a new frame
-direct->Update(buffer);
+direct.Update(buffer);
 ```
 :::
 :::{tab-item} Python
@@ -421,6 +409,6 @@ direct.update(buffer)
 
 3. **Call in robotPeriodic** - For consistent timing, update from your main loop.
 
-4. **Reset after large changes** - If you switch patterns dramatically, call `reset()` first.
+4. **Reset after large changes** - If you switch patterns dramatically, call `Reset()` first.
 
 5. **Consider zone grouping** - For synchronized multi-zone patterns, update each zone's DirectLED in sequence.

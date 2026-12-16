@@ -6,8 +6,6 @@ hide-toc: true
 
 Load, build, and apply device configurations programmatically.
 
-## Overview
-
 Device configurations define your LED channels, zones, groups, and modules. You can:
 
 - Load configurations from JSON files
@@ -15,7 +13,7 @@ Device configurations define your LED channels, zones, groups, and modules. You 
 - Request the current configuration from a connected device
 - Apply configurations to hardware or simulation
 
-## Loading from file
+## Load a configuration from a file
 
 Load a JSON configuration from your project's deploy directory (WPILib) or any file path (Python).
 
@@ -66,27 +64,31 @@ from lumyn_sdk import ConnectorX
 cx = ConnectorX()
 cx.connect("COM3")
 
-# Load and apply configuration from file (returns True on success)
-success = cx.load_configuration_from_file("my_config.json")
+# Apply a configuration from a file. This returns at once; wait() waits until the board runs it.
+result = cx.load_configuration_from_file("my_config.json")
+if not result.wait():
+    print(f"Configuration not applied: {result.reason_text}")
 
-# Or apply configuration from JSON string
-import json
+# Or apply one from a JSON string
 with open("my_config.json") as f:
-    config_json = f.read()
-cx.apply_configuration_json(config_json)
+    result = cx.apply_configuration_json(f.read())
+result.wait()
 ```
 :::
 
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <cstdio>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 lumyn::device::ConnectorX cx;
 cx.Connect("/dev/ttyACM0");
 
-// Load and apply from any JSON file path
-bool ok = cx.LoadConfigurationFromFile("my_config.json");
+// Apply a configuration from any JSON file. This returns at once; Wait waits until the board runs it.
+lumyn::ConfigResult result = cx.LoadConfigurationFromFile("my_config.json");
+if (!result.Wait(std::chrono::minutes(1)) || !result.Succeeded())
+  std::printf("Configuration not applied: %s\n", result.GetReasonText());
 ```
 :::
 
@@ -116,9 +118,11 @@ free(config_json);
 :::
 ::::
 
-## Building with ConfigBuilder
+## Build with ConfigBuilder
 
-Build configurations programmatically using the fluent builder API.
+In Java, import `com.lumynlabs.domain.config.ConfigBuilder` and replace `LumynDeviceConfig.Builder()` with `new ConfigBuilder()`. The chain still ends with `.Build()` and returns a `LumynDeviceConfig`.
+
+If your 2026 code names a nested builder type, use the type under `ConfigBuilder` instead. For example, `LumynDeviceConfig.ChannelBuilder` becomes `ConfigBuilder.ChannelBuilder` and `LumynDeviceConfig.StepBuilder` becomes `ConfigBuilder.SequenceBuilder.StepBuilder`. For I2C, change `SetI2CAddress` to `SetI2cAddress`. Omit `WithMd5` because configurations no longer carry a checksum.
 
 ### Basic configuration
 
@@ -134,13 +138,13 @@ import com.lumynlabs.domain.config.NetworkType;
 
 ConfigBuilder builder = new ConfigBuilder();
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 120)  // Channel 1, name, total LEDs
-        .addStripZone("front", 60)       // Zone name, LED count
-        .addStripZone("back", 60)
-        .endChannel()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 120)  // Channel 1, name, total LEDs
+        .AddStripZone("left-climber", 60)       // Zone name, LED count
+        .AddStripZone("right-climber", 60)
+        .EndChannel()
+    .Build();
 
 mCx.ApplyConfiguration(cfg);
 ```
@@ -156,9 +160,9 @@ lumyn::config::ConfigBuilder builder;
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 120)
-        .AddStripZone("front", 60)
-        .AddStripZone("back", 60)
+    .AddChannel(1, "climbers", 120)
+        .AddStripZone("left-climber", 60)
+        .AddStripZone("right-climber", 60)
         .EndChannel()
     .Build();
 
@@ -174,13 +178,14 @@ from lumyn_sdk import ConfigBuilder, NetworkType, SerializeConfigToJson
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 120) \
-        .AddStripZone("front", 60, False) \
-        .AddStripZone("back", 60, False) \
+    .AddChannel(1, "climbers", 120) \
+        .AddStripZone("left-climber", 60, False) \
+        .AddStripZone("right-climber", 60, False) \
         .EndChannel() \
     .Build()
 
-cx.apply_configuration_json(SerializeConfigToJson(config))
+result = cx.apply_configuration_json(SerializeConfigToJson(config))
+result.wait(10.0)
 ```
 :::
 
@@ -209,7 +214,8 @@ std::string config_json = R"({
 
 lumyn::device::ConnectorX cx;
 cx.Connect("/dev/ttyACM0");
-cx.ApplyConfigurationJson(config_json);
+auto result = cx.ApplyConfigurationJson(config_json);
+result.Wait(std::chrono::seconds(10));
 ```
 :::
 
@@ -253,13 +259,13 @@ lumyn_ApplyConfig(&cx.base, config_json, strlen(config_json));
 :sync: java
 ```java
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 316)
-        .addStripZone("strip", 60)
-        .addMatrixZone("front-matrix", 16, 16)  // 16x16 matrix
-        .endChannel()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 316)
+        .AddStripZone("strip", 60)
+        .AddMatrixZone("front-matrix", 16, 16)  // 16x16 matrix
+        .EndChannel()
+    .Build();
 ```
 :::
 
@@ -269,7 +275,7 @@ LumynDeviceConfig cfg = builder
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 316)
+    .AddChannel(1, "climbers", 316)
         .AddStripZone("strip", 60)
         .AddMatrixZone("front-matrix", 16, 16)
         .EndChannel()
@@ -283,7 +289,7 @@ auto cfg = builder
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 316) \
+    .AddChannel(1, "climbers", 316) \
         .AddStripZone("strip", 60, False) \
         .AddMatrixZone("front-matrix", 16, 16, 100) \
         .EndChannel() \
@@ -301,18 +307,18 @@ config = ConfigBuilder() \
 :sync: java
 ```java
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .setNetworkType(NetworkType.USB)
-    .addChannel(1, "main-channel", 60)
-        .addStripZone("strip", 60)
-        .endChannel()
-    .addModule("digital-input", "DigitalInput", 50, "DIO")
-        .withConfig("pin", "DIO0")
-        .endModule()
-    .addModule("tof-sensor", "VL53L1X", 100, "I2C")
-        .withConfig("address", "0x29")
-        .endModule()
-    .build();
+    .ForTeam("9993")
+    .SetNetworkType(NetworkType.USB)
+    .AddChannel(1, "climbers", 60)
+        .AddStripZone("strip", 60)
+        .EndChannel()
+    .AddModule("digital-input", "DigitalInput", 50, "DIO")
+        .WithConfig("pin", "DIO0")
+        .EndModule()
+    .AddModule("tof-sensor", "VL53L1X", 100, "I2C")
+        .WithConfig("address", "0x29")
+        .EndModule()
+    .Build();
 ```
 :::
 
@@ -322,7 +328,7 @@ LumynDeviceConfig cfg = builder
 auto cfg = builder
     .ForTeam("9993")
     .SetNetworkType(lumyn::config::NetworkType::USB)
-    .AddChannel(1, "main-channel", 60)
+    .AddChannel(1, "climbers", 60)
         .AddStripZone("strip", 60)
         .EndChannel()
     .AddModule("digital-input", "DigitalInput", 50, "DIO")
@@ -341,7 +347,7 @@ auto cfg = builder
 config = ConfigBuilder() \
     .ForTeam("9993") \
     .SetNetworkType(NetworkType.USB) \
-    .AddChannel(1, "main-channel", 60) \
+    .AddChannel(1, "climbers", 60) \
         .AddStripZone("strip", 60, False) \
         .EndChannel() \
     .AddModule("digital-input", "DigitalInput", 50, "DIO") \
@@ -355,11 +361,11 @@ config = ConfigBuilder() \
 :::
 ::::
 
-## Requesting from device
+## Request the configuration from the device
 
 Retrieve the current configuration from a connected device.
 
-In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once and never blocks the robot thread. The board's answer arrives in the background. Check the result later: `isDone()` and `succeeded()` in Java, `IsDone()` and `Succeeded()` in C++. Once it succeeded, `getConfig()` (Java) or `GetConfig()` (C++) returns the configuration. If it failed, `getReason()` or `GetReason()` says why: the board isn't connected, it didn't answer, or its answer isn't a configuration.
+In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once and never blocks the robot thread. The board's answer arrives in the background. Check the result later with `IsDone()` and `Succeeded()`. Once it succeeded, `GetConfig()` returns the configuration. If it failed, `GetReason()` says why: the board isn't connected, it didn't answer, or its answer isn't a configuration.
 
 ::::{tab-set}
 :sync-group: language
@@ -371,8 +377,8 @@ In a WPILib robot program, `RequestConfig` returns a `RequestedConfig` at once a
 RequestedConfig requested = mCx.RequestConfig();
 
 // Later, in a periodic method:
-if (requested.isDone() && requested.succeeded()) {
-    requested.getConfig().ifPresent(cfg -> System.out.println("Channels: " + cfg.channels.size()));
+if (requested.IsDone() && requested.Succeeded()) {
+    requested.GetConfig().ifPresent(cfg -> System.out.println("Channels: " + cfg.channels.size()));
 }
 ```
 :::
@@ -395,10 +401,16 @@ if (requested.IsDone() && requested.Succeeded()) {
 :::{tab-item} Python
 :sync: python
 ```python
+# Blocking read-back
 config = cx.request_config()
 if config:
     num_channels = len(config.channels) if config.channels else 0
     print(f"Channels: {num_channels}")
+
+# Or non-blocking in the background
+pending = cx.start_request_config(timeout_ms=5000)
+if pending.wait() and pending.config:
+    print(f"Channels: {len(pending.config.channels or [])}")
 ```
 :::
 
@@ -428,7 +440,7 @@ if (err == LUMYN_OK && config_json) {
 :::
 ::::
 
-## Applying configuration
+## Apply a configuration
 
 `ApplyConfiguration` works the same way for hardware and simulation:
 
@@ -446,7 +458,7 @@ The call to apply a configuration in each SDK:
 
 | SDK | Call |
 |---|---|
-| WPILib Java | `ApplyConfiguration(cfg)` or `applyConfiguration(cfg)` |
+| WPILib Java | `ApplyConfiguration(cfg)` |
 | WPILib C++ | `ApplyConfiguration(cfg)` |
 | Python | `apply_configuration_json(json_text)` |
 | Standalone C++ | `ApplyConfigurationJson(json_text)` |
@@ -454,12 +466,12 @@ The call to apply a configuration in each SDK:
 
 In a WPILib robot program, `ApplyConfiguration` returns a `ConfigResult` at once and never blocks the robot thread. The vendordep sends the configuration and checks it in the background. Later, check the result:
 
-| Java | C++ | Meaning |
-|---|---|---|
-| `isDone()` | `IsDone()` | The check has finished. |
-| `succeeded()` | `Succeeded()` | The board is running that configuration. |
-| `getReason()` | `GetReason()` | Why it failed: `NotConnected`, `TooLarge`, `Refused` or `NoAnswer` (`kNotConnected` and so on in C++). |
-| `getReasonText()` | `GetReasonText()` | The reason as a short sentence. |
+| Java and C++ | Meaning |
+|---|---|
+| `IsDone()` | The check has finished. |
+| `Succeeded()` | The board is running that configuration. |
+| `GetReason()` | Why it failed: `NotConnected`, `TooLarge`, `Refused` or `NoAnswer` (`kNotConnected` and so on in C++). |
+| `GetReasonText()` | The reason as a short sentence. |
 
 If the configuration isn't applied, the Driver Station also shows a warning: `[Lumyn] The config was not applied:` followed by the reason.
 
@@ -475,8 +487,8 @@ A configuration applied right after `Connect` waits up to 10 seconds for that co
 ConfigResult result = mCx.ApplyConfiguration(cfg);
 
 // Later, in a periodic method:
-if (result.isDone() && !result.succeeded()) {
-    System.out.println("Config not applied: " + result.getReasonText());
+if (result.IsDone() && !result.Succeeded()) {
+    System.out.println("Config not applied: " + result.GetReasonText());
 }
 ```
 :::
@@ -498,13 +510,15 @@ if (result.IsDone() && !result.Succeeded()) {
 :sync: python
 ```python
 from lumyn_sdk import SerializeConfigToJson
-cx.apply_configuration_json(SerializeConfigToJson(config))
+result = cx.apply_configuration_json(SerializeConfigToJson(config))
+result.wait(10.0)
 ```
 :::
 
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <chrono>
 #include <fstream>
 #include <iterator>
 #include <string>
@@ -512,7 +526,8 @@ cx.apply_configuration_json(SerializeConfigToJson(config))
 std::ifstream file("my_config.json", std::ios::binary);
 std::string config_json((std::istreambuf_iterator<char>(file)),
                          std::istreambuf_iterator<char>());
-cx.ApplyConfigurationJson(config_json);
+auto result = cx.ApplyConfigurationJson(config_json);
+result.Wait(std::chrono::seconds(10));
 ```
 :::
 
@@ -528,9 +543,9 @@ lumyn_ApplyConfig(&cx.base, config_json, strlen(config_json));
 :::
 ::::
 
-## SDK example config JSONs (standalone C/C++)
+## SDK example configurations (standalone C/C++)
 
-These are the exact configs used by the tested standalone example programs.
+The standalone C and C++ example programs use these configurations.
 
 ::::{tab-set}
 
@@ -905,7 +920,7 @@ These are the exact configs used by the tested standalone example programs.
       "id": "MyGroup",
       "zoneIds": [
         "MyStrip",
-        "strip"
+        "MyOtherStrip"
       ]
     }
   ]

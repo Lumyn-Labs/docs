@@ -4,7 +4,7 @@ hide-toc: true
 
 # Hardware, wiring, and power
 
-This page describes the connectors on ConnectorX and ConnectorX Animate and how to power and wire them on a robot. Connector labels in this page are the labels printed on the board.
+Power and wire ConnectorX and ConnectorX Animate. Connector names on this page are the labels printed on the board.
 
 ## Power
 
@@ -20,7 +20,7 @@ Both boards have the same power design:
 | 5 V regulator output | 3000 mA | 6000 mA |
 | LED connectors powered from USB alone | No | No |
 
-The 5 V regulator output is shared by every LED connector on the board. Plan the LED count and brightness so the strips' total current stays under it.
+Every LED connector on the board shares the 5 V regulator output. Plan the LED count and brightness so the strips' total current stays under it.
 
 ```{warning}
 The 12 V input has no fuse and no reverse-polarity protection on the board. Power it from a fused output, such as a spare port on the Power Distribution Hub (PDH) or Power Distribution Panel (PDP), and check the polarity before you turn on the robot.
@@ -45,7 +45,7 @@ The LED connectors are 3-pin JST VH (3.96 mm pitch). The pins are labeled, from 
 
 Each LED connector has an **ACTIVE** indicator LED next to it. In a configuration, channel `"1"` is the connector labeled **CHAN 1** on ConnectorX, and channels `"1"` to `"4"` are the connectors labeled **1** to **4** on ConnectorX Animate.
 
-A configuration that sets a channel `length` above 320 is refused by the board. See [Configuration file reference](config-reference).
+The board refuses any configuration that sets a channel `length` above 320. See [Configuration file reference](config-reference).
 
 ## Module connectors
 
@@ -80,7 +80,7 @@ ConnectorX Animate has no Qwiic port and no SPI, UART, DIO, or AIO headers. Conn
 - **microSD slot**: holds the configuration file and image files. Format the card as FAT32; see the [Quick start guide](quick-start).
 - **USB-C port**: connects to the robot controller or a computer.
 - **RST** button: restarts the board.
-- **BOOTSEL** button: puts the board in bootloader mode for a firmware update; see [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode).
+- **BOOTSEL** button: puts the board in bootloader mode for a firmware update; see [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).
 - Indicator LEDs:
   - **PWR**: lights when the board's 3.3 V logic supply is on.
   - **ALV**: turned on by the firmware when it starts.
@@ -96,4 +96,4 @@ ConnectorX Animate has no Qwiic port and no SPI, UART, DIO, or AIO headers. Conn
 | Red, blinking twice a second | The board reported a fatal error. Connect in Lumyn Studio to see it, or restart the board. |
 | Magenta, three quick flashes once a second | No microSD card. The board restarts every few seconds to look for one. |
 
-The configuration lives on the microSD card, so the board doesn't start without one. While it looks for a card, it can't connect to Lumyn Studio. Put in a FAT32 card and the board starts on its own. You can still update firmware in bootloader mode; see [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode).
+The configuration lives on the microSD card, so the board doesn't start without one. While it looks for a card, it can't connect to Lumyn Studio. Put in a FAT32 card and the board starts on its own. You can still update firmware in bootloader mode; see [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).

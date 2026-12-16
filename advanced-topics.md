@@ -4,36 +4,29 @@ hide-toc: true
 
 # Advanced topics
 
-Deeper customization and development workflows for extending Lumyn Labs devices beyond their standard capabilities.
+Build custom firmware with your own animations and modules.
 
 ## Custom firmware development
 
-At Lumyn Labs, we believe in empowering everyone to truly "connect anything", which also means letting you use your device in the way you want. Whether it's creating a new Animation for use in a Sequence or adding a Custom Module to read from a favorite sensor, custom firmware allows for it all. By using our firmware starter repositories, you can leverage the existing ConnectorX infrastructure and libraries to do incredible things.
-
-Start from our firmware starter repositories and follow each repo's README for environment setup, building, and debugging:
+Start from the Lumyn Labs firmware starter repositories and follow each repo's README for environment setup, building, and debugging:
 
 - **ConnectorX**: [ConnectorX Firmware Starter](https://github.com/Lumyn-Labs/ConnectorX-Firmware-Starter)
 - **ConnectorX Animate**: [ConnectorX Animate Firmware Starter](https://github.com/Lumyn-Labs/ConnectorX-Animate-Firmware-Starter)
 
 ### When to use custom firmware
 
-Custom firmware development is typically only necessary if you need:
+You only need custom firmware if you want to write:
 
-- Custom Animations for use in Animation Sequences
-- Custom Modules to read from specialized sensors or hardware
-- Custom communication protocols
-- Performance optimizations for specific use cases
-- Integration with non-standard hardware
-
-For most users, the standard firmware and module system will be sufficient.
+- Custom built-in animations for Animation Sequences
+- Custom modules for specialized sensors or peripherals
 
 ### Setup
 
 #### Install PlatformIO
 
-After cloning the repository and opening in VS Code, [install the PlatformIO extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) and then [follow these instructions](https://arduino-pico.readthedocs.io/en/latest/platformio.html#important-steps-for-windows-users-before-installing) if you're on Windows to enable long filepaths.
+After cloning the repository and opening in VS Code, [install the PlatformIO extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) and, on Windows, [enable long filepaths in the Arduino-Pico PlatformIO guide](https://arduino-pico.readthedocs.io/en/latest/platformio.html#important-steps-for-windows-users-before-installing).
 
-Re-open the repository in VS Code after rebooting and watch as PlatformIO installs the necessary toolchains, libraries, and board files automatically. Do note that this step can take several minutes, so be patient.
+Reopen the repository in VS Code after rebooting. PlatformIO installs the toolchains, libraries, and board files, which can take several minutes.
 
 #### main.cpp structure
 
@@ -47,48 +40,60 @@ This ensures custom types are registered before services load your configuration
 
 ### Register custom animations
 
-#### What is an animation?
+#### How an animation works
 
-LED Animations revolve around the core concept of "states". If an LED blinks on or off, it has 2 states ('on' and 'off'). If an LED breathes (gradually moves to full brightness and then back to off), it has 512 states: 256 when going up (0 to 255) and 256 more when going back down (256 to 511). Your Animations must follow this same model.
+An animation is an effect that draws one zone. The board makes a new effect for each zone the animation plays on, sized to that zone. The effect moves in ticks, 60 a second at the animation's default delay; a command with a shorter delay runs them faster, and a longer one slower.
 
-Because some Animations depend on the number of LEDs in addition to a set number of states (think Chase or one where the LEDs 'grow' along the entire strip), we have the concept of a `StateMode` which can be either `Constant` (number of states never changes) or `LedCount` (number of states is related to the number of LEDs). If it's `LedCount`, then the number of states is: `# of LEDs + the state count`.
+- `step()` moves the effect on by one tick.
+- `draw(frame)` draws the effect as it is now on a cleared frame. The frame's pixels run row by row from the top left, and a strip is one row.
 
-#### Animation::AnimationInstance structure
+#### Write the animation
 
-The core building block of every Animation is the `Animation::AnimationInstance` struct:
+This chase lights one LED that crosses the zone every two seconds. Put it in `main.cpp`, above `setup()`:
 
-| Member name | Type | Description |
-| :---------: | :--: | :---------: |
-| `id` | `std::string_view` | The ID to reference this Animation in commands and Animation Sequences |
-| `stateMode` | `Animation::StateMode` | `Constant` for constant; `LedCount` for LED count + `stateCount` |
-| `stateCount` | `uint16_t` | Number of states |
-| `defaultDelay` | `uint16_t` | The default delay between each state update in milliseconds |
-| `defaultColor` | `LumynLabs::Color` | The default color of the Animation given as 8-bit `r, g, b` values |
-| `cb` | `Animation::AnimationFrameCallback` | The function called every time the state updates |
+```cpp
+class ChaseEffect : public LumynLabs::Effect {
+ public:
+  static constexpr uint32_t kCycle = 2 * LumynLabs::kTicksPerSecond;
 
-#### AnimationFrameCallback
+  void step() override { _tick = (_tick + 1) % kCycle; }
+  void draw(LumynLabs::Frame& frame) override {
+    if (frame.size() == 0) return;
+    frame.pixels[_tick * frame.size() / kCycle] = frame.color;
+  }
 
-This function is called every time the state changes. The signature is: `std::function<bool(LumynLabs::Color*, LumynLabs::Color, uint16_t, uint16_t)>` with the parameters:
+ private:
+  uint32_t _tick = 0;
+};
 
-| Name | Type | Description |
-| :--: | :--: | :---------: |
-| `strip` | `LumynLabs::Color*` | The array of raw color values. This corresponds 1:1 with the zone so do not modify values outside of its boundary |
-| `color` | `LumynLabs::Color` | The requested color. Note that this may be ignored depending on the Animation's needs (such as a rainbow animation) |
-| `state` | `uint16_t` | The current, 0-indexed state that the callback needs to handle. It is incremented automatically for you |
-| `count` | `uint16_t` | The number of LEDs in the Zone. This must be used when updating the `strip` array in order to not exceed its boundary! |
+static const LumynLabs::AnimationInstance BumperChase = {
+    .id = "BumperChase",
+    .defaultDelay = 50,
+    .defaultColor = LumynLabs::Color::Green(),
+    .cycleTicks = ChaseEffect::kCycle,
+    .flags = 0,
+    .make = LumynLabs::makeEffect<ChaseEffect>};
+```
 
-The callback **must** return a `bool`. Return `true` if the Channel should be updated for this Animation's state or `false` to not update.
+| Member | Description |
+|---|---|
+| `id` | The name commands and sequences use. It can't match a built-in animation's name. |
+| `defaultDelay` | The delay, in milliseconds, at which the animation plays at its designed speed. |
+| `defaultColor` | The color when a command gives none. |
+| `cycleTicks` | One cycle, in ticks at the default delay. A step of a sequence plays for one cycle. |
+| `flags` | `kMatrixOnly`, `kOwnsReverse`, `kEnds`, or `kStill`, combined with `\|`. |
+| `make` | Makes the effect for a zone: `LumynLabs::makeEffect<YourEffect>`. |
 
-#### Creating a custom animation
+#### Register it
 
-To create a custom Animation, it is recommended to create a new header file (`.h`) inside the `animations` folder with the name of your custom Animation. It must be of the type `Animation::AnimationInstance` and have a name that does not conflict with any existing Animations. After creating your Animation, include the header file in `main.cpp` and then register it.
+Register the animation between the two system calls in `setup()`:
 
-#### Registration
-
-Simply call `LumynLabs::registerAnimation(MyAnimationStruct);` where `MyAnimationStruct` is the name of your `static Animation::AnimationInstance` value.
+```cpp
+LumynLabs::registerAnimation(BumperChase);
+```
 
 ```{note}
-Built-in animations are registered **automatically** by the SDK and should not need to be re-registered.
+The SDK registers built-in animations **automatically**, so you don't need to register them again.
 ```
 
 ### Register custom modules
@@ -119,27 +124,27 @@ When implementing module code:
 `config().customConfig` is a raw byte blob and is module-defined. In the current SDK headers, `customConfigSize` is limited to 32 bytes.
 ```
 
-### Flashing custom firmware
+### Flash custom firmware
 
-On the left pane in VS Code, click the PlatformIO icon (the ant), then open the folder labeled `pico` and click `General > Upload` after ensuring your board is available for flashing (see [Recovery](#recovery) and follow through step 3).
+On the left pane in VS Code, click the PlatformIO icon (the ant), then open the folder labeled `cx` (`cx-animate` on ConnectorX Animate) and click `General > Upload` after ensuring your board is available for flashing (see [Recovery](#recovery) and follow through step 3).
 
 ```{warning}
-PlatformIO gives the option to **Upload Filesystem Image**. DO NOT CLICK THIS because the ConnectorX ships with its filesystem already flashed with important internal files that will render the device **inoperable** if deleted/overwritten.
+PlatformIO gives the option to **Upload Filesystem Image**. Do not click this: ConnectorX ships with internal files on its filesystem, and deleting or overwriting them renders the device **inoperable**.
 ```
 
 ### Recovery
 
-If you or your device get stuck, you can recover by flashing a default UF2 file. The firmware starter repositories contain a default UF2 file that is identical in function to the image that shipped on your device (no custom Modules or Animations), although be aware that future releases of the firmware will also be reflected in it, such as bug fixes or new features.
+If your board gets stuck, recover by flashing the default UF2 file from the firmware starter repository (stock firmware with no custom modules or animations).
 
-1. Put the board in bootloader mode. Follow the steps in [Entering bootloader mode](drivers-and-firmware.md#entering-bootloader-mode).
+1. Put the board in bootloader mode. Follow the steps in [Enter bootloader mode](drivers-and-firmware.md#enter-bootloader-mode).
 2. Drag the UF2 file from the repository's `firmware` folder onto the `RPI-RP2` drive, and wait for it to copy.
 3. The board restarts with the default firmware.
 
 This works whatever firmware the board runs, including firmware stuck in an infinite loop.
 
-Alternatively, you can follow the setup instructions above to compile the default firmware locally and then flash via PlatformIO.
+Alternatively, you can follow the setup instructions above to compile the default firmware locally and flash with PlatformIO.
 
-### Available classes and methods
+### Firmware APIs
 
 #### System APIs
 
@@ -147,36 +152,29 @@ Use `LumynLabs::System::init()` and `LumynLabs::System::initServices()` as shown
 
 #### LedService
 
-In here, you can manually register additional Channels, Animations, Animation Sequences, and Image Sequences. There are also methods that expose sending asynchronous LED commands from your code.
+Use `LedService` to manually register additional channels, animations, animation sequences, and image sequences, or to send asynchronous LED commands from your code.
 
 #### SerialLogger
 
-Use `SerialLogger` to log messages via the secondary serial port in a thread-safe way. There are 5 different logging levels: `Verbose`, `Info`, `Warn`, `Error`, and `Fatal`.
+Use `SerialLogger` to log messages over the secondary serial port in a thread-safe way. There are 5 different logging levels: `Verbose`, `Info`, `Warn`, `Error`, and `Fatal`.
 
 #### Event APIs
 
 Use the event service APIs provided by your selected firmware starter version for asynchronous events. If you're working from interrupt context, use the ISR-safe variant documented in that starter's README/source comments.
 
-## Creating custom modules (Studio-based)
+## Create custom modules in Lumyn Studio
 
-Custom modules in Studio define metadata, payload shape, and configuration inputs, then generate source templates you can copy into firmware. You still need to implement, build, and flash firmware for the module to run on hardware.
+Custom modules in Lumyn Studio define metadata, payload shape, and configuration inputs, then generate source templates you can copy into firmware. You still need to implement, build, and flash firmware for the module to run on hardware.
 
 ### Workflow
 
-1. **Create Module**: Open the Create dialog, set a Module ID, and create your custom module.
-2. **Define Editor Sections**: Fill out Overview, Details, README, and Data sections in the custom module editor.
-3. **Model Payload + Config**: Define payload fields and configuration options that are passed into firmware at runtime.
-4. **Copy Source Artifacts**: Use the Source tab to copy:
+1. **Create a module**: Open the Create dialog, set a Module ID, and create your custom module.
+2. **Define editor sections**: Fill out Overview, Details, README, and Data sections in the custom module editor.
+3. **Model payload and config**: Define payload fields and configuration options that Lumyn Studio passes into firmware at runtime.
+4. **Copy source artifacts**: Use the Source tab to copy:
    - the generated module header template
    - the module registration snippet for `main.cpp`
-5. **Implement + Flash**: Complete TODOs in the generated template, build with PlatformIO, and flash your device.
-
-### Module development tips
-
-- Keep payload sizes small for best performance and compatibility
-- Use clear, descriptive names for your modules
-- Document your module's behavior and wiring requirements
-- Test modules thoroughly on hardware after flashing firmware changes
+5. **Implement and flash**: Complete TODOs in the generated template, build with PlatformIO, and flash your device.
 
 See the [Modules](user-guide/modules) page for UI details and screenshots of the module creation interface.
 

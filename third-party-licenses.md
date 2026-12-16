@@ -4,9 +4,9 @@ hide-toc: true
 
 # Third-party licenses
 
-This page contains the licenses for all open source software used in Lumyn Labs products and documentation. We are committed to complying with all open source license requirements and providing transparency about the third-party software we use.
+This page contains the licenses for all open source software used in Lumyn Labs products and documentation.
 
-## Firmware Dependencies
+## Firmware dependencies
 
 ### FastLED
 
@@ -337,7 +337,7 @@ because non-compressed the calculated text width were wrong.
 Andreas Merkle (web@blue-andi.de)
 ```
 
-**Used in**: ConnectorX and ConnectorX Animate firmware, the WPILib vendordep's simulator, and Lumyn Studio's matrix text previews
+**Used in**: ConnectorX and ConnectorX Animate firmware, the WPILib vendordep, and Lumyn Studio's matrix text previews
 
 ### Adafruit BusIO
 
@@ -444,36 +444,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
-
-**Used in**: ConnectorX and ConnectorX Animate firmware
-
-### Soldered CAN Bus Breakout Arduino Library
-
-**License**: MIT License
-
-```
-The MIT License (MIT)
-
-Copyright (c) 2018 Longan Labs Inc.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 ```
 
 **Used in**: ConnectorX and ConnectorX Animate firmware
@@ -1366,7 +1336,7 @@ Library.
 
 **Used in**: ConnectorX and ConnectorX Animate firmware
 
-## SDK Dependencies
+## SDK dependencies
 
 ### nlohmann/json
 
@@ -1396,7 +1366,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-**Used in**: lumyn-c-sdk, lumyn-sdk-python, wpilib-vendordep
+**Used in**: lumyn-c-sdk and lumyn-sdk-python through Common ([nlohmann/json 3.11.3](https://github.com/nlohmann/json/blob/v3.11.3/LICENSE.MIT))
 
 ### pyserial
 
@@ -1471,7 +1441,7 @@ external contributions to this project including patches, pull requests, etc.
 
 **Used in**: lumyn-sdk-python (native bindings build)
 
-## WPILib Vendordep Dependencies
+## WPILib vendordep dependencies
 
 ### nlohmann/json
 
@@ -1480,7 +1450,7 @@ external contributions to this project including patches, pull requests, etc.
 ```
 MIT License
 
-Copyright (c) 2013-2022 Niels Lohmann
+Copyright (c) 2013-2025 Niels Lohmann
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1501,19 +1471,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-**Used in**: WPILib vendordep
+**Used in**: WPILib vendordep ([nlohmann/json 3.12.0](https://github.com/nlohmann/json/blob/v3.12.0/LICENSE.MIT))
 
-### Additional WPILib Vendordep Dependencies
+### Additional WPILib vendordep dependencies
 
-The vendordep also pulls in the following libraries:
+The WPILib project also uses these libraries. GradleRIO supplies Avaje JSON-B to robot projects.
 
-- WPILib Java libraries (cscore, cameraserver, ntcore, wpilibj, wpiutil, wpimath, wpiunits, hal) - BSD 3-Clause License
-- OpenCV (opencv-java) - BSD 3-Clause License
+- WPILib Java libraries (cscore, cameraserver, ntcore, wpilibj, wpiutil, wpimath, wpiunits, datalog, hal) - BSD 3-Clause License
+- OpenCV (opencv-java) - [Apache License 2.0](https://github.com/opencv/opencv/blob/4.13.0/LICENSE)
 - EJML (ejml-simple) - Apache License 2.0
-- Jackson (jackson-annotations, jackson-core, jackson-databind) - Apache License 2.0
+- Avaje JSON-B (avaje-jsonb) - [Apache License 2.0](https://github.com/avaje/avaje-jsonb/blob/master/LICENSE)
 - imguiSuite, wpigui (desktop simulation) - see WPILib third-party notices
+- Azeret Mono (desktop simulation) - SIL Open Font License 1.1 (Copyright 2021 The Azeret Project Authors, [github.com/displaay/azeret](https://github.com/displaay/azeret); full SIL OFL 1.1 text under [Matrix text fonts](#matrix-text-fonts))
+- Matrix text fonts (compiled into the driver) - see [Matrix text fonts](#matrix-text-fonts)
 
-## Lumyn Studio Dependencies
+## Lumyn Studio dependencies
 
 Lumyn Studio is a web application that uses the following open source packages. Dependencies are organized by license type.
 
@@ -1521,7 +1493,12 @@ Lumyn Studio is a web application that uses the following open source packages. 
 
 The following packages are licensed under the MIT License:
 
+- @codemirror/lang-json
+- @codemirror/state
+- @codemirror/theme-one-dark
+- @codemirror/view
 - @jimp/types
+- @lezer/highlight
 - @pinia-orm/nuxt
 - @pinia/nuxt
 - @types/color
@@ -1529,9 +1506,9 @@ The following packages are licensed under the MIT License:
 - @vite-pwa/nuxt
 - @vueuse/core
 - @vueuse/integrations
-- bmp-ts
 - buffer
 - canvas
+- codemirror
 - color
 - crc
 - crypto-js
@@ -1539,10 +1516,13 @@ The following packages are licensed under the MIT License:
 - fabric
 - gifuct-js
 - gifwrap
+- image-q
 - jimp
+- konva
 - md-editor-v3
 - mustache
 - nuxt
+- omggif
 - pinia
 - pinia-orm
 - pinia-plugin-persistedstate
@@ -1555,9 +1535,9 @@ The following packages are licensed under the MIT License:
 - two.js
 - typed-struct
 - vue
+- vue-konva
 - vuedraggable
 - wait-for-event
-- vuetify
 
 **MIT License Text**:
 
@@ -1588,11 +1568,11 @@ SOFTWARE.
 The following packages are licensed under the Apache License 2.0:
 
 - @mdi/font
-- @openai/codex
 - fuse.js
 - localforage
 - mathjs
 - rxdb
+- rxjs
 - rxjs
 
 **Apache License 2.0 Text**:
@@ -1819,7 +1799,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### Dual Licensed Packages
+### Dual-licensed packages
 
 **chroma-js**: Licensed under (BSD-3-Clause AND Apache-2.0)
 
@@ -1827,7 +1807,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 When using jszip, we use it under the MIT license option.
 
-## License Compliance
+## License compliance
 
 All third-party software included in Lumyn Labs products is used in accordance with their respective licenses. We make every effort to:
 

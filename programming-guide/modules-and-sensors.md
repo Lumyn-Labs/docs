@@ -18,8 +18,6 @@ Extend ConnectorX and ConnectorX Animate with sensor inputs and hardware interfa
 
 Lumyn Studio offers only the connection types each device supports. In the WPILib vendordep and the C and C++ SDKs, both device types have the same module API. In the Python SDK, only `ConnectorX` has a `modules` handler; `ConnectorXAnimate` has none.
 
-## Overview
-
 Modules provide data from I2C, SPI, UART, digital, and analog peripherals. Common use cases include:
 
 - Time-of-flight distance sensors (VL53L1X)
@@ -32,13 +30,13 @@ The SDK provides both typed helper classes for built-in modules and raw callback
 
 | Module | Payload Fields | Description |
 |--------|---------------|-------------|
-| `DigitalInputModule` | `state` (byte) | GPIO pin state (0 or non-zero) |
+| `DigitalInputModule` | `state` (byte), `IsHigh()` (Java) | GPIO pin state (0 or non-zero) |
 | `AnalogInputModule` | `rawValue` (int), `scaledValue` (int) | Analog voltage reading |
-| `VL53L1XModule` | `valid` (byte), `dist` (short, mm) | Time-of-flight distance |
+| `VL53L1XModule` | `valid` (byte), `dist` (`int` in Java / `uint16_t` in C++, mm), `IsValid()` (Java) | Time-of-flight distance |
 
-## Using typed helpers
+## Use typed helpers
 
-Typed helper classes handle payload parsing automatically and provide a clean API.
+Typed helper classes parse the payload for you.
 
 ### DigitalInputModule
 
@@ -54,17 +52,14 @@ import com.lumynlabs.modules.DigitalInputModule;
 DigitalInputModule dio = new DigitalInputModule(cX, "digital-input");
 
 // Option 1: Callback for automatic updates
-dio.onUpdate(payload -> {
-    System.out.println("State: " + (payload.state != 0 ? "HIGH" : "LOW"));
+dio.OnUpdate(payload -> {
+    System.out.println("State: " + (payload.IsHigh() ? "HIGH" : "LOW"));
 });
-dio.start();
+dio.Start();
 
 // Option 2: Poll manually
-var result = dio.get();
-if (result.ok() && !result.value().isEmpty()) {
-    for (var payload : result.value()) {
-        System.out.println("State: " + payload.state);
-    }
+for (var payload : dio.Get()) {
+    System.out.println("State: " + (payload.IsHigh() ? "HIGH" : "LOW"));
 }
 ```
 :::
@@ -77,10 +72,10 @@ if (result.ok() && !result.value().isEmpty()) {
 lumyn::modules::DigitalInputModule dio(m_cx, "digital-input");
 
 // Callback for automatic updates
-dio.onUpdate([](const lumyn::modules::DigitalInputPayload& payload) {
+dio.OnUpdate([](const lumyn::modules::DigitalInputPayload& payload) {
     std::cout << "State: " << static_cast<int>(payload.state) << std::endl;
 });
-dio.start();
+dio.Start();
 ```
 :::
 :::{tab-item} Python
@@ -102,6 +97,7 @@ dio.start()
 :sync: cpp-standalone
 
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using the module system with raw callbacks
@@ -143,14 +139,14 @@ import com.lumynlabs.modules.VL53L1XModule;
 
 VL53L1XModule tof = new VL53L1XModule(cX, "tof-sensor");
 
-tof.onUpdate(payload -> {
-    if (payload.valid != 0) {
+tof.OnUpdate(payload -> {
+    if (payload.IsValid()) {
         System.out.println("Distance: " + payload.dist + " mm");
     } else {
         System.out.println("Invalid reading");
     }
 });
-tof.start();
+tof.Start();
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -159,12 +155,12 @@ tof.start();
 
 lumyn::modules::VL53L1XModule tof(m_cx, "tof-sensor");
 
-tof.onUpdate([](const lumyn::modules::VL53L1XPayload& payload) {
+tof.OnUpdate([](const lumyn::modules::VL53L1XPayload& payload) {
     if (payload.valid) {
         std::cout << "Distance: " << payload.dist << " mm" << std::endl;
     }
 });
-tof.start();
+tof.Start();
 ```
 :::
 :::{tab-item} Python
@@ -185,6 +181,7 @@ tof.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using raw callback for VL53L1X data
@@ -225,10 +222,10 @@ import com.lumynlabs.modules.AnalogInputModule;
 
 AnalogInputModule analog = new AnalogInputModule(cX, "analog-input");
 
-analog.onUpdate(payload -> {
+analog.OnUpdate(payload -> {
     System.out.printf("Raw: %d, Scaled: %d%n", payload.rawValue, payload.scaledValue);
 });
-analog.start();
+analog.Start();
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -237,11 +234,11 @@ analog.start();
 
 lumyn::modules::AnalogInputModule analog(m_cx, "analog-input");
 
-analog.onUpdate([](const lumyn::modules::AnalogInputPayload& payload) {
+analog.OnUpdate([](const lumyn::modules::AnalogInputPayload& payload) {
     std::cout << "Raw: " << payload.rawValue 
               << ", Scaled: " << payload.scaledValue << std::endl;
 });
-analog.start();
+analog.Start();
 ```
 :::
 :::{tab-item} Python
@@ -257,14 +254,16 @@ analog.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 // Using raw callback for analog input data
 cx.RegisterModule("analog-input", [](const std::vector<uint8_t>& data) {
     if (data.size() >= 6) {
         uint16_t raw_value = data[0] | (data[1] << 8);    // Little-endian
-        uint32_t scaled_value = data[2] | (data[3] << 8)
-                              | (data[4] << 16) | (data[5] << 24);
+        // The scaled value is signed, so a calibration can make it negative
+        int32_t scaled_value = static_cast<int32_t>(uint32_t(data[2]) | (uint32_t(data[3]) << 8)
+                                                  | (uint32_t(data[4]) << 16) | (uint32_t(data[5]) << 24));
         std::cout << "Raw: " << raw_value
                   << ", Scaled: " << scaled_value << std::endl;
     }
@@ -279,7 +278,7 @@ cx.SetModulePollingEnabled(true);
 void analog_callback(const char* module_id, const uint8_t* data, size_t len, void* user) {
     lumyn_analog_input_payload_t payload;
     if (lumyn_ParseAnalogInputPayload(data, len, &payload)) {
-        printf("[%s] Raw=%u Scaled=%u\n", module_id, payload.raw_value, payload.scaled_value);
+        printf("[%s] Raw=%u Scaled=%d\n", module_id, payload.raw_value, payload.scaled_value);
     }
 }
 
@@ -292,7 +291,7 @@ lumyn_RegisterModule(LUMYN_BASE_PTR(&cx), "analog-input", analog_callback, NULL)
 
 For custom modules or when you need low-level control, register raw callbacks.
 
-In a WPILib robot program, registering a callback returns a `ModuleHandle`. Pass it to `UnregisterModule` to remove just that callback; the module's other callbacks keep running. `UnregisterModule` with the module ID removes them all. Registering the same callback twice registers it once and returns the same handle. In Java that means the same object (by `equals`); in C++ it means the same function, so each lambda you pass is a registration of its own. Keep the handle if you'll remove a lambda later.
+In a WPILib robot program, registering a callback returns a `ModuleHandle`. Pass it to `UnregisterModule` to remove only that callback; the module's other callbacks keep running. `UnregisterModule` with the module ID removes them all. Registering the same callback twice registers it once and returns the same handle. In Java that means the same object (by `equals`); in C++ it means the same function, so each lambda you pass is a registration of its own. Keep the handle if you plan to remove a lambda later.
 
 ::::{tab-set}
 :::{tab-item} Java (WPILib)
@@ -302,9 +301,8 @@ import com.lumynlabs.modules.ModuleHandle;
 import com.lumynlabs.domain.module.ModuleHandler;
 
 ModuleHandle handle = cX.modules.RegisterModule("custom-module", (entry) -> {
-    // entry.data holds the raw bytes; entry.len is how many there are
-    if (entry.len > 0) {
-        System.out.println("Received " + entry.len + " bytes");
+    if (entry.data.length > 0) {
+        System.out.println("Received " + entry.data.length + " bytes");
         System.out.println("First byte: " + entry.data[0]);
     }
 });
@@ -326,14 +324,16 @@ cX.modules.RegisterModule("digital-input", (entry) -> {
 :::
 :::{tab-item} C++ (WPILib)
 ```cpp
+#pragma pack(push, 1)
 struct CustomPayload {
     uint8_t value1;
     uint16_t value2;
 };
+#pragma pack(pop)
 
 lumyn::device::ModuleHandle handle =
-    m_cx.RegisterModule("custom-module", [this](uint16_t unitId, const std::vector<uint8_t>& payload) {
-        if (payload.size() >= 3) {
+    m_cx.RegisterModule("custom-module", [this](const std::vector<uint8_t>& payload) {
+        if (payload.size() >= sizeof(CustomPayload)) {
             auto parsed = m_cx.ExtractFromPayload<CustomPayload>(payload);
             std::cout << "Value1: " << static_cast<int>(parsed.value1)
                       << ", Value2: " << parsed.value2 << std::endl;
@@ -347,6 +347,7 @@ m_cx.UnregisterModule(handle);
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
 cx.RegisterModule("custom-module", [](const std::vector<uint8_t>& data) {
@@ -420,6 +421,8 @@ bool sent = m_cx.SendModuleJson("screen", R"({"text":"Hello","size":2})");
 :::
 :::{tab-item} Python
 :sync: python
+Python SDK 4.4 and later:
+
 ```python
 # A dict is encoded as JSON; a str is sent as it is.
 # Raises ValueError if the JSON is empty, or too large to send while connected.
@@ -465,11 +468,8 @@ If you prefer polling over callbacks, you can retrieve the latest module data ma
 :::{tab-item} Java (WPILib)
 ```java
 // With typed helper
-var result = dio.get();
-if (result.ok()) {
-    for (var payload : result.value()) {
-        System.out.println("State: " + payload.state);
-    }
+for (var payload : dio.Get()) {
+    System.out.println("State: " + (payload.IsHigh() ? "HIGH" : "LOW"));
 }
 ```
 :::
@@ -477,12 +477,11 @@ if (result.ok()) {
 ```cpp
 struct DigitalInputPayload { uint8_t state; };
 
-std::vector<std::pair<uint16_t, std::vector<uint8_t>>> latest;
+std::vector<std::vector<uint8_t>> latest;
 if (m_cx.GetLatestModuleData("digital-input", latest)) {
-    for (const auto& [unitId, payload] : latest) {
+    for (const auto& payload : latest) {
         auto parsed = m_cx.ExtractFromPayload<DigitalInputPayload>(payload);
-        std::cout << "Unit " << unitId << " state: " 
-                  << static_cast<int>(parsed.state) << std::endl;
+        std::cout << "State: " << static_cast<int>(parsed.state) << std::endl;
     }
 }
 ```
@@ -499,6 +498,7 @@ dispatcher.start()
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 #include <chrono>
 #include <thread>
@@ -548,14 +548,14 @@ import com.lumynlabs.domain.config.ConfigBuilder;
 
 ConfigBuilder builder = new ConfigBuilder();
 LumynDeviceConfig cfg = builder
-    .forTeam("9993")
-    .addModule("digital-input", "DigitalInput", 50, "DIO")
-        .withConfig("pin", "DIO0")
-        .endModule()
-    .addModule("tof-sensor", "VL53L1X", 100, "I2C")
-        .withConfig("address", "0x29")
-        .endModule()
-    .build();
+    .ForTeam("9993")
+    .AddModule("digital-input", "DigitalInput", 50, "DIO")
+        .WithConfig("pin", "DIO0")
+        .EndModule()
+    .AddModule("tof-sensor", "VL53L1X", 100, "I2C")
+        .WithConfig("address", "0x29")
+        .EndModule()
+    .Build();
 ```
 :::
 :::{tab-item} C++ (WPILib)
@@ -586,10 +586,12 @@ config = ConfigBuilder() \
 :::{tab-item} C++ (Standalone)
 :sync: cpp-standalone
 ```cpp
+#include <iostream>
 #include <lumyn/cpp/connectorXVariant/ConnectorX.hpp>
 
-// Load and apply configuration from a JSON file
-bool ok = cx.LoadConfigurationFromFile("lumyn_config.json");
+// Apply a configuration from a JSON file, and wait until the board runs it
+lumyn::ConfigResult result = cx.LoadConfigurationFromFile("lumyn_config.json");
+result.Wait(std::chrono::minutes(1));
 ```
 :::
 :::{tab-item} C

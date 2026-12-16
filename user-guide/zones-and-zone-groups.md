@@ -8,22 +8,22 @@ Zones divide a channel into independently controllable sections; groups let you 
 
 ## LED channels
 
-Once your device is set up, open it from the Devices list to access its configuration. Use the **LED Channels** page in the left sidebar to configure channels, zones, and groups.
-
-Use LED Channels to configure channel length, zones, and groups.
+Open your device from the **Devices** list and select **LED channels** in the left sidebar to configure channels, zones, and groups.
 
 ```{image} ../assets/lumyn-studio/getting-started/led-channels.png
-:alt: LED Channels Page
+:alt: LED channels page
 ```
 
-Create a channel by clicking an empty port and choosing Configure. Set:
+Create a channel by clicking an empty port and choosing **Configure** (on single-channel ConnectorX, you land directly on Port 1 with a **Configure** button). Set:
 
-- ID: Unique identifier used for direct control.
-- Length: Number of LEDs on the channel (up to 320 per channel).
-- Brightness: 1–255, or enable Auto Brightness for power-aware brightness.
+- **Channel ID**: Unique identifier used for direct control.
+- **Length**: Number of LEDs on the channel (up to 320 per channel).
+- **Brightness**: Slider (1–255), or check **Auto** for power-aware brightness.
+
+Click **Configure channel** to save.
 
 ```{tip}
-For power reasons, a single channel supports up to 320 LEDs. For more LEDs, consider ConnectorX Animate (four channels, up to 1280 LEDs total).
+For power reasons, a single channel supports up to 320 LEDs. For more LEDs, consider ConnectorX Animate (four channels, up to 1,280 LEDs total).
 ```
 
 ```{image} ../assets/lumyn-studio/getting-started/channel-creation.png
@@ -32,29 +32,38 @@ For power reasons, a single channel supports up to 320 LEDs. For more LEDs, cons
 
 ## Zones
 
-Click **Set up a new Zone** and choose the zone type using the option tiles:
+Click **Create zone** and choose the zone type using the option tiles:
 
-- Strip Zone: Linear section of LEDs.
-- Matrix Zone: 2D grid of LEDs.
+- **Strip**: Linear section of LEDs.
+- **Matrix**: 2D grid of LEDs.
 
 ```{image} ../assets/lumyn-studio/getting-started/zone-type.png
 :alt: Zone Type Selection
 ```
 
-Configure the zone ID and brightness, then set the length and whether the zone is reversed.
+For a strip zone, set **Zone ID** and **Length**, optionally check **Reversed** under **Direction**, set **Brightness** (or check **Auto**), and click **Add zone**.
 
 ```{image} ../assets/lumyn-studio/getting-started/strip-zone-dialog.png
 :alt: Zone Creation
 ```
 
-For matrix zones, the editor uses four tabs: **General**, **Dimensions**, **Origin**, and **Layout**.
+```{image} ../assets/whats-new/add-zone.gif
+:alt: Walkthrough of adding a zone to an LED channel
+```
 
-Reorder zones via drag-and-drop (or use Shift+Up and Shift+Down on a keyboard). Create additional zones as needed.
+For a matrix zone, work through the four tabs and click **Add zone**:
+
+- **General**: **Zone ID** and **Brightness**.
+- **Dimensions**: **Columns** and **Rows**.
+- **Origin**: Corner where the first LED sits.
+- **Wiring**: **Runs along** direction and **Pattern**.
+
+Reorder zones by dragging them (or with `Shift+Up` and `Shift+Down`).
 
 ## Groups
 
-Create groups to control multiple zones together. Groups can span zones on the same channel, allowing you to synchronize animations across multiple zones with a single command.
+Create groups to control multiple zones together. Groups can span zones across any channel on the device, allowing you to synchronize animations across multiple zones with a single command.
 
-1. In LED Channels, open **Groups** (the dedicated groups page for that device).
-2. Click **Set up a new Animation Group**. Enter a group ID and select zones using the zone chips (all zones in a group must be the same type: strip or matrix).
+1. In **LED channels**, open the **Groups** tab.
+2. Click **Create group** to open the **Add animation group** dialog. Enter a **Group ID**, check the zones you want to include (all zones in a group must be the same type: strip or matrix), and click **Create group**.
 3. Use groups to apply animations or commands to multiple zones at once.

@@ -6,9 +6,13 @@ hide-toc: true
 
 Display text and image sequences on LED matrix zones.
 
-## Displaying text
+## Display text
 
 Use the text builder API to show scrolling or static text on matrix zones.
+
+```{image} ../assets/whats-new/matrix-updown.gif
+:alt: Matrix text scrolling up and down in Lumyn Studio LED Commander
+```
 
 ### Basic scrolling text
 
@@ -28,7 +32,8 @@ cXAnimate.leds.SetText("Hello World!")
     .WithColor(new Color(1.0, 1.0, 1.0))
     .WithDirection(MatrixTextScrollDirection.Left)
     .WithDelay(Units.Milliseconds.of(300))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -101,11 +106,12 @@ Display the same text across multiple matrix zones:
 :sync: java
 ```java
 cXAnimate.leds.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor(new Color(1.0, 1.0, 0))
     .WithDirection(MatrixTextScrollDirection.Right)
     .WithDelay(Units.Milliseconds.of(500))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -113,7 +119,7 @@ cXAnimate.leds.SetText("GO TEAM!")
 :sync: cpp
 ```cpp
 m_animate.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor(wpi::util::Color{1.0, 1.0, 0.0})
     .WithDirection(lumyn::led::MatrixTextScrollDirection::RIGHT)
     .WithDelay(500_ms)
@@ -125,7 +131,7 @@ m_animate.SetText("GO TEAM!")
 :sync: python
 ```python
 cx_animate.leds.set_text("GO TEAM!") \
-    .for_group("all-matrices") \
+    .for_group("matrices") \
     .with_color((255, 255, 0)) \
     .with_direction(MatrixTextScrollDirection.RIGHT) \
     .with_delay(500) \
@@ -137,7 +143,7 @@ cx_animate.leds.set_text("GO TEAM!") \
 :sync: cpp-standalone
 ```cpp
 cx.SetText("GO TEAM!")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .WithColor({255, 255, 0})
     .WithDirection(LUMYN_MATRIX_TEXT_SCROLL_RIGHT)
     .WithDelay(500)
@@ -149,19 +155,19 @@ cx.SetText("GO TEAM!")
 :sync: c
 ```c
 lumyn_color_t yellow = {255, 255, 0};
-lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "all-matrices", "GO TEAM!",
+lumyn_SetGroupText(LUMYN_BASE_PTR(&cx), "matrices", "GO TEAM!",
     yellow, LUMYN_MATRIX_TEXT_SCROLL_RIGHT, 500, false);
 ```
 :::
 ::::
 
-## Advanced text options
-
-The text builder supports many formatting options for fine-tuned control.
+## Fonts, backgrounds, and alignment
 
 ### Available fonts
 
-| Category | Fonts | Best For |
+In Java, font names are PascalCase (`Builtin`, `TomThumb`, `FreeSans9`, and so on). In C++ and Python, they are `SCREAMING_SNAKE_CASE` as listed below.
+
+| Category | Fonts | Best for |
 |----------|-------|----------|
 | Tiny (3-6px) | `BUILTIN`, `TINY_3X3`, `PICOPIXEL`, `TOM_THUMB`, `ORG_01` | 8x8 matrices |
 | Small (9pt) | `FREE_MONO_9`, `FREE_MONO_BOLD_9`, `FREE_SANS_9`, `FREE_SANS_BOLD_9`, `FREE_SERIF_9`, `FREE_SERIF_BOLD_9` | 16x16 to 32x32 |
@@ -179,14 +185,15 @@ The text builder supports many formatting options for fine-tuned control.
 | `WithFont(font)` | Font selection |
 | `WithBackgroundColor(color)` | Background color |
 | `WithDelay(delay)` | Scroll speed |
-| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up` or `Down`. `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
+| `WithDirection(dir)` | Scroll direction: `Left`, `Right`, `Up`, or `Down` in Java (`LEFT`, `RIGHT`, `UP`, `DOWN` in C++). `Up` and `Down` need firmware 4.5 or later, and place the text across the matrix by its alignment |
 | `WithShowBackground(bool)` | Enable background rendering |
 | `WithSmoothScroll(bool)` | Pixel-by-pixel scrolling. `Up` and `Down` always move a pixel at a time |
 | `WithPingPong(bool)` | Bounce back and forth |
 | `WithNoScroll(bool)` | Static text (use alignment) |
-| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right`, for static text and text scrolling up or down |
+| `WithAlign(align)` | Text alignment: `Left`, `Center`, `Right` in Java (`LEFT`, `CENTER`, `RIGHT` in C++), for static text and text scrolling up or down |
 | `WithYOffset(offset)` | Vertical offset |
 | `RunOnce(bool)` | Run once or loop |
+| `Execute()` | Send the command to the board (required at the end of every Java builder chain) |
 
 In C, and in C++ on a computer, the directions are `CONNECTORX_MATRIX_TEXT_SCROLL_DIRECTION_LEFT`, `_RIGHT`, `_UP` and `_DOWN`. `LUMYN_MATRIX_TEXT_SCROLL_LEFT` and `LUMYN_MATRIX_TEXT_SCROLL_RIGHT`, the names from SDK 4.2, still work.
 
@@ -209,7 +216,8 @@ cXAnimate.leds.SetText("Team 9993")
     .WithFont(MatrixTextFont.FreeSans9)
     .WithSmoothScroll(true)
     .WithDelay(Units.Milliseconds.of(40))
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -294,12 +302,13 @@ import com.lumynlabs.domain.led.MatrixTextFont;
 import com.lumynlabs.domain.led.MatrixTextAlign;
 
 cXAnimate.leds.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor(new Color(0, 1.0, 0))
     .WithNoScroll(true)
     .WithAlign(MatrixTextAlign.Center)
     .WithFont(MatrixTextFont.TomThumb)
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 ```
 :::
 
@@ -310,7 +319,7 @@ using Font = lumyn::led::MatrixTextFont;
 using Align = lumyn::led::MatrixTextAlign;
 
 m_animate.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor(wpi::util::Color{0.0, 1.0, 0.0})
     .WithNoScroll(true)
     .WithAlign(Align::CENTER)
@@ -325,7 +334,7 @@ m_animate.SetText("READY")
 from lumyn_sdk import MatrixTextFont, MatrixTextAlign
 
 cx_animate.leds.set_text("READY") \
-    .for_zone("status-matrix") \
+    .for_zone("front-matrix") \
     .with_color((0, 255, 0)) \
     .no_scroll(True) \
     .with_align(MatrixTextAlign.CENTER) \
@@ -338,7 +347,7 @@ cx_animate.leds.set_text("READY") \
 :sync: cpp-standalone
 ```cpp
 cx.SetText("READY")
-    .ForZone("status-matrix")
+    .ForZone("front-matrix")
     .WithColor({0, 255, 0})
     .NoScroll(true)
     .WithAlign(LUMYN_MATRIX_TEXT_ALIGN_CENTER)
@@ -354,7 +363,7 @@ lumyn_matrix_text_flags_t flags = {0};
 flags.noScroll = 1;
 
 lumyn_SetTextAdvanced(
-    LUMYN_BASE_PTR(&cx), "status-matrix", "READY", (lumyn_color_t){0, 255, 0},
+    LUMYN_BASE_PTR(&cx), "front-matrix", "READY", (lumyn_color_t){0, 255, 0},
     LUMYN_MATRIX_TEXT_SCROLL_LEFT, 50, false,
     (lumyn_color_t){0, 0, 0},
     LUMYN_MATRIX_TEXT_FONT_TOM_THUMB,
@@ -381,12 +390,14 @@ The ID is the image sequence's ID and the size it plays at, width by height: `ro
 // Loop "robot-eyes" on one matrix
 cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
     .ForZone("front-matrix")
-    .RunOnce(false);
+    .RunOnce(false)
+    .Execute();
 
 // Play it once on every matrix in a group
 cXAnimate.leds.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
-    .RunOnce(true);
+    .ForGroup("matrices")
+    .RunOnce(true)
+    .Execute();
 ```
 :::
 
@@ -400,7 +411,7 @@ m_animate.SetLumynAnimation("robot-eyes_32x8")
 
 // Play it once on every matrix in a group
 m_animate.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .RunOnce(true);
 ```
 :::
@@ -408,14 +419,14 @@ m_animate.SetLumynAnimation("robot-eyes_32x8")
 :::{tab-item} Python
 :sync: python
 ```python
-# Python SDK 4.4 adds set_lumyn_animation. Until then, on firmware 4.5 and
-# later, set_image_sequence plays the image sequence's .lla file.
-cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
+# Loop "robot-eyes" on one matrix
+cx_animate.leds.set_lumyn_animation("robot-eyes_32x8") \
     .for_zone("front-matrix") \
     .run_once(False)
 
-cx_animate.leds.set_image_sequence("robot-eyes_32x8") \
-    .for_group("all-matrices") \
+# Play it once on every matrix in a group
+cx_animate.leds.set_lumyn_animation("robot-eyes_32x8") \
+    .for_group("matrices") \
     .run_once(True)
 ```
 :::
@@ -430,7 +441,7 @@ cx.SetLumynAnimation("robot-eyes_32x8")
     .RunOnce(false);
 
 cx.SetLumynAnimation("robot-eyes_32x8")
-    .ForGroup("all-matrices")
+    .ForGroup("matrices")
     .RunOnce(true);
 ```
 :::
@@ -440,7 +451,7 @@ cx.SetLumynAnimation("robot-eyes_32x8")
 ```c
 lumyn_SetLumynAnimation(LUMYN_BASE_PTR(&cx), "front-matrix", "robot-eyes_32x8", false);
 
-lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "all-matrices", "robot-eyes_32x8", true);
+lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "matrices", "robot-eyes_32x8", true);
 ```
 :::
 ::::
@@ -452,15 +463,16 @@ lumyn_SetGroupLumynAnimation(LUMYN_BASE_PTR(&cx), "all-matrices", "robot-eyes_32
 | `ForZone(zoneId)` | Target a single zone |
 | `ForGroup(groupId)` | Target multiple zones |
 | `RunOnce(bool)` | Play once (`true`) or loop (`false`) |
+| `Execute()` | Send the command to the board (required at the end of every Java builder chain) |
 
 The animation's size must match the zone's columns and rows. A Lumyn animation keeps its own colors, so there's no color tint.
 
-### Creating image sequences
+### Create image sequences
 
 Image sequences are created in Lumyn Studio:
 
-1. Open the **Image Sequences** tab
-2. Click **Create Image Sequence**
+1. Open the **Image sequences** tab
+2. Click **Create sequence**
 3. Import images, animated GIFs, or draw directly
 4. Configure frame timing
 5. Export to your device
@@ -471,7 +483,9 @@ See [Image sequences](../user-guide/image-sequences-matrix) in the Lumyn Studio 
 
 **Hardware**: Lumyn Studio puts each `.lla` file in the `animations` folder at the root of the microSD card when you upload the configuration. If you copy an exported configuration by hand, copy its `animations` folder too.
 
-**Simulation (WPILib)**: The simulator doesn't draw Lumyn animations yet.
+**Simulation (WPILib)**: For `"path": "/animations/heart.lla"`, the simulator checks `src/main/deploy/animations/heart.lla` first, then `src/main/deploy/connectorx/animations/heart.lla`. The [Java and C++ examples](https://github.com/Lumyn-Labs/Examples) use the second location so you can copy the contents of `connectorx` to the root of the board’s microSD card.
+
+The examples load `src/main/deploy/lumyn_config.json` automatically in simulation. On hardware, back up the card first and copy that file to its root as `config.json`. The spinning heart needs a 16×16 matrix. Set the [orientation](../config-reference.md#matrix-orientation) to match your first LED and the order of your rows or columns.
 
 ### Bitmap sequences are deprecated
 
@@ -485,6 +499,7 @@ To switch, replace each call and drop `WithColor` and `SetColor`:
 |---|---|---|
 | Java | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
 | C++ | `SetImageSequence(id)` | `SetLumynAnimation(id)` |
+| Python | `set_image_sequence(id)` | `set_lumyn_animation(id)` |
 | C | `lumyn_SetImageSequence`, `lumyn_SetGroupImageSequence` | `lumyn_SetLumynAnimation`, `lumyn_SetGroupLumynAnimation` |
 
 In simulation, bitmap sequences load from `deploy/connectorx/<sequenceId>/`, then `deploy/<sequenceId>/`, and static bitmaps from `deploy/<path>`, then `deploy/connectorx/<path>`.
