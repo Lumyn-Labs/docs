@@ -111,7 +111,7 @@ Lumyn Studio 4.8 detects whether the board, this computer, or both changed since
 
 ## WPILib 2027 and Systemcore
 
-The vendordep builds against WPILib 2027 and runs on Systemcore. Robot projects use GradleRIO 2027.0.0-alpha-8 and Java 25. See [Getting started with the WPILib vendordep](programming-guide/getting-started-wpilib).
+If you’re moving to WPILib Beta 1, [update the vendordep and rename your robot callbacks](programming-guide/getting-started-wpilib.md#upgrade-from-alpha-8). Lumyn Studio 4.8.1 uses the new names in the Java and C++ examples on the **Code** page.
 
 ### Multi-board WPILib simulator
 
@@ -236,7 +236,8 @@ Open Lumyn Studio straight from the Systemcore web UI with no USB cable to your 
 
 ### Before you update robot code
 
-- **Use WPILib 2027 and Systemcore.** The vendordep needs WPILib 2027.0.0-alpha-8 and Java 25. roboRIO robots stay on the 2026 vendordep. Apply WPILib's own 2027 renames: `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer` in Java, and `wpi::util::Color` and `wpi::units::millisecond_t` in C++.
+- **Check your WPILib version.** On Systemcore, use WPILib 2027.1-1.0-beta with LumynLabs 2027.1.0-beta-1. On a roboRIO, keep the 2026 vendordep.
+- **Update your imports.** In Java, use `org.wpilib.util.Color`, `org.wpilib.units`, and `org.wpilib.hardware.led.AddressableLEDBuffer`. In C++, use `wpi::util::Color` and `wpi::units::millisecond_t`.
 - **End each Java builder with `Execute()`.** A builder sends its command when you call `.Execute()`. `.RunOnce(true)` or `.RunOnce(false)` only sets whether it plays once, so a chain that ends there compiles and sends nothing.
 - **Use the new Java method names.** Lumyn's Java methods are PascalCase, such as `ForTeam`, `IsDone`, `OnUpdate`, and `CreateDirectLED`. The 2026 names still work this season, with a deprecation warning that names the new one.
 - **Use builders.** The direct calls that take a zone or group ID are removed: `SetAnimation`, `SetGroupAnimation`, `SetText`, `SetGroupText`, `SetImageSequence`, and `SetGroupImageSequence`. Use `SetAnimation(Animation.Chase).ForZone("left-climber").Execute()`, `SetText("HI").ForZone("front-matrix").Execute()`, or `SetLumynAnimation("robot-eyes_32x8").ForZone("front-matrix").Execute()`. Use `ForGroup(...)` for groups. `SetColor` and `SetAnimationSequence` stay.

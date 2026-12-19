@@ -123,7 +123,9 @@ With one board plugged into Systemcore, `kUSB1` and `kUSB2` both find it. With t
 
 ### UART connection (ConnectorX only)
 
-The Python and standalone C and C++ SDKs connect over UART on any serial port the computer has. Systemcore has no UART, so `UARTPort` and `Connect(UARTPort, ...)` are deprecated in the 2027 WPILib vendordep.
+On Systemcore, connect over USB. The WPILib beta vendordep no longer includes `UARTPort` or the `Connect` methods that take it.
+
+On a computer with a serial port, you can still use UART with the Python, C, and C++ standalone SDKs.
 
 ::::{tab-set}
 :sync-group: language

@@ -4,53 +4,53 @@ hide-toc: true
 
 # Getting started with the WPILib vendordep
 
-Add the Lumyn Labs vendor library to your WPILib robot project and control your first LED.
+Use LumynLabs 2027.1.0-beta-1 with WPILib 2027.1-1.0-beta on Systemcore. If your team still uses WPILib Alpha 8, keep LumynLabs 2027.0.0-alpha-3 until you upgrade. For a roboRIO, use the 2026 vendordep with firmware 4.0.2 or later.
 
-```{note}
-The current vendordep is for WPILib 2027.0.0-alpha-8 and the Systemcore robot controller. It does not support the roboRIO. For a roboRIO robot, use the 2026 vendordep, which works with firmware 4.0.2 and later.
-```
+## Upgrade from Alpha 8
 
-## Prerequisites
+1. [Import your robot project into WPILib Beta 1](https://docs.wpilib.org/en/latest/docs/software/vscode-overview/importing-gradle-project.html).
+2. Replace `vendordeps/LumynLabs.json` with [the beta vendordep](https://packages.lumynlabs.com/LumynLabs.json).
+3. Rename the methods that run when a robot mode starts or ends. For example, change `teleopInit()` to `teleopStart()` and `teleopExit()` to `teleopEnd()` in Java. In C++, use `TeleopStart()` and `TeleopEnd()`.
+4. If your code uses `UARTPort`, remove its import or header and connect over USB. The examples below show how to connect to the first board.
 
-Before you begin, ensure you have:
+## What you need
 
-- WPILib 2027.0.0-alpha-8 installed, with VS Code and the WPILib extension
-- A Java or C++ robot project that uses GradleRIO 2027.0.0-alpha-8. Java projects build with Java 25.
-- A Systemcore robot controller
-- A ConnectorX or ConnectorX Animate with up-to-date firmware
-- A USB cable from the board to a Systemcore USB port
+- WPILib 2027.1-1.0-beta and the WPILib extension for VS Code
+- A Java or C++ robot project with GradleRIO 2027.1-1.0-beta. Java projects use Java 25.
+- A Systemcore controller with the 2027.1.0-beta image and a computer running FIRST Driver Station 2027.1.0-beta
+- A ConnectorX or ConnectorX Animate and a USB data cable
 
-A 2027 project's `build.gradle` names the GradleRIO plugin like this:
+Check the GradleRIO version in your project's `build.gradle`.
 
 ```groovy
 plugins {
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 ```
 
 ## Installation
 
-### Install from the WPILib dependency list (recommended)
-
-1. Open your robot project in VS Code.
-2. Click the WPILib icon in the sidebar.
-3. Under **Available Dependencies**, find **LumynLabs**.
-4. Click **Install**.
-
-To update later, open this list and click **To Latest**.
-
 ### Install from the vendordep URL
 
-1. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS).
+1. Open your robot project in VS Code. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS).
 2. Type `Manage Vendor Libraries` and select it.
 3. Choose **Install new libraries (online)**.
-4. Paste this URL and press Enter:
+4. Paste the vendordep URL and press Enter.
 
    ```text
    https://packages.lumynlabs.com/LumynLabs.json
    ```
 
 5. Build your project.
+
+### Install from the WPILib dependency list
+
+1. Open your robot project in VS Code.
+2. Click the WPILib icon in the sidebar.
+3. Find **LumynLabs** under **Available Dependencies**. If the beta isn’t listed, use the vendordep URL above.
+4. Click **Install**.
+
+To update later, open this list and click **To Latest**.
 
 ## Your first program
 
@@ -77,7 +77,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         m_leds.leds.SetAnimation(Animation.Fill)
             .ForZone("left-climber")
             .WithColor(new Color(new Color8Bit(0, 255, 0)))
@@ -87,7 +87,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         m_leds.leds.SetAnimation(Animation.RainbowRoll)
             .ForZone("left-climber")
             .WithColor(new Color(new Color8Bit(255, 255, 255)))
@@ -110,8 +110,8 @@ public class Robot extends TimedRobot {
 class Robot : public wpi::TimedRobot {
 public:
     Robot();
-    void TeleopInit() override;
-    void AutonomousInit() override;
+    void TeleopStart() override;
+    void AutonomousStart() override;
 
 private:
     lumyn::device::ConnectorXAnimate m_leds;
@@ -134,7 +134,7 @@ Robot::Robot() {
     m_leds.Connect(lumyn::connection::USBPort::kUSB1);
 }
 
-void Robot::TeleopInit() {
+void Robot::TeleopStart() {
     m_leds.SetAnimation(Animation::Fill)
         .ForZone("left-climber")
         .WithColor(wpi::util::Color{0, 255, 0})
@@ -142,7 +142,7 @@ void Robot::TeleopInit() {
         .RunOnce(false);
 }
 
-void Robot::AutonomousInit() {
+void Robot::AutonomousStart() {
     m_leds.SetAnimation(Animation::RainbowRoll)
         .ForZone("left-climber")
         .WithColor(wpi::util::Color{255, 255, 255})
