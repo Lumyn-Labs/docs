@@ -8,6 +8,20 @@ This page documents all notable changes to Lumyn Labs products.
 
 ---
 
+## December 19, 2026
+
+### Lumyn Labs WPILib vendordep 2027.1.0-beta-1
+
+- [Upgrade to WPILib 2027 Beta 1](programming-guide/getting-started-wpilib.md#upgrade-from-alpha-8) on Systemcore. If you’re staying on Alpha 8, keep LumynLabs 2027.0.0-alpha-3.
+- Systemcore has no UART port. We removed `UARTPort` and the Java and C++ `Connect` methods that took it. Use `USBPort` instead.
+- In SimGUI’s light theme, white and dim LEDs now stand out against a dark panel.
+
+### Lumyn Studio 4.8.1
+
+- The **Code** page now uses WPILib Beta 1’s callback names in Java and C++ examples. For example, the Java code shows where to change patterns in `teleopStart()` and turn the LEDs off in `disabledStart()`.
+
+---
+
 ## December 16, 2026
 
 ### Lumyn Studio 4.8
