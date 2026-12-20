@@ -12,7 +12,7 @@ This page documents all notable changes to Lumyn Labs products.
 
 ### Lumyn Labs WPILib vendordep 2027.1.0-beta-1
 
-- [Upgrade to WPILib 2027 Beta 1](programming-guide/getting-started-wpilib.md#upgrade-from-alpha-8) on Systemcore. If you’re staying on Alpha 8, keep LumynLabs 2027.0.0-alpha-3.
+- The vendordep now supports WPILib 2027 Beta 1 on Systemcore. If you’re staying on Alpha 8, keep LumynLabs 2027.0.0-alpha-3.
 - Systemcore has no UART port. We removed `UARTPort` and the Java and C++ `Connect` methods that took it. Use `USBPort` instead.
 - In SimGUI’s light theme, white and dim LEDs now stand out against a dark panel.
 
