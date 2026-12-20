@@ -6,13 +6,6 @@ hide-toc: true
 
 Use LumynLabs 2027.1.0-beta-1 with WPILib 2027.1-1.0-beta on Systemcore. If your team still uses WPILib Alpha 8, keep LumynLabs 2027.0.0-alpha-3 until you upgrade. For a roboRIO, use the 2026 vendordep with firmware 4.0.2 or later.
 
-## Upgrade from Alpha 8
-
-1. [Import your robot project into WPILib Beta 1](https://docs.wpilib.org/en/latest/docs/software/vscode-overview/importing-gradle-project.html).
-2. Replace `vendordeps/LumynLabs.json` with [the beta vendordep](https://packages.lumynlabs.com/LumynLabs.json).
-3. Rename the methods that run when a robot mode starts or ends. For example, change `teleopInit()` to `teleopStart()` and `teleopExit()` to `teleopEnd()` in Java. In C++, use `TeleopStart()` and `TeleopEnd()`.
-4. If your code uses `UARTPort`, remove its import or header and connect over USB. The examples below show how to connect to the first board.
-
 ## What you need
 
 - WPILib 2027.1-1.0-beta and the WPILib extension for VS Code

@@ -111,7 +111,7 @@ Lumyn Studio 4.8 detects whether the board, this computer, or both changed since
 
 ## WPILib 2027 and Systemcore
 
-If you’re moving to WPILib Beta 1, [update the vendordep and rename your robot callbacks](programming-guide/getting-started-wpilib.md#upgrade-from-alpha-8). Lumyn Studio 4.8.1 uses the new names in the Java and C++ examples on the **Code** page.
+The Lumyn Labs vendordep supports WPILib 2027 Beta 1 on Systemcore. In Lumyn Studio 4.8.1, the Java and C++ examples on the **Code** page use the new callback names.
 
 ### Multi-board WPILib simulator
 
